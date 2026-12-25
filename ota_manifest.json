@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.7.1",
-  "webVersionCode": 10,
-  "nativeVersionName": "2.2.0",
-  "nativeVersionCode": 4,
+  "webVersion": "2.8.0",
+  "webVersionCode": 11,
+  "nativeVersionName": "2.8.0",
+  "nativeVersionCode": 5,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/62799be8d10b6362b416a673eb4d21586cbb7adb/index.html",
-  "webSha256": "46f559858a1cfe6b23b91787f78be2904f204e964e851fe9f1060da0a10afad6",
-  "apkUrl": "",
-  "apkSha256": "",
-  "releaseNotes": "v2.7.1: OTA reliability fix (instant 24ms boot confirm beats 8s rollback watchdog, immutable commit-SHA bundle URL eliminates stale CDN SHA mismatch, auto-reload when saved versionCode > running code, 0 JS errors), default voice speed 0.95x matching approved Telegram v4 Mohan/Shruti samples.",
-  "publishedAt": "2026-12-25T06:16:06.600554+00:00"
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/9f06bf2a89dd643191bbe7fd7f798107e45bfb22/index.html",
+  "webSha256": "a0803fe8a4f345138a8c83512be58fb2dae3bbaaf06d1a7c318a8da21da6ac4a",
+  "apkUrl": "https://github.com/Ainamganesh/shubhakarya-chandalu-ota/releases/download/v2.8.0/Shubhakarya_Chandalu_OTA_Latest.apk",
+  "apkSha256": "1f76c575f2b1127a5f879c72f70c874aae4739a97fd5772df8a27d649285dbfc",
+  "releaseNotes": "v2.8.0: Single-screen compact Home (Date+Mode side-by-side, Submit visible), sleek compact Studio Media Player, Continuous/Repeat Group Blessing (every 5/6/1 donors), TRUE Pause/Resume across tabs (+ Home paused banner), and Native Android Media Notification + Lock-Screen/Bluetooth Controls APK (optional 1-tap install in Settings).",
+  "publishedAt": "2026-12-25T06:34:09.502442+00:00"
 }

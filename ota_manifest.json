@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.7.0",
-  "webVersionCode": 9,
+  "webVersion": "2.7.1",
+  "webVersionCode": 10,
   "nativeVersionName": "2.2.0",
   "nativeVersionCode": 4,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/main/index.html",
-  "webSha256": "3c8e7999111ad8cbd6fd8bd5507d9119b68f7f181dbbcf2aa88e702a64bd425a",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/62799be8d10b6362b416a673eb4d21586cbb7adb/index.html",
+  "webSha256": "46f559858a1cfe6b23b91787f78be2904f204e964e851fe9f1060da0a10afad6",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v2.7.0: YouTube/Instagram Natural Telugu Voice (v4, Zero Heavy Bass), Continuous Play button in Screen-2 Player, Home Screen reorder (Gender toggle, Default Lingarayudu Gudem beside Phone, Inline Voice Record), Smart Home-Village Omission, Annadanam Seva Items (Memo-Only), Royal Temple visual polish.",
-  "publishedAt": "2026-12-25T06:04:19.075772+00:00"
+  "releaseNotes": "v2.7.1: OTA reliability fix (instant 24ms boot confirm beats 8s rollback watchdog, immutable commit-SHA bundle URL eliminates stale CDN SHA mismatch, auto-reload when saved versionCode > running code, 0 JS errors), default voice speed 0.95x matching approved Telegram v4 Mohan/Shruti samples.",
+  "publishedAt": "2026-12-25T06:16:06.600554+00:00"
 }

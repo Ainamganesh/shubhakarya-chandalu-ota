@@ -2318,6 +2318,101 @@
             border-radius: 10px;
             padding: 7px 9px;
         }
+        /* v3.8.0: Dedicated Separated Annasamaradhana List & Mic Reader */
+        .anna-list-section {
+            margin-top: 12px;
+            background: linear-gradient(180deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #f59e0b;
+            border-radius: 16px;
+            padding: 10px;
+            box-shadow: 0 4px 14px rgba(217, 119, 6, 0.14);
+        }
+        .anna-list-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding-bottom: 8px;
+            margin-bottom: 8px;
+            border-bottom: 1.5px dashed #f59e0b;
+        }
+        .anna-list-title {
+            font-size: 0.84rem;
+            font-weight: 900;
+            color: #78350f;
+            line-height: 1.25;
+        }
+        .anna-list-sub {
+            font-size: 0.64rem;
+            font-weight: 700;
+            color: #92400e;
+            margin-top: 1px;
+        }
+        .anna-mic-btn {
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 7px 11px;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 3px 10px rgba(180, 83, 9, 0.35);
+            flex-shrink: 0;
+        }
+        .anna-mic-btn.playing {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+            box-shadow: 0 3px 12px rgba(220, 38, 38, 0.42);
+        }
+        .anna-item-group-hdr {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin: 6px 0 4px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #78350f;
+            color: #fef3c7;
+            font-size: 0.66rem;
+            font-weight: 800;
+        }
+        .anna-item-group-hdr:first-child { margin-top: 0; }
+        .anna-list-section .donor-card {
+            background: #ffffff;
+            border-color: rgba(217, 119, 6, 0.35) !important;
+        }
+        .anna-quick-strip {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .anna-quick-mic-btn {
+            grid-column: 1 / -1;
+            border: 1px solid #f59e0b;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+            color: #78350f;
+            font-family: inherit;
+            font-size: 0.74rem;
+            font-weight: 900;
+            padding: 7px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .anna-quick-mic-btn.playing {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-color: #ef4444;
+            color: #991b1b;
+        }
 
         /* Non-blocking Toast Notification */
         .app-toast {
@@ -2767,13 +2862,16 @@
             </div>
         </div>
 
-        <!-- Temple Public Appeals & Live Mic Quick Strip (v3.0.0) -->
-        <div class="appeals-quick-strip">
+        <!-- Temple Public Appeals & Live Mic Quick Strip (v3.0.0) + Annasamaradhana Quick Mic (v3.8.0) -->
+        <div class="appeals-quick-strip anna-quick-strip">
             <button type="button" class="appeals-pill-btn gold" onclick="openAppealsHub('appeals')">
                 📣 ప్రకటనలు & పిలుపులు (<span id="appealsCountPill">4</span>)
             </button>
             <button type="button" class="appeals-pill-btn mic" id="listLiveMicBtn" onclick="openAppealsHub('livemic')">
                 🎙️ లైవ్ మైక్
+            </button>
+            <button type="button" class="anna-quick-mic-btn" id="quickAnnaMicBtn" onclick="playAllAnnadanamDonors()">
+                📢 అన్నసమారాధన దాతలందరినీ చదువు (<span id="quickAnnaMicCount">0</span>)
             </button>
         </div>
 
@@ -2796,14 +2894,29 @@
                 <button class="filter-tab" id="tabToday" onclick="setFilter('TODAY')" data-i18n="filterToday">📅 ఈరోజు</button>
                 <button class="filter-tab" id="tabCash" onclick="setFilter('CASH')" data-i18n="filterCash">💵 Cash</button>
                 <button class="filter-tab" id="tabUPI" onclick="setFilter('UPI')" data-i18n="filterUPI">📱 UPI</button>
-                <button class="filter-tab" id="tabItem" onclick="setFilter('ITEM')" data-i18n="filterItems">🎁 వస్తువులు</button>
+                <button class="filter-tab" id="tabItem" onclick="setFilter('ITEM')">🍛 అన్నసమారాధన</button>
                 <button class="filter-tab" id="tabPendingReturn" onclick="setFilter('PENDING_RETURN')" data-i18n="filterPendingReturn">⏳ బాకీ ఉన్నవి</button>
                 <button class="filter-tab" id="tabReturned" onclick="setFilter('RETURNED')" data-i18n="filterReturned">✅ తిరిగి ఇచ్చినవి</button>
             </div>
 
-            <!-- Compact Donors List Container -->
+            <!-- Compact Regular Donors List Container -->
             <div class="donor-list-container" id="donorCardsList">
                 <!-- Compact Cards Rendered Here Dynamically -->
+            </div>
+
+            <!-- Dedicated Separated Annasamaradhana List Section (v3.8.0) -->
+            <div class="anna-list-section" id="annadanamListSection" style="display:none;">
+                <div class="anna-list-hdr">
+                    <div style="min-width:0;flex:1;">
+                        <div class="anna-list-title">🍛 అన్నసమారాధన దాతలు (<span id="annaSectionTotalBadge">0</span>)</div>
+                        <div class="anna-list-sub" id="annaListCountSummary">0 సామగ్రి • 0 నగదు/UPI కోసం</div>
+                    </div>
+                    <button type="button" class="anna-mic-btn" id="btnAnnaSectionMic" onclick="playAllAnnadanamDonors()">📢 అన్నీ చదువు</button>
+                </div>
+                <div style="font-size:0.62rem;color:#92400e;margin:-3px 0 7px;font-weight:700;">
+                    ℹ️ సామగ్రి = Memo మాత్రమే (₹ లెక్కలో కలవదు) • నగదు/UPI కోసం = ప్రధాన ₹ లెక్కలో కలిసి ఉంది
+                </div>
+                <div class="donor-list-container" id="annadanamCardsList"></div>
             </div>
         </div>
     </div>
@@ -3000,7 +3113,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.7.0</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.8.0</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -3257,7 +3370,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.7.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.8.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3358,6 +3471,7 @@
                 <select id="micListFilter" onchange="initMicAnnouncer()">
                     <option value="TODAY" id="optMicFilterToday" data-i18n="optFilterToday">📅 ఈరోజు వచ్చినవి</option>
                     <option value="ALL" id="optMicFilterAll" data-i18n="optFilterAll">📋 మొత్తం చందాలు</option>
+                    <option value="ANNA" id="optMicFilterAnna">🍛 అన్నసమారాధన దాతలు మాత్రమే</option>
                 </select>
             </div>
             <div class="input-group">
@@ -4238,8 +4352,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.7.0';
-    const BUILTIN_WEB_VERSION_CODE = 26;
+    const BUILTIN_WEB_VERSION = '3.8.0';
+    const BUILTIN_WEB_VERSION_CODE = 27;
     let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
     function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
         if (bumpFormatTs) {
@@ -5553,6 +5667,10 @@
         });
         if (entries.length > 0 && typeof getGroupBlessingSentenceTe === 'function') {
             addText(getGroupBlessingSentenceTe(batchBlessingSize || 5));
+        }
+        if (entries.some(isAnnadanamEntry)) {
+            addText(getAnnaOpeningText());
+            addText(getAnnaClosingBlessingText());
         }
         return list;
     }
@@ -7904,7 +8022,7 @@
             if (activeFilter === 'TODAY') return item.date === todayStr;
             if (activeFilter === 'CASH') return item.mode === 'Cash';
             if (activeFilter === 'UPI') return item.mode === 'UPI';
-            if (activeFilter === 'ITEM') return item.mode === 'Item';
+            if (activeFilter === 'ITEM') return isAnnadanamEntry(item);
             if (activeFilter === 'PENDING_RETURN') return !item.returnStatus;
             if (activeFilter === 'RETURNED') return item.returnStatus;
             return true;
@@ -7912,104 +8030,148 @@
 
         const dict = I18N[currentLang] || I18N.te;
 
-        if (filtered.length === 0) {
-            container.innerHTML = `
-                <div style="text-align:center;padding:28px 12px;color:var(--text3);background:var(--surface-warm);border-radius:16px;border:1px dashed var(--border);">
-                    <div style="font-size:2rem;margin-bottom:6px;">📋</div>
-                    <div style="font-weight:800;color:var(--text);font-size:0.92rem;">${dict.noEntries}</div>
-                    <div style="font-size:0.74rem;margin-top:4px;color:var(--text3);">${dict.noEntriesSub}</div>
+        // v3.8.0: Separate regular Cash/UPI donors (top) from Annasamaradhana item/purpose sponsors (dedicated bottom section!)
+        const splitAnnaSection = (activeFilter === 'ALL' || activeFilter === 'TODAY' || activeFilter === 'ITEM');
+        const regularFiltered = splitAnnaSection ? filtered.filter(e => !isAnnadanamEntry(e)) : filtered;
+        const annaFiltered = splitAnnaSection ? sortAnnadanamByItem(filtered.filter(isAnnadanamEntry)) : [];
+
+        const makeDonorCardEl = (item) => {
+            const card = document.createElement('div');
+            card.className = 'donor-card';
+            let pillClass = 'pill-cash';
+            let modeText = dict.cashPill || 'Cash';
+            if (item.mode === 'UPI') {
+                pillClass = 'pill-upi';
+                modeText = dict.upiPill || 'UPI';
+            } else if (item.mode === 'Item') {
+                pillClass = 'pill-item';
+                modeText = item.itemGiveVerb === 'pettistunnaru' ? 'పెట్టిస్తున్నారు' : 'వేసుకుంటున్నారు';
+            }
+            const retBadgeClass = item.returnStatus ? 'ret-done' : 'ret-pending';
+            const retBadgeText = item.returnStatus ? `✅ ${dict.retDonePill || 'చదివించాం'}` : `⏳ ${dict.retPendingPill || 'బాకీ'}`;
+            const shortDate = (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) ? `${item.date.slice(8, 10)}-${item.date.slice(5, 7)}` : (item.date || '-');
+
+            const grpMemsCard = item.donorType === 'group' ? getGroupMembersList(item) : [];
+            const nameMain = item.donorType === 'group'
+                ? '👥 ' + escapeExpHtml(item.mode === 'Item' ? (item.itemDetails || formatGroupShortDisplayName(grpMemsCard, item.name)) : formatGroupShortDisplayName(grpMemsCard, item.name))
+                : (item.donorType === 'business'
+                    ? '🏪 ' + escapeExpHtml(item.businessName || item.name)
+                    : escapeExpHtml(item.name));
+            const subRel = item.donorType === 'group'
+                ? grpMemsCard.slice(0, 3).map(m => `${escapeExpHtml(m.name)}${m.father ? ' (' + (m.rel === 'wife' ? 'భ' : 'త') + ': ' + escapeExpHtml(m.father) + ')' : ''}`).join(', ') + (grpMemsCard.length > 3 ? ` +${grpMemsCard.length - 3}` : '')
+                : (item.donorType === 'business'
+                    ? (item.ownershipType === 'partners'
+                        ? (item.partnerNames ? `పార్ట్‌నర్స్: ${escapeExpHtml(item.partnerNames)}` : '')
+                        : (item.name && item.name !== item.businessName ? `ప్రొప్రైటర్: ${escapeExpHtml(item.name)}` : ''))
+                    : (item.father ? `(${item.relation === 'husband' ? 'భ' : 'త'}: ${escapeExpHtml(item.father)})` : ''));
+            const typeBadge = item.donorType === 'group'
+                ? `<span class="grp-badge">${grpMemsCard.length} మంది</span>`
+                : (item.donorType === 'business'
+                    ? `<span class="biz-badge" style="font-size:0.55rem;padding:0 4px;">${item.ownershipType === 'partners' ? item.partnerCount + ' పా.' : 'ప్రొ.'}</span>`
+                    : '');
+
+            let rightRow1 = '';
+            let itemBand = '';
+            if (item.mode === 'Item') {
+                const qTxt = item.itemQty ? ` (${escapeExpHtml(item.itemQty)})` : '';
+                const eTxt = (Number(item.itemEstValue) > 0) ? ` <span style="color:#92400e;font-weight:700;">• అంచనా ₹${Number(item.itemEstValue).toLocaleString('en-IN')}</span>` : '';
+                itemBand = `<div class="donor-c-item-line">
+                    <span style="color:#b45309;font-weight:800;">🍛 ${escapeExpHtml(item.itemDetails)}${qTxt}${eTxt}</span>
+                    <span class="donor-mode-pill pill-item">${modeText}</span>
                 </div>`;
+                rightRow1 = typeBadge ? `<div class="donor-c-amt">${typeBadge}</div>` : '';
+            } else {
+                const purpInline = item.annadanamPurpose ? `<span style="font-size:0.58rem;color:#92400e;font-weight:800;">🍛 ${escapeExpHtml(item.annadanamPurpose)}</span>` : '';
+                rightRow1 = `<div class="donor-c-amt">${typeBadge}<span class="donor-amount-val">₹${item.amount.toLocaleString('en-IN')}</span><span class="donor-mode-pill ${pillClass}">${modeText}</span>${purpInline}</div>`;
+            }
+
+            card.innerHTML = `
+                <div class="donor-c-row1">
+                    <div class="donor-c-identity">
+                        <span class="donor-sno-tag">${item.sno}</span>
+                        <span class="donor-name-title">${nameMain}</span>
+                        ${subRel ? `<span class="donor-father-text">${subRel}</span>` : ''}
+                    </div>
+                    ${rightRow1}
+                </div>
+                ${itemBand}
+                <div class="donor-c-row2">
+                    <div class="donor-c-meta">
+                        ${item.receiptNo ? `<span class="donor-rcpt-mini">${escapeExpHtml(item.receiptNo)}</span>` : ''}
+                        <span class="donor-c-meta-txt">📍 ${escapeExpHtml(item.village || '-')} • ${escapeExpHtml(shortDate)}</span>
+                    </div>
+                    <div class="donor-c-right">
+                        ${item.customAnnouncement ? `<button class="return-pill-badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="clearSingleDonorCustomScript(${item.id})" title="ఆటో ఫార్మాట్‌కి మార్చు">🔒</button>` : ''}
+                        <button class="return-pill-badge ${retBadgeClass}" onclick="toggleReturnStatus(${item.id})" title="${dict.returnStatusLabel || 'రిటర్న్ కానుక మార్పు'}">${retBadgeText}</button>
+                        <div class="donor-actions-icons">
+                            <button class="card-icon-btn card-icon-speak" title="స్పీకర్" onclick="speakSingleDonor(${item.id})">📢</button>
+                            <button class="card-icon-btn card-icon-thanks" title="WhatsApp" onclick="sendThankYouMessage(${item.id})">💬</button>
+                            <button class="card-icon-btn card-icon-edit" title="సవరణ" onclick="openEditModal(${item.id})">✏️</button>
+                            <button class="card-icon-btn card-icon-del" title="డిలీట్" onclick="deleteEntry(${item.id})">🗑️</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            return card;
+        };
+
+        if (activeFilter === 'ITEM') {
+            container.style.display = 'none';
         } else {
-            filtered.forEach(item => {
-                const card = document.createElement('div');
-                card.className = 'donor-card';
-                
-                let pillClass = 'pill-cash';
-                let modeText = dict.cashPill || 'Cash';
-                let valHtml = `₹${item.amount.toLocaleString('en-IN')}`;
-
-                if (item.mode === 'UPI') {
-                    pillClass = 'pill-upi';
-                    modeText = dict.upiPill || 'UPI';
-                    if (item.annadanamPurpose) valHtml += `<div style="font-size:0.62rem;color:#92400E;font-weight:800;">🍛 ${escapeExpHtml(item.annadanamPurpose)} కోసం</div>`;
-                } else if (item.mode === 'Item') {
-                    pillClass = 'pill-item';
-                    modeText = item.itemGiveVerb === 'pettistunnaru' ? 'పెట్టిస్తున్నారు' : 'వేసుకుంటున్నారు';
-                    const qTxt = item.itemQty ? ` (${escapeExpHtml(item.itemQty)})` : '';
-                    const eTxt = (Number(item.itemEstValue) > 0) ? `<div style="font-size:0.63rem;color:#92400E;">అంచనా ₹${Number(item.itemEstValue).toLocaleString('en-IN')} (Memo)</div>` : '';
-                    valHtml = `<span style="font-size:0.8rem;color:#B45309;font-weight:800;">🍛 ${escapeExpHtml(item.itemDetails)}${qTxt}</span>${eTxt}`;
-                } else if (item.annadanamPurpose) {
-                    valHtml += `<div style="font-size:0.62rem;color:#92400E;font-weight:800;">🍛 ${escapeExpHtml(item.annadanamPurpose)} కోసం</div>`;
-                }
-
-                const retBadgeClass = item.returnStatus ? 'ret-done' : 'ret-pending';
-                const retBadgeText = item.returnStatus ? `✅ ${dict.retDonePill || 'చదివించాం'}` : `⏳ ${dict.retPendingPill || 'బాకీ'}`;
-                const shortDate = (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) ? `${item.date.slice(8, 10)}-${item.date.slice(5, 7)}` : (item.date || '-');
-
-                const grpMemsCard = item.donorType === 'group' ? getGroupMembersList(item) : [];
-                const nameMain = item.donorType === 'group'
-                    ? '👥 ' + escapeExpHtml(item.mode === 'Item' ? (item.itemDetails || formatGroupShortDisplayName(grpMemsCard, item.name)) : formatGroupShortDisplayName(grpMemsCard, item.name))
-                    : (item.donorType === 'business'
-                        ? '🏪 ' + escapeExpHtml(item.businessName || item.name)
-                        : escapeExpHtml(item.name));
-                const subRel = item.donorType === 'group'
-                    ? grpMemsCard.slice(0, 3).map(m => `${escapeExpHtml(m.name)}${m.father ? ' (' + (m.rel === 'wife' ? 'భ' : 'త') + ': ' + escapeExpHtml(m.father) + ')' : ''}`).join(', ') + (grpMemsCard.length > 3 ? ` +${grpMemsCard.length - 3}` : '')
-                    : (item.donorType === 'business'
-                        ? (item.ownershipType === 'partners'
-                            ? (item.partnerNames ? `పార్ట్‌నర్స్: ${escapeExpHtml(item.partnerNames)}` : '')
-                            : (item.name && item.name !== item.businessName ? `ప్రొప్రైటర్: ${escapeExpHtml(item.name)}` : ''))
-                        : (item.father ? `(${item.relation === 'husband' ? 'భ' : 'త'}: ${escapeExpHtml(item.father)})` : ''));
-                const typeBadge = item.donorType === 'group'
-                    ? `<span class="grp-badge">${grpMemsCard.length} మంది</span>`
-                    : (item.donorType === 'business'
-                        ? `<span class="biz-badge" style="font-size:0.55rem;padding:0 4px;">${item.ownershipType === 'partners' ? item.partnerCount + ' పా.' : 'ప్రొ.'}</span>`
-                        : '');
-
-                let rightRow1 = '';
-                let itemBand = '';
-                if (item.mode === 'Item') {
-                    const qTxt = item.itemQty ? ` (${escapeExpHtml(item.itemQty)})` : '';
-                    const eTxt = (Number(item.itemEstValue) > 0) ? ` <span style="color:#92400e;font-weight:700;">• అంచనా ₹${Number(item.itemEstValue).toLocaleString('en-IN')}</span>` : '';
-                    itemBand = `<div class="donor-c-item-line">
-                        <span style="color:#b45309;font-weight:800;">🍛 ${escapeExpHtml(item.itemDetails)}${qTxt}${eTxt}</span>
-                        <span class="donor-mode-pill pill-item">${modeText}</span>
+            container.style.display = '';
+            if (regularFiltered.length === 0 && annaFiltered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center;padding:28px 12px;color:var(--text3);background:var(--surface-warm);border-radius:16px;border:1px dashed var(--border);">
+                        <div style="font-size:2rem;margin-bottom:6px;">📋</div>
+                        <div style="font-weight:800;color:var(--text);font-size:0.92rem;">${dict.noEntries}</div>
+                        <div style="font-size:0.74rem;margin-top:4px;color:var(--text3);">${dict.noEntriesSub}</div>
                     </div>`;
-                    rightRow1 = typeBadge ? `<div class="donor-c-amt">${typeBadge}</div>` : '';
-                } else {
-                    const purpInline = item.annadanamPurpose ? `<span style="font-size:0.58rem;color:#92400e;font-weight:800;">🍛 ${escapeExpHtml(item.annadanamPurpose)}</span>` : '';
-                    rightRow1 = `<div class="donor-c-amt">${typeBadge}<span class="donor-amount-val">₹${item.amount.toLocaleString('en-IN')}</span><span class="donor-mode-pill ${pillClass}">${modeText}</span>${purpInline}</div>`;
-                }
-
-                card.innerHTML = `
-                    <div class="donor-c-row1">
-                        <div class="donor-c-identity">
-                            <span class="donor-sno-tag">${item.sno}</span>
-                            <span class="donor-name-title">${nameMain}</span>
-                            ${subRel ? `<span class="donor-father-text">${subRel}</span>` : ''}
-                        </div>
-                        ${rightRow1}
-                    </div>
-                    ${itemBand}
-                    <div class="donor-c-row2">
-                        <div class="donor-c-meta">
-                            ${item.receiptNo ? `<span class="donor-rcpt-mini">${escapeExpHtml(item.receiptNo)}</span>` : ''}
-                            <span class="donor-c-meta-txt">📍 ${escapeExpHtml(item.village || '-')} • ${escapeExpHtml(shortDate)}</span>
-                        </div>
-                        <div class="donor-c-right">
-                            ${item.customAnnouncement ? `<button class="return-pill-badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="clearSingleDonorCustomScript(${item.id})" title="ఆటో ఫార్మాట్‌కి మార్చు">🔒</button>` : ''}
-                            <button class="return-pill-badge ${retBadgeClass}" onclick="toggleReturnStatus(${item.id})" title="${dict.returnStatusLabel || 'రిటర్న్ కానుక మార్పు'}">${retBadgeText}</button>
-                            <div class="donor-actions-icons">
-                                <button class="card-icon-btn card-icon-speak" title="స్పీకర్" onclick="speakSingleDonor(${item.id})">📢</button>
-                                <button class="card-icon-btn card-icon-thanks" title="WhatsApp" onclick="sendThankYouMessage(${item.id})">💬</button>
-                                <button class="card-icon-btn card-icon-edit" title="సవరణ" onclick="openEditModal(${item.id})">✏️</button>
-                                <button class="card-icon-btn card-icon-del" title="డిలీట్" onclick="deleteEntry(${item.id})">🗑️</button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
+            } else if (regularFiltered.length === 0 && annaFiltered.length > 0) {
+                container.innerHTML = `<div style="text-align:center;padding:12px;color:#78350f;background:#fffbeb;border-radius:12px;border:1px dashed #fcd34d;font-size:0.74rem;font-weight:700;">సాధారణ నగదు/UPI చందాలు లేవు — అన్నసమారాధన దాతలందరూ కింద ప్రత్యేక జాబితాలో ఉన్నారు 👇</div>`;
+            } else {
+                regularFiltered.forEach(item => container.appendChild(makeDonorCardEl(item)));
+            }
         }
+
+        // Render Dedicated Separated Annasamaradhana Section at bottom
+        const annaSec = document.getElementById('annadanamListSection');
+        const annaBox = document.getElementById('annadanamCardsList');
+        const annaBadge = document.getElementById('annaSectionTotalBadge');
+        const annaSumEl = document.getElementById('annaListCountSummary');
+        const allAnnaEntries = entries.filter(isAnnadanamEntry);
+        const quickCount = document.getElementById('quickAnnaMicCount');
+        if (quickCount) quickCount.innerText = allAnnaEntries.length;
+
+        if (annaSec && annaBox) {
+            if (!splitAnnaSection || (annaFiltered.length === 0 && activeFilter !== 'ITEM')) {
+                annaSec.style.display = 'none';
+            } else {
+                annaSec.style.display = 'block';
+                annaBox.innerHTML = '';
+                const itemOnlyCnt = annaFiltered.filter(e => e.mode === 'Item').length;
+                const cashAnnaCnt = annaFiltered.length - itemOnlyCnt;
+                if (annaBadge) annaBadge.innerText = annaFiltered.length;
+                if (annaSumEl) annaSumEl.innerText = `${itemOnlyCnt} సామగ్రి • ${cashAnnaCnt} నగదు/UPI కోసం`;
+                if (annaFiltered.length === 0) {
+                    annaBox.innerHTML = `<div style="text-align:center;padding:18px 10px;color:#92400e;font-size:0.76rem;font-weight:700;">అన్నసమారాధన దాతలు ఇంకా నమోదు కాలేదు.</div>`;
+                } else {
+                    const groups = new Map();
+                    annaFiltered.forEach(e => {
+                        const gk = getAnnadanamItemKey(e);
+                        if (!groups.has(gk)) groups.set(gk, []);
+                        groups.get(gk).push(e);
+                    });
+                    groups.forEach((list, gk) => {
+                        const hdr = document.createElement('div');
+                        hdr.className = 'anna-item-group-hdr';
+                        hdr.innerText = `🍲 ${gk} (${list.length})`;
+                        annaBox.appendChild(hdr);
+                        list.forEach(it => annaBox.appendChild(makeDonorCardEl(it)));
+                    });
+                }
+            }
+        }
+        syncAnnaMicButtonsUI();
 
         document.getElementById('totalCount').innerText = entries.length;
         document.getElementById('totalCash').innerText = '₹' + totalCash.toLocaleString('en-IN');
@@ -8915,6 +9077,89 @@
     let micEntries = [];
     let currentMicIndex = 0;
     let isAutoPlaying = false;
+    let _annaMicMode = false;
+
+    function isAnnadanamEntry(item) {
+        if (!item) return false;
+        return item.mode === 'Item' || Boolean(item.annadanamPurpose && String(item.annadanamPurpose).trim());
+    }
+    function getAnnadanamItemKey(item) {
+        if (!item) return 'ఇతర సామగ్రి';
+        const raw = item.mode === 'Item'
+            ? (item.itemDetails || 'అన్నదాన సామగ్రి')
+            : (item.annadanamPurpose || 'అన్నదానం');
+        return String(raw).trim() || 'అన్నదాన సామగ్రి';
+    }
+    function sortAnnadanamByItem(list) {
+        return list.slice().sort((a, b) => {
+            const ka = getAnnadanamItemKey(a);
+            const kb = getAnnadanamItemKey(b);
+            if (ka !== kb) return ka.localeCompare(kb, 'te');
+            return (Number(a.sno) || 0) - (Number(b.sno) || 0);
+        });
+    }
+    function getAnnadanamEntriesSorted() {
+        return sortAnnadanamByItem(entries.filter(isAnnadanamEntry));
+    }
+    function getAnnaOpeningText() {
+        return 'ఓం నమః శివాయ. అన్నసమారాధన కార్యక్రమంలో ఐటమ్స్ మరియు విరాళాలు అందిస్తున్న దాతల వివరాలు.';
+    }
+    function getAnnaClosingBlessingText() {
+        const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
+        return `అన్నసమారాధనలో తమ వంతు సేవను అందించిన ఈ దాతలందరినీ మరియు వీరి కుటుంబాలను ఈ ${d} ఎల్లప్పుడూ చల్లగా చూడాలని కోరుకుంటున్నాము.`;
+    }
+    function syncAnnaMicButtonsUI() {
+        const active = Boolean(_annaMicMode && _playbackState === 'PLAYING');
+        const cnt = entries.filter(isAnnadanamEntry).length;
+        const secBtn = document.getElementById('btnAnnaSectionMic');
+        const qBtn = document.getElementById('quickAnnaMicBtn');
+        if (secBtn) {
+            secBtn.classList.toggle('playing', active);
+            secBtn.innerText = active ? '⏹️ ఆపు' : '📢 అన్నీ చదువు';
+        }
+        if (qBtn) {
+            qBtn.classList.toggle('playing', active);
+            qBtn.innerHTML = active
+                ? `⏹️ అన్నసమారాధన పఠనం ఆపు (<span id="quickAnnaMicCount">${cnt}</span>)`
+                : `📢 అన్నసమారాధన దాతలందరినీ చదువు (<span id="quickAnnaMicCount">${cnt}</span>)`;
+        }
+    }
+    function playAllAnnadanamDonors() {
+        if (_annaMicMode && _playbackState === 'PLAYING') {
+            stopSpeech();
+            return;
+        }
+        const list = getAnnadanamEntriesSorted();
+        if (list.length === 0) {
+            showToast('అన్నసమారాధన దాతలు ఇంకా నమోదు కాలేదు.', 'warning', 2400);
+            return;
+        }
+        clearAutoNextTimer();
+        _annaMicMode = true;
+        micEntries = list;
+        currentMicIndex = 0;
+        _groupSpokenCount = 0;
+        _pendingGroupBlessing = false;
+        _wasAutoPlayingBeforePause = false;
+        isAutoPlaying = true;
+        _playbackState = 'PLAYING';
+        const player = document.getElementById('listAudioPlayer');
+        if (player) player.classList.remove('is-paused');
+        syncBatchAndRepeatUI();
+        syncAnnaMicButtonsUI();
+        updateAnnouncementPreview();
+        pushMediaNotification(true, `🍛 అన్నసమారాధన దాతలు (${list.length})`);
+        showToast(`📢 అన్నసమారాధన దాతలందరి (${list.length}) పేర్లు చదువుతోంది...`, 'info', 2500);
+        const opening = getAnnaOpeningText();
+        speakText(opening, () => {
+            if (!_annaMicMode || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+            _autoNextTimer = setTimeout(() => {
+                _autoNextTimer = null;
+                if (!_annaMicMode || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                speakCurrentDonor(true);
+            }, 380);
+        });
+    }
 
     function openMicModal() {
         document.getElementById('micModal').classList.add('active');
@@ -8931,11 +9176,17 @@
         const filter = document.getElementById('micListFilter').value;
         const todayStr = new Date().toISOString().split('T')[0];
 
-        if (filter === 'TODAY') {
+        if (filter === 'ANNA') {
+            _annaMicMode = true;
+            micEntries = getAnnadanamEntriesSorted();
+        } else if (filter === 'TODAY') {
+            _annaMicMode = false;
             micEntries = entries.filter(e => e.date === todayStr);
         } else {
+            _annaMicMode = false;
             micEntries = entries.slice();
         }
+        syncAnnaMicButtonsUI();
 
         currentMicIndex = 0;
         if (readingStyle === 'priest') {
@@ -9026,7 +9277,10 @@
 
     function syncListAudioPlayer() {
         const liveById = new Map(entries.map(e => [String(e.id), e]));
-        if (!micEntries || micEntries.length === 0) {
+        if (_annaMicMode) {
+            micEntries = getAnnadanamEntriesSorted();
+            if (currentMicIndex >= micEntries.length) currentMicIndex = 0;
+        } else if (!micEntries || micEntries.length === 0) {
             micEntries = [...entries];
             currentMicIndex = 0;
         } else {
@@ -9042,6 +9296,7 @@
             }
             if (currentMicIndex >= micEntries.length) currentMicIndex = 0;
         }
+        syncAnnaMicButtonsUI();
         syncBatchAndRepeatUI();
         const lapSel = document.getElementById('lapTemplateSelect');
         const mainSel = document.getElementById('micTemplateSelect');
@@ -9867,7 +10122,31 @@
         if (!autoActive) return;
 
         // Batch / Group Blessing logic (5 or 6 donors, then ONE collective blessing!)
+        // In dedicated Annasamaradhana mode: read ALL sponsors first, then ONE closing plural blessing at the very end!
         const isLastInList = currentMicIndex >= micEntries.length - 1;
+        if (_annaMicMode) {
+            if (isLastInList) {
+                const closingBless = getAnnaClosingBlessingText();
+                pushMediaNotification(true, `🙏 అన్నసమారాధన దాతలందరికీ ఆశీర్వాదం`);
+                const elHint = document.getElementById('lapProgressHint');
+                if (elHint) elHint.innerText = '🙏 అన్నసమారాధన సామూహిక ఆశీర్వాదం';
+                _autoNextTimer = setTimeout(() => {
+                    _autoNextTimer = null;
+                    if (_playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                    speakText(closingBless, () => {
+                        stopSpeech();
+                        showToast('✅ అన్నసమారాధన దాతలందరి పఠనం పూర్తయింది!', 'success', 3000);
+                    });
+                }, 420);
+                return;
+            }
+            _autoNextTimer = setTimeout(() => {
+                _autoNextTimer = null;
+                if (_playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                moveToNextDonorOrRepeat();
+            }, 520);
+            return;
+        }
         if (batchBlessingSize > 1) {
             _groupSpokenCount++;
             syncBatchAndRepeatUI();
@@ -10261,7 +10540,7 @@
         pushMediaNotification(true);
 
         const key = getEffectiveVoiceKey(item);
-        const useShortGroupText = Boolean(isAutoPlaying && batchBlessingSize > 1);
+        const useShortGroupText = Boolean(isAutoPlaying && (batchBlessingSize > 1 || _annaMicMode));
         const speechText = useShortGroupText ? buildDonorOnlyAnnouncementText(item) : buildAnnouncementText(item);
 
         const previewEl = document.getElementById('lapScriptPreview');
@@ -10317,6 +10596,7 @@
             window.AndroidBridge.stopCustomVoiceRecording();
         }
         isAutoPlaying = false;
+        _annaMicMode = false;
         _playbackState = 'IDLE';
         _groupSpokenCount = 0;
         _pendingGroupBlessing = false;
@@ -10326,6 +10606,7 @@
         const player = document.getElementById('listAudioPlayer');
         if (player) player.classList.remove('is-paused');
         syncBatchAndRepeatUI();
+        syncAnnaMicButtonsUI();
         renderHomePausedBanner();
         stopPlayerVisuals(false);
         clearMediaNotificationSafe();

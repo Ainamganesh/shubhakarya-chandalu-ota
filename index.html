@@ -1233,6 +1233,56 @@
             grid-template-columns: 1.32fr 1fr;
             gap: 6px;
         }
+        .fmt-mgr-group-label {
+            font-size: 0.68rem;
+            font-weight: 900;
+            color: #92400e;
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 3px 8px;
+            display: inline-block;
+            margin: 6px 0 4px;
+        }
+        .fmt-mgr-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 8px;
+            background: #fffdf8;
+            border: 1px solid rgba(217, 119, 6, 0.22);
+            border-radius: 10px;
+            margin-bottom: 5px;
+        }
+        .fmt-mgr-info { min-width: 0; flex: 1; }
+        .fmt-mgr-title {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #451a03;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .fmt-mgr-badge {
+            font-size: 0.58rem;
+            font-weight: 900;
+            padding: 1px 5px;
+            border-radius: 6px;
+            background: #e0f2fe;
+            color: #0369a1;
+            white-space: nowrap;
+        }
+        .fmt-mgr-badge.short { background: #dcfce7; color: #166534; }
+        .fmt-mgr-badge.long { background: #fef3c7; color: #92400e; }
+        .fmt-mgr-snippet {
+            font-size: 0.64rem;
+            color: #78350f;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-top: 2px;
+        }
         .home-two-col-date-mode {
             display: grid;
             grid-template-columns: 0.96fr 1.18fr;
@@ -2178,7 +2228,7 @@
                     <button type="button" class="action-tool-btn gold" style="justify-content:center;font-size:0.75rem;" onclick="previewSelectedVoice()">🔊 వాయిస్ వినండి</button>
                     <button type="button" class="action-tool-btn" style="justify-content:center;font-size:0.75rem;" onclick="stopSpeech()">⏹️ ఆపు</button>
                 </div>
-                <button type="button" class="action-tool-btn" style="margin-top:6px;width:100%;justify-content:center;font-size:0.76rem;background:#fffbeb;border-color:#f59e0b;color:#92400e;" onclick="openFormatEditorModal()">✏️ చదివే ఫార్మాట్‌లను మార్చండి (Edit Formats)</button>
+                <button type="button" class="action-tool-btn" style="margin-top:6px;width:100%;justify-content:center;font-size:0.76rem;background:#fffbeb;border-color:#f59e0b;color:#92400e;" onclick="openFormatEditorModal()">✏️ అన్ని చదివే ఫార్మాట్లు మార్చు (All Formats)</button>
                 <div id="voiceActiveSourceLabel" style="font-size:0.69rem;color:#0369a1;font-weight:700;margin-top:5px;"></div>
                 <div class="input-group" style="margin-top:8px;">
                     <label style="font-size:0.72rem;">Neural TTS సర్వర్ URL (Tailscale / HTTPS):</label>
@@ -2202,6 +2252,18 @@
                     <span id="voiceCacheStatus">📦 క్యాష్ ఆడియో: 0</span>
                     <button class="action-tool-btn" style="padding:4px 8px;font-size:0.72rem;" onclick="clearNaturalVoiceCache()">🧹 క్యాష్ క్లియర్</button>
                 </div>
+            </div>
+
+            <!-- 4a. ALL Customizable Formats (Short & Long) -->
+            <div class="settings-section" id="allFormatsSettingsCard" style="background:linear-gradient(180deg,#fffdf8 0%,#fff8eb 100%);border-color:#fcd34d;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                    <div class="settings-section-title" style="color:#92400e;margin:0;">✏️ అన్ని ఫార్మాట్లు (చిన్నవి &amp; పెద్దవి)</div>
+                    <button type="button" class="action-tool-btn" style="padding:3px 8px;font-size:0.66rem;color:#dc2626;" onclick="resetAllFormatTemplates()">↩️ అన్నీ డిఫాల్ట్</button>
+                </div>
+                <p style="font-size:0.69rem;color:#78350f;margin-bottom:4px;line-height:1.35;">
+                    చిన్న గ్రూప్ ప్లే పేర్ల నుండి పెద్ద ఆశీర్వాదాలు, కొత్త ఎంట్రీ కన్ఫర్మేషన్, అన్నదాన సామగ్రి మరియు WhatsApp మెసేజ్ వరకు <b>అన్ని 11 ఫార్మాట్లను</b> మీ ఇష్టప్రకారం మార్చుకోవచ్చు!
+                </p>
+                <div id="settingsAllFormatsList"></div>
             </div>
 
             <!-- 4b. Opening Balances (Accounting Reconciliation) -->
@@ -2229,7 +2291,7 @@
             <div class="settings-section" style="background:#f0f9ff;border-color:#bae6fd;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                     <div class="settings-section-title" style="color:#0369a1;margin:0;">🚀 ఆటోమేటిక్ లైవ్ అప్‌డేట్ (In-App OTA)</div>
-                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.8.0</span>
+                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.8.1</span>
                 </div>
                 <div id="otaVersionMeta" style="font-size:0.72rem;color:#334155;margin-bottom:6px;line-height:1.4;">
                     వెర్షన్ వివరాలు లోడ్ అవుతున్నాయి...
@@ -2241,7 +2303,7 @@
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                     <button type="button" class="action-tool-btn" style="background:#0284c7;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="manualCheckOta()">🔄 ఇప్పుడే అప్‌డేట్ తనిఖీ</button>
                     <button type="button" id="btnApplyOta" class="action-tool-btn" style="display:none;background:#047857;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="triggerApplyOta()">✨ రీలోడ్ చేయి</button>
-                    <button type="button" id="btnInstallNativeApk" class="action-tool-btn" style="display:none;background:#7c2d12;color:#fef3c7;border:1px solid #f59e0b;justify-content:center;font-size:0.72rem;grid-column:1 / -1;" onclick="triggerInstallNativeApk()">🔔 మీడియా నోటిఫికేషన్ APK ఇన్‌స్టాల్ (v2.8.0)</button>
+                    <button type="button" id="btnInstallNativeApk" class="action-tool-btn" style="display:none;background:#7c2d12;color:#fef3c7;border:1px solid #f59e0b;justify-content:center;font-size:0.72rem;grid-column:1 / -1;" onclick="triggerInstallNativeApk()">🔔 మీడియా నోటిఫికేషన్ APK ఇన్‌స్టాల్ (v2.8.1)</button>
                     <button type="button" id="btnRollbackOta" class="action-tool-btn" style="display:none;justify-content:center;font-size:0.75rem;" onclick="triggerRollbackOta()">↩️ రోల్‌బ్యాక్</button>
                 </div>
             </div>
@@ -2622,11 +2684,21 @@
         <div class="input-group">
             <label>ఏ ఫార్మాట్ మార్చాలి?</label>
             <select id="fmtEditorSelect" onchange="loadFormatIntoEditor()">
-                <option value="PRIEST">🙏 పంతులుగారి వైదిక శైలి (PRIEST)</option>
-                <option value="TEMPLE">🛕 ఆలయ ఆశీర్వాదం (TEMPLE)</option>
-                <option value="WEDDING">🎉 శుభకార్య ఆశీర్వాదం (WEDDING)</option>
-                <option value="FAST">⚡ క్లుప్త శైలి (FAST)</option>
-                <option value="CUSTOM">✏️ కస్టమ్ టెంప్లేట్ (CUSTOM)</option>
+                <optgroup label="చిన్న ఫార్మాట్లు (Short &amp; Group Play)">
+                    <option value="SHORT_ITEM">⚡ గ్రూప్ ప్లే — ఒక్కో దాత (చిన్నది)</option>
+                    <option value="GROUP_BLESSING">🙏 సామూహిక ఆశీర్వాదం (5 / 6 పేర్ల తర్వాత)</option>
+                    <option value="SINGLE_BLESSING">✨ వ్యక్తిగత ఆశీర్వాదం ({BLESSING})</option>
+                    <option value="FAST">⏱️ క్లుప్త శైలి (Fast Single)</option>
+                    <option value="ANNADANAM_ITEM">🍛 అన్నదాన సామగ్రి వాక్యం</option>
+                </optgroup>
+                <optgroup label="పెద్ద ఫార్మాట్లు (Full &amp; Detailed)">
+                    <option value="PRIEST">🔥 నేచురల్ పూర్తి ఆశీర్వాదం (Default)</option>
+                    <option value="TEMPLE">🛕 ఆలయ పఠనం (Temple Full)</option>
+                    <option value="WEDDING">🎉 శుభకార్య / వివాహ ఆశీర్వాదం</option>
+                    <option value="ENTRY_CONFIRM">✅ కొత్త ఎంట్రీ సేవ్ కన్ఫర్మేషన్</option>
+                    <option value="CUSTOM">✏️ కస్టమ్ టెంప్లేట్ (Custom)</option>
+                    <option value="WHATSAPP_THANKS">💬 WhatsApp ధన్యవాద మెసేజ్</option>
+                </optgroup>
             </select>
         </div>
         <div style="margin-bottom:6px;">
@@ -2640,6 +2712,10 @@
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{DEITY}')">{DEITY}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{BLESSING}')">{BLESSING}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{EVENT}')">{EVENT}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{SUBTITLE}')">{SUBTITLE}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{COUNT}')">{COUNT}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{QTY}')">{QTY}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{ITEM}')">{ITEM}</button>
             </div>
         </div>
         <div class="input-group">
@@ -2986,8 +3062,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.8.0';
-    const BUILTIN_WEB_VERSION_CODE = 11;
+    const BUILTIN_WEB_VERSION = '2.8.1';
+    const BUILTIN_WEB_VERSION_CODE = 12;
     let batchBlessingSize = parseInt(localStorage.getItem('chandalu_batch_blessing_size') || '5', 10);
     if (![1, 5, 6].includes(batchBlessingSize)) batchBlessingSize = 5;
     let repeatPlaylist = localStorage.getItem('chandalu_repeat_mode') !== '0';
@@ -3007,19 +3083,41 @@
 
     function getBlessingSentenceTe() {
         const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
-        return `ఈ ${d} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాన్ని చల్లగా చూడాలని కోరుకుంటున్నాము.`;
+        const tmpl = (typeof announcementTemplates === 'object' && announcementTemplates && announcementTemplates.SINGLE_BLESSING)
+            ? announcementTemplates.SINGLE_BLESSING
+            : 'ఈ {DEITY} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాన్ని చల్లగా చూడాలని కోరుకుంటున్నాము.';
+        return String(tmpl).replaceAll('{DEITY}', d).replaceAll('{EVENT}', String(eventTitle || '')).replaceAll('{SUBTITLE}', String(eventSubtitle || '')).replace(/\s{2,}/g, ' ').trim();
     }
     function getBlessingSentenceEn() {
         const d = (blessingDeity || 'Sri Anjaneya Swamy').trim();
         return `May ${d} always bless them and their family with health, peace, and prosperity.`;
     }
     const DEFAULT_ANNOUNCEMENT_TEMPLATES = {
+        SHORT_ITEM: '{VILLAGE}{PERSON}, {AMOUNT}.',
+        GROUP_BLESSING: 'పై {COUNT} మంది భక్తులను మరియు వారి కుటుంబ సభ్యులను ఈ {DEITY} ఎల్లప్పుడూ చల్లగా కాపాడి, ఆయురారోగ్య ఐశ్వర్యాలను ప్రసాదించాలని కోరుకుంటున్నాము.',
+        SINGLE_BLESSING: 'ఈ {DEITY} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాన్ని చల్లగా చూడాలని కోరుకుంటున్నాము.',
+        FAST: '{PERSON}, {VILLAGE} {AMOUNT}. {BLESSING}',
+        ANNADANAM_ITEM: 'అన్నదాన సేవ నిమిత్తం {QTY} {ITEM}',
         PRIEST: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
         TEMPLE: 'స్వామివారి భక్తులు {VILLAGE}{PERSON} సమర్పించిన చందా {AMOUNT}. {BLESSING}',
         WEDDING: 'నవదంపతులను ఆశీర్వదిస్తూ {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
-        FAST: '{PERSON}, {VILLAGE} {AMOUNT}. {BLESSING}',
-        CUSTOM: 'భక్తులు {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}'
+        ENTRY_CONFIRM: '{VILLAGE}{PERSON} సమర్పించిన {AMOUNT} నమోదయింది. {BLESSING}',
+        CUSTOM: 'భక్తులు {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
+        WHATSAPP_THANKS: 'నమస్కారం {NAME} గారు, "{EVENT}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక {AMOUNT} నమోదు చేయబడింది. {BLESSING} - {SUBTITLE}'
     };
+    const FORMAT_CATALOG = [
+        { key: 'SHORT_ITEM', group: 'short', title: '⚡ గ్రూప్ ప్లే — ఒక్కో దాత' },
+        { key: 'GROUP_BLESSING', group: 'short', title: '🙏 సామూహిక ఆశీర్వాదం (5/6)' },
+        { key: 'SINGLE_BLESSING', group: 'short', title: '✨ వ్యక్తిగత ఆశీర్వాదం' },
+        { key: 'FAST', group: 'short', title: '⏱️ క్లుప్త శైలి (Fast)' },
+        { key: 'ANNADANAM_ITEM', group: 'short', title: '🍛 అన్నదాన సామగ్రి' },
+        { key: 'PRIEST', group: 'long', title: '🔥 నేచురల్ పూర్తి ఆశీర్వాదం' },
+        { key: 'TEMPLE', group: 'long', title: '🛕 ఆలయ పఠనం (Full)' },
+        { key: 'WEDDING', group: 'long', title: '🎉 శుభకార్యం / వివాహం' },
+        { key: 'ENTRY_CONFIRM', group: 'long', title: '✅ కొత్త ఎంట్రీ కన్ఫర్మేషన్' },
+        { key: 'CUSTOM', group: 'long', title: '✏️ కస్టమ్ టెంప్లేట్' },
+        { key: 'WHATSAPP_THANKS', group: 'long', title: '💬 WhatsApp ధన్యవాదాలు' }
+    ];
 
     function normalizeVillageKey(v) {
         return String(v || '').toLowerCase().replace(/[\s.,\-_()]/g, '');
@@ -3066,7 +3164,10 @@
                 qty = qParts.slice(0, -1).join(' ');
             }
         }
-        return `అన్నదాన సేవ నిమిత్తం ${qty ? qty + ' ' : ''}${detail}`;
+        const tmpl = (typeof announcementTemplates === 'object' && announcementTemplates && announcementTemplates.ANNADANAM_ITEM)
+            ? announcementTemplates.ANNADANAM_ITEM
+            : 'అన్నదాన సేవ నిమిత్తం {QTY} {ITEM}';
+        return String(tmpl).replaceAll('{QTY}', qty).replaceAll('{ITEM}', detail).replace(/\s{2,}/g, ' ').trim();
     }
     function getEffectiveVoiceKey(item) {
         if (!item) return '';
@@ -3103,31 +3204,76 @@
     }
     let announcementTemplates = loadAnnouncementTemplates();
 
-    function renderAnnouncementFromTemplate(templateStr, item) {
-        if (!item) return '';
-        const villageRaw = (item.village && item.village !== '-') ? String(item.village).trim() : '';
+    function renderAnnouncementFromTemplate(templateStr, item, opts) {
+        const options = opts || {};
+        const safeItem = item || {};
+        const villageRaw = (safeItem.village && safeItem.village !== '-') ? String(safeItem.village).trim() : '';
         const villageText = (villageRaw && !isHomeVillageName(villageRaw)) ? `${villageRaw} నివాసి ` : '';
-        const personDescr = getDonorPersonDescriptionTe(item);
-        const amtWords = (item.mode === 'Item') ? formatItemSpokenTe(item) : numberToTeluguWords(item.amount);
+        const personDescr = getDonorPersonDescriptionTe(safeItem);
+        const qtyVal = safeItem.itemQty ? String(safeItem.itemQty).trim() : '500 ప్లేట్లు';
+        const itemVal = safeItem.itemDetails ? String(safeItem.itemDetails).trim() : 'భోజనం ప్లేట్లు';
+        const amtWords = (safeItem.mode === 'Item')
+            ? formatItemSpokenTe(safeItem)
+            : (options.rawAmount ? `రూ. ${Number(safeItem.amount || 0).toLocaleString('en-IN')}` : numberToTeluguWords(safeItem.amount));
         const deityName = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
-        const blessing = getBlessingSentenceTe();
+        const blessing = options.skipBlessingToken ? '' : getBlessingSentenceTe();
+        const countVal = String(options.count || (typeof batchBlessingSize !== 'undefined' ? batchBlessingSize : 5));
         return String(templateStr || DEFAULT_ANNOUNCEMENT_TEMPLATES.PRIEST)
             .replaceAll('{VILLAGE}', villageText)
             .replaceAll('{PERSON}', personDescr)
-            .replaceAll('{NAME}', String(item.name || ''))
-            .replaceAll('{FATHER}', String(item.father || ''))
+            .replaceAll('{NAME}', String(safeItem.name || ''))
+            .replaceAll('{FATHER}', String(safeItem.father || ''))
             .replaceAll('{AMOUNT}', amtWords)
             .replaceAll('{DEITY}', deityName)
             .replaceAll('{BLESSING}', blessing)
             .replaceAll('{EVENT}', String(eventTitle || ''))
+            .replaceAll('{SUBTITLE}', String(eventSubtitle || ''))
+            .replaceAll('{COUNT}', countVal)
+            .replaceAll('{QTY}', qtyVal)
+            .replaceAll('{ITEM}', itemVal)
             .replace(/\s{2,}/g, ' ')
             .trim();
     }
 
-    function openFormatEditorModal() {
+    function renderSettingsAllFormatsList() {
+        const box = document.getElementById('settingsAllFormatsList');
+        if (!box) return;
+        const shortItems = FORMAT_CATALOG.filter(f => f.group === 'short');
+        const longItems = FORMAT_CATALOG.filter(f => f.group === 'long');
+        const makeRow = (f) => {
+            const cur = String(announcementTemplates[f.key] || DEFAULT_ANNOUNCEMENT_TEMPLATES[f.key] || '');
+            const badgeCls = f.group === 'short' ? 'short' : 'long';
+            const badgeTxt = f.group === 'short' ? 'చిన్నది' : 'పెద్దది';
+            return `<div class="fmt-mgr-row">
+                <div class="fmt-mgr-info">
+                    <div class="fmt-mgr-title"><span>${f.title}</span><span class="fmt-mgr-badge ${badgeCls}">${badgeTxt}</span></div>
+                    <div class="fmt-mgr-snippet">${escapeExpHtml(cur)}</div>
+                </div>
+                <button type="button" class="action-tool-btn" style="padding:4px 8px;font-size:0.68rem;flex-shrink:0;" onclick="openFormatEditorModal('${f.key}')">✏️ మార్చు</button>
+            </div>`;
+        };
+        box.innerHTML =
+            `<div class="fmt-mgr-group-label">⚡ చిన్న ఫార్మాట్లు (Short &amp; Group Play)</div>` +
+            shortItems.map(makeRow).join('') +
+            `<div class="fmt-mgr-group-label">📜 పెద్ద ఫార్మాట్లు (Full, Confirmation &amp; WhatsApp)</div>` +
+            longItems.map(makeRow).join('');
+    }
+    function resetAllFormatTemplates() {
+        if (!confirm('అన్ని 11 ఫార్మాట్లను తిరిగి డిఫాల్ట్‌కి మార్చాలా?')) return;
+        announcementTemplates = { ...DEFAULT_ANNOUNCEMENT_TEMPLATES };
+        localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+        renderSettingsAllFormatsList();
+        updateAnnouncementPreview();
+        appendAuditLog('FMT_RESET_ALL', 'Reset all 11 formats to defaults');
+        showToast('↩️ అన్ని ఫార్మాట్లు డిఫాల్ట్‌కి మారాయి!', 'info');
+    }
+    function openFormatEditorModal(optKey) {
         const sel = document.getElementById('fmtEditorSelect');
         const mainSel = document.getElementById('micTemplateSelect');
-        if (sel && mainSel) sel.value = mainSel.value;
+        if (sel) {
+            if (optKey && DEFAULT_ANNOUNCEMENT_TEMPLATES[optKey]) sel.value = optKey;
+            else if (mainSel) sel.value = mainSel.value;
+        }
         loadFormatIntoEditor();
         document.getElementById('formatEditorModal').classList.add('active');
     }
@@ -3157,42 +3303,58 @@
         if (entries && entries.length > 0) return entries[0];
         return { name: 'శ్రీనివాస రావు', father: 'వెంకటేశ్వర్లు', relation: 'father', village: 'కొవ్వూరు', mode: 'Cash', amount: 1116 };
     }
+    function getFmtPreviewOptions(key) {
+        return {
+            rawAmount: key === 'WHATSAPP_THANKS',
+            skipBlessingToken: key === 'SINGLE_BLESSING' || key === 'GROUP_BLESSING' || key === 'SHORT_ITEM',
+            count: (typeof batchBlessingSize !== 'undefined' ? batchBlessingSize : 5)
+        };
+    }
     function updateFmtEditorPreview() {
+        const sel = document.getElementById('fmtEditorSelect');
         const ta = document.getElementById('fmtEditorTextarea');
         const pv = document.getElementById('fmtEditorPreviewText');
         if (!ta || !pv) return;
-        pv.innerText = renderAnnouncementFromTemplate(ta.value, getSampleDonorForPreview());
+        const key = sel ? sel.value : 'PRIEST';
+        const sample = getSampleDonorForPreview();
+        pv.innerText = renderAnnouncementFromTemplate(ta.value, sample, getFmtPreviewOptions(key));
     }
     function saveFormatFromEditor() {
         const sel = document.getElementById('fmtEditorSelect');
         const ta = document.getElementById('fmtEditorTextarea');
         if (!sel || !ta) return;
-        const key = sel.value || 'TEMPLE';
+        const key = sel.value || 'PRIEST';
         const val = ta.value.trim();
         if (!val) { showToast('ఫార్మాట్ ఖాళీగా ఉండకూడదు.', 'warning'); return; }
         announcementTemplates[key] = val;
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
-        const mainSel = document.getElementById('micTemplateSelect');
-        const lapSel = document.getElementById('lapTemplateSelect');
-        if (mainSel) mainSel.value = key;
-        if (lapSel) lapSel.value = key;
+        if (['PRIEST', 'TEMPLE', 'WEDDING', 'FAST', 'CUSTOM'].includes(key)) {
+            const mainSel = document.getElementById('micTemplateSelect');
+            const lapSel = document.getElementById('lapTemplateSelect');
+            if (mainSel) mainSel.value = key;
+            if (lapSel) lapSel.value = key;
+        }
+        renderSettingsAllFormatsList();
         updateAnnouncementPreview();
-        appendAuditLog('FMT_EDIT', `Updated ${key} announcement format`);
-        showToast('✅ చదివే ఫార్మాట్ సేవ్ అయింది!', 'success');
+        appendAuditLog('FMT_EDIT', `Updated ${key} format`);
+        showToast('✅ ఫార్మాట్ సేవ్ అయింది!', 'success');
     }
     function previewFormatInEditor() {
+        const sel = document.getElementById('fmtEditorSelect');
         const ta = document.getElementById('fmtEditorTextarea');
         if (!ta) return;
-        const text = renderAnnouncementFromTemplate(ta.value, getSampleDonorForPreview());
+        const key = sel ? sel.value : 'PRIEST';
+        const text = renderAnnouncementFromTemplate(ta.value, getSampleDonorForPreview(), getFmtPreviewOptions(key));
         speakText(text);
     }
     function resetCurrentFormatTemplate() {
         const sel = document.getElementById('fmtEditorSelect');
         if (!sel) return;
-        const key = sel.value || 'TEMPLE';
+        const key = sel.value || 'PRIEST';
         announcementTemplates[key] = DEFAULT_ANNOUNCEMENT_TEMPLATES[key];
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
         loadFormatIntoEditor();
+        renderSettingsAllFormatsList();
         updateAnnouncementPreview();
         showToast('↩️ డిఫాల్ట్ ఫార్మాట్ పునరుద్ధరించబడింది.', 'info');
     }
@@ -4389,12 +4551,8 @@
         const personDescr = getDonorPersonDescriptionTe(newEntry) + ' ';
 
         if (currentLang === 'te') {
-            if (newEntry.mode === 'Item') {
-                confirmationSpeech = `${vText}${personDescr}సమర్పించిన ${formatItemSpokenTe(newEntry)} నమోదయింది. ${getBlessingSentenceTe()}`;
-            } else {
-                const amtWords = numberToTeluguWords(newEntry.amount);
-                confirmationSpeech = `${vText}${personDescr}సమర్పించిన కానుక ${amtWords} నమోదయింది. ${getBlessingSentenceTe()}`;
-            }
+            const confTmpl = (announcementTemplates && announcementTemplates.ENTRY_CONFIRM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ENTRY_CONFIRM;
+            confirmationSpeech = renderAnnouncementFromTemplate(confTmpl, newEntry);
         } else {
             let relDescEn = newEntry.name;
             if (newEntry.father) {
@@ -4725,7 +4883,8 @@
 
         let msg = '';
         if (currentLang === 'te') {
-            msg = `నమస్కారం ${item.name} గారు, "${eventTitle}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక ${giftDesc} నమోదు చేయబడింది. ${getBlessingSentenceTe()} - ${eventSubtitle}`;
+            const waTmpl = (announcementTemplates && announcementTemplates.WHATSAPP_THANKS) || DEFAULT_ANNOUNCEMENT_TEMPLATES.WHATSAPP_THANKS;
+            msg = renderAnnouncementFromTemplate(waTmpl, item, { rawAmount: true });
         } else {
             msg = `Dear ${item.name}, your gracious gift of ${giftDesc} for "${eventTitle}" has been recorded. ${getBlessingSentenceEn()} - ${eventSubtitle}`;
         }
@@ -6038,10 +6197,14 @@
 
     function getGroupBlessingSentenceTe(count) {
         const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
-        if (count === 1) {
-            return `ఈ భక్తుడిని మరియు వీరి కుటుంబ సభ్యులను ఈ ${d} ఎల్లప్పుడూ చల్లగా కాపాడాలని కోరుకుంటున్నాము.`;
-        }
-        return `పై ${count} మంది భక్తులను మరియు వారి కుటుంబ సభ్యులను ఈ ${d} ఎల్లప్పుడూ చల్లగా కాపాడి, ఆయురారోగ్య ఐశ్వర్యాలను ప్రసాదించాలని కోరుకుంటున్నాము.`;
+        const tmpl = (announcementTemplates && announcementTemplates.GROUP_BLESSING) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_BLESSING;
+        return String(tmpl)
+            .replaceAll('{COUNT}', String(count || 1))
+            .replaceAll('{DEITY}', d)
+            .replaceAll('{EVENT}', String(eventTitle || ''))
+            .replaceAll('{SUBTITLE}', String(eventSubtitle || ''))
+            .replace(/\s{2,}/g, ' ')
+            .trim();
     }
 
     function buildDonorOnlyAnnouncementText(item) {
@@ -6049,11 +6212,8 @@
         if (item.customAnnouncement && String(item.customAnnouncement).trim()) {
             return String(item.customAnnouncement).trim();
         }
-        const villageRaw = (item.village && item.village !== '-') ? String(item.village).trim() : '';
-        const villageText = (villageRaw && !isHomeVillageName(villageRaw)) ? `${villageRaw} నివాసి ` : '';
-        const personDescr = getDonorPersonDescriptionTe(item);
-        const amtWords = (item.mode === 'Item') ? formatItemSpokenTe(item) : numberToTeluguWords(item.amount);
-        return `${villageText}${personDescr}, ${amtWords}.`.replace(/\s{2,}/g, ' ').trim();
+        const tmpl = (announcementTemplates && announcementTemplates.SHORT_ITEM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.SHORT_ITEM;
+        return renderAnnouncementFromTemplate(tmpl, item, { skipBlessingToken: true });
     }
 
     function savePlayerResumeState() {
@@ -6872,6 +7032,7 @@
                 ttsUrlInp.value = 'http://100.104.131.79:8092/tts';
             }
         }
+        renderSettingsAllFormatsList();
         updateVoiceCacheLabel();
         renderTrashBin();
         refreshOtaUi();

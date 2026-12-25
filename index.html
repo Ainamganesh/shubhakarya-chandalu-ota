@@ -1674,19 +1674,22 @@
                 </button>
             </div>
 
-            <!-- 4c. OTA Auto-Update Panel -->
+            <!-- 4c. OTA Auto-Update Panel (Seamless In-App Live Update) -->
             <div class="settings-section" style="background:#f0f9ff;border-color:#bae6fd;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <div class="settings-section-title" style="color:#0369a1;margin:0;">🚀 యాప్ అప్‌డేట్ (OTA Auto-Update)</div>
-                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.0.0</span>
+                    <div class="settings-section-title" style="color:#0369a1;margin:0;">🚀 ఆటోమేటిక్ లైవ్ అప్‌డేట్ (In-App OTA)</div>
+                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.2.0</span>
                 </div>
-                <div id="otaVersionMeta" style="font-size:0.72rem;color:#334155;margin-bottom:8px;line-height:1.4;">
+                <div id="otaVersionMeta" style="font-size:0.72rem;color:#334155;margin-bottom:6px;line-height:1.4;">
                     వెర్షన్ వివరాలు లోడ్ అవుతున్నాయి...
+                </div>
+                <div style="font-size:0.69rem;color:#0c4a6e;margin-bottom:8px;line-height:1.35;">
+                    ✨ Premium Purse / Premium Chits లాగే — APK మళ్లీ ఇన్‌స్టాల్ చేయాల్సిన అవసరం లేకుండానే కొత్త మార్పులు ఆటోమేటిక్‌గా బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అయ్యి యాప్‌లోనే అప్‌డేట్ అవుతాయి!
                 </div>
                 <div id="otaReleaseNotesBox" style="display:none;font-size:0.72rem;background:white;border:1px solid #bae6fd;border-radius:8px;padding:7px 9px;margin-bottom:8px;color:#0f172a;"></div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                    <button type="button" class="action-tool-btn" style="background:#0284c7;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="manualCheckOta()">🔍 అప్‌డేట్ తనిఖీ</button>
-                    <button type="button" id="btnApplyOta" class="action-tool-btn" style="display:none;background:#047857;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="triggerApplyOta()">⬇️ ఇప్పుడే అప్‌డేట్</button>
+                    <button type="button" class="action-tool-btn" style="background:#0284c7;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="manualCheckOta()">🔄 ఇప్పుడే అప్‌డేట్ తనిఖీ</button>
+                    <button type="button" id="btnApplyOta" class="action-tool-btn" style="display:none;background:#047857;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="triggerApplyOta()">✨ రీలోడ్ చేయి</button>
                     <button type="button" id="btnRollbackOta" class="action-tool-btn" style="display:none;justify-content:center;font-size:0.75rem;" onclick="triggerRollbackOta()">↩️ రోల్‌బ్యాక్</button>
                 </div>
             </div>
@@ -2345,7 +2348,7 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.1.0';
+    const BUILTIN_WEB_VERSION = '2.2.0';
 
     let activeFilter = 'ALL';
     let activeVillageFilter = 'ALL';
@@ -5286,6 +5289,10 @@
 
     function triggerApplyOta() {
         if (!_pendingOtaInfo) return;
+        if (_pendingOtaInfo.status === 'WEB_UPDATE_READY' && window.AndroidBridge && typeof window.AndroidBridge.reloadOtaNow === 'function') {
+            window.AndroidBridge.reloadOtaNow();
+            return;
+        }
         if (_pendingOtaInfo.status === 'APK_UPDATE_AVAILABLE' && _pendingOtaInfo.apkUrl) {
             window.AndroidBridge.downloadAndInstallApkOta(_pendingOtaInfo.apkUrl, _pendingOtaInfo.apkSha256 || '');
         } else if (window.AndroidBridge && typeof window.AndroidBridge.applyWebOtaUpdate === 'function') {
@@ -5306,7 +5313,23 @@
         const badgeEl = document.getElementById('otaStatusBadge');
         const notesEl = document.getElementById('otaReleaseNotesBox');
         const applyBtn = document.getElementById('btnApplyOta');
-        if (payload.status === 'WEB_UPDATE_AVAILABLE' || payload.status === 'APK_UPDATE_AVAILABLE') {
+        if (payload.status === 'WEB_UPDATE_READY') {
+            _pendingOtaInfo = payload;
+            if (badgeEl) {
+                badgeEl.innerText = 'READY!';
+                badgeEl.style.background = '#dcfce7';
+                badgeEl.style.color = '#166534';
+            }
+            if (notesEl) {
+                notesEl.style.display = 'block';
+                notesEl.innerText = `✨ v${payload.remoteWebVersion} బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అయింది! ${payload.releaseNotes || ''}`;
+            }
+            if (applyBtn) {
+                applyBtn.style.display = 'inline-flex';
+                applyBtn.innerText = '✨ ఇప్పుడే రీలోడ్';
+            }
+            showToast(`✨ కొత్త అప్‌డేట్ v${payload.remoteWebVersion} సిద్ధంగా ఉంది! సెట్టింగ్స్ → రీలోడ్ నొక్కండి (లేదా తదుపరి ఓపెన్‌లో ఆటోమేటిక్‌గా వస్తుంది).`, 'success', 5500);
+        } else if (payload.status === 'WEB_UPDATE_AVAILABLE' || payload.status === 'APK_UPDATE_AVAILABLE') {
             _pendingOtaInfo = payload;
             if (badgeEl) {
                 badgeEl.innerText = payload.status === 'APK_UPDATE_AVAILABLE' ? 'NEW APK!' : 'UPDATE!';

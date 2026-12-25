@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.1.0",
-  "webVersionCode": 3,
-  "nativeVersionName": "2.1.0",
-  "nativeVersionCode": 3,
+  "webVersion": "2.2.0",
+  "webVersionCode": 4,
+  "nativeVersionName": "2.2.0",
+  "nativeVersionCode": 4,
   "minNativeVersionCode": 2,
   "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/main/index.html",
-  "webSha256": "21e3eca3db5f0caaf8ef42953686e34f2f7441b7b1971e4e176aba85bb41bb53",
-  "apkUrl": "https://github.com/Ainamganesh/shubhakarya-chandalu-ota/releases/download/v2.1.0/Shubhakarya_Chandalu_OTA_Latest.apk",
-  "apkSha256": "7e062e6241755d5e16e063fda1d7bfa659bf16a6e7a601737688d7fdd0b4673a",
-  "releaseNotes": "v2.1.0: Added genuine FREE Microsoft Azure Neural Telugu Male (te-IN-MohanNeural) & Female (te-IN-ShrutiNeural) voices with live Preview button, clean 1.0f pitch (no robotic distortion), configurable Neural TTS Server URL (Tailscale/HTTPS), offline SHA-256 voice cache, and 24/7 Cloud Natural Telugu fallback.",
-  "publishedAt": "2026-12-25T05:13:49.983171+00:00"
+  "webSha256": "991e3b1a9f46955197fc5f3b6024740dd1ca1376704cbba64cbd2dc5c01778b0",
+  "apkUrl": "https://github.com/Ainamganesh/shubhakarya-chandalu-ota/releases/download/v2.2.0/Shubhakarya_Chandalu_OTA_Latest.apk",
+  "apkSha256": "f0bc719a256560cf67fa7feae8cbac1c928d7f1bb9a17ad555a09cdc31e8e6c0",
+  "releaseNotes": "v2.2.0: Seamless automatic in-app live OTA (Premium Purse / Premium Chits style) — checks silently on launch & resume, downloads + verifies SHA-256 + swaps in-place with zero APK reinstall prompts!",
+  "publishedAt": "2026-12-25T05:23:48.856422+00:00"
 }

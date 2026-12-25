@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.8.0",
-  "webVersionCode": 27,
+  "webVersion": "3.8.1",
+  "webVersionCode": 28,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/ddd459447f95730c5f5939f25f56b45cf389e7d0/index.html",
-  "webSha256": "8f75334085bb6018c4954793d057612735ddeec712e0bed595df2f40bc4f06ae",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/5fd9f185e7a622199962f139907e89d76383de75/index.html",
+  "webSha256": "879bea83a50d181be63aa2792a420cb38fbc84e78588d560781b06d1a3c1c8c1",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.8.0: అన్నసమారాధన దాతల కోసం ప్రత్యేక విభాగం (జాబితాలో కింద, ఐటమ్ వారీగా గ్రూప్ చేయబడింది) + '📢 అన్నీ చదువు' మైక్ బటన్! ఒకేసారి అన్ని పేర్లు చదివి చివర ఒక సామూహిక ఆశీర్వాదం ఇస్తుంది. Offline Voice Vault లో కూడా ఆటో ప్రీ-లోడ్.",
-  "publishedAt": "2026-12-25T13:34:44.153873+00:00"
+  "releaseNotes": "v3.8.1: చదివేటప్పుడు 2/3/4/5/6/7 మందికి బదులుగా సహజ తెలుగులో ఇద్దరు, ముగ్గురు, నలుగురు, ఐదుగురు, ఆరుగురు, ఏడుగురు దాతలు/భక్తులు అని స్పష్టంగా చదువుతుంది (గ్రూప్, వ్యాపార భాగస్వాములు & 5/6 సామూహిక ఆశీర్వాదం అన్నీ).",
+  "publishedAt": "2026-12-25T13:41:54.206044+00:00"
 }

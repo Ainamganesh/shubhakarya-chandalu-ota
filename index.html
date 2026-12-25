@@ -2291,7 +2291,7 @@
             <div class="settings-section" style="background:#f0f9ff;border-color:#bae6fd;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                     <div class="settings-section-title" style="color:#0369a1;margin:0;">🚀 ఆటోమేటిక్ లైవ్ అప్‌డేట్ (In-App OTA)</div>
-                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.8.1</span>
+                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.8.2</span>
                 </div>
                 <div id="otaVersionMeta" style="font-size:0.72rem;color:#334155;margin-bottom:6px;line-height:1.4;">
                     వెర్షన్ వివరాలు లోడ్ అవుతున్నాయి...
@@ -3062,8 +3062,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.8.1';
-    const BUILTIN_WEB_VERSION_CODE = 12;
+    const BUILTIN_WEB_VERSION = '2.8.2';
+    const BUILTIN_WEB_VERSION_CODE = 13;
     let batchBlessingSize = parseInt(localStorage.getItem('chandalu_batch_blessing_size') || '5', 10);
     if (![1, 5, 6].includes(batchBlessingSize)) batchBlessingSize = 5;
     let repeatPlaylist = localStorage.getItem('chandalu_repeat_mode') !== '0';
@@ -3101,7 +3101,7 @@
         PRIEST: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
         TEMPLE: 'స్వామివారి భక్తులు {VILLAGE}{PERSON} సమర్పించిన చందా {AMOUNT}. {BLESSING}',
         WEDDING: 'నవదంపతులను ఆశీర్వదిస్తూ {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
-        ENTRY_CONFIRM: '{VILLAGE}{PERSON} సమర్పించిన {AMOUNT} నమోదయింది. {BLESSING}',
+        ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
         CUSTOM: 'భక్తులు {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
         WHATSAPP_THANKS: 'నమస్కారం {NAME} గారు, "{EVENT}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక {AMOUNT} నమోదు చేయబడింది. {BLESSING} - {SUBTITLE}'
     };
@@ -3834,6 +3834,15 @@
                 try { window.AndroidBridge.clearVoiceCache(); } catch (_) {}
             }
         }
+        // One-time v2.8.2 default upgrade: read FULL script on every new entry (never overwrites user-customized text!)
+        if (!localStorage.getItem('chandalu_entry_confirm_full_v282')) {
+            localStorage.setItem('chandalu_entry_confirm_full_v282', '1');
+            const oldDef = '{VILLAGE}{PERSON} సమర్పించిన {AMOUNT} నమోదయింది. {BLESSING}';
+            if (!announcementTemplates.ENTRY_CONFIRM || announcementTemplates.ENTRY_CONFIRM.trim() === oldDef) {
+                announcementTemplates.ENTRY_CONFIRM = DEFAULT_ANNOUNCEMENT_TEMPLATES.ENTRY_CONFIRM;
+                try { localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates)); } catch (_) {}
+            }
+        }
         applyNeuralTtsStyleUrl();
         const lapSel = document.getElementById('lapTemplateSelect');
         const micSel = document.getElementById('micTemplateSelect');
@@ -4532,24 +4541,28 @@
             }, 5000);
         }
 
-        // If continuous mic player is PAUSED (Ganesh stepped to Entry tab mid-reading!), NEVER disturb the paused queue!
-        if (_playbackState === 'PAUSED') {
+        // Always read FULL script immediately on EVERY new donor save!
+        // If continuous queue was PAUSED, keep its donor index & group count untouched and restore paused UI right after reading.
+        const wasQueuePaused = (_playbackState === 'PAUSED');
+        const restorePausedUiIfNeeded = () => {
+            if (!wasQueuePaused) return;
+            syncBatchAndRepeatUI();
             renderHomePausedBanner();
+            pushMediaNotification(false);
+        };
+        if (wasQueuePaused) {
             if (recentBox && recentContent) {
-                recentContent.innerHTML += `<div style="margin-top:4px;font-size:0.7rem;color:#92400e;font-weight:800;">⏸️ మైక్ పాజ్‌లోనే ఉంది — కొత్త ఎంట్రీ సేవ్ అయింది!</div>`;
+                recentContent.innerHTML += `<div style="margin-top:4px;font-size:0.7rem;color:#92400e;font-weight:800;">⏸️ మైక్ పాజ్ క్యూ సురక్షితంగా ఉంది — కొత్త దాత పూర్తి వాక్యం చదువుతోంది...</div>`;
             }
-            showToast(`✅ #${newEntry.sno} నమోదయింది! (మైక్ పాజ్‌లోనే ఉంది)`, 'success', 2600);
-            return;
         }
-        // Feature: Immediately confirm and read saved entry (plays own voice if recorded on Home Screen!)
+
+        // Play own recorded voice if saved on Home Screen, else read FULL announcement script
         if (newEntry.voiceKey && hasCustomRecording(newEntry.voiceKey)) {
+            window.onAudioChunkFinished = restorePausedUiIfNeeded;
             window.AndroidBridge.playCustomVoiceRecording(newEntry.voiceKey, speechSpeed);
             return;
         }
         let confirmationSpeech = '';
-        const vText = (newEntry.village && newEntry.village !== '-' && !isHomeVillageName(newEntry.village)) ? `${newEntry.village} నివాసి ` : '';
-        const personDescr = getDonorPersonDescriptionTe(newEntry) + ' ';
-
         if (currentLang === 'te') {
             const confTmpl = (announcementTemplates && announcementTemplates.ENTRY_CONFIRM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ENTRY_CONFIRM;
             confirmationSpeech = renderAnnouncementFromTemplate(confTmpl, newEntry);
@@ -4566,7 +4579,7 @@
             }
         }
 
-        speakText(confirmationSpeech);
+        speakText(confirmationSpeech, restorePausedUiIfNeeded);
     }
 
     /* ══════════════════════════════════════════════════

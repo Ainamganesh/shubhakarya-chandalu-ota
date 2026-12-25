@@ -1396,6 +1396,179 @@
         .exp-bal-box { padding: 8px 6px !important; border-radius: 12px !important; }
         .event-main-name { font-size: 0.88rem !important; }
         .donor-card { padding: 8px 10px !important; margin-bottom: 6px !important; }
+        /* v3.0.0: Temple Appeals & Live Mic PA Hub */
+        .appeals-quick-strip {
+            display: grid;
+            grid-template-columns: 1.35fr 1fr;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .appeals-pill-btn {
+            border: 1.5px solid rgba(217, 119, 6, 0.42);
+            border-radius: 13px;
+            padding: 8px 10px;
+            font-size: 0.74rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px -2px rgba(120, 53, 15, 0.14);
+            transition: transform 0.14s ease;
+        }
+        .appeals-pill-btn:active { transform: scale(0.97); }
+        .appeals-pill-btn.gold {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            color: #78350f;
+        }
+        .appeals-pill-btn.mic {
+            background: linear-gradient(135deg, #7f1d1d 0%, #b91c1c 100%);
+            color: #fff7ed;
+            border-color: #f59e0b;
+        }
+        .appeals-pill-btn.mic.is-live {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            border-color: #a7f3d0;
+            box-shadow: 0 0 14px rgba(16, 185, 129, 0.55);
+        }
+        .pa-tab-bar {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 12px;
+            padding: 3px;
+            margin-bottom: 10px;
+        }
+        .pa-tab-btn {
+            border: none;
+            background: transparent;
+            color: #78350f;
+            font-size: 0.74rem;
+            font-weight: 900;
+            padding: 7px 6px;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        .pa-tab-btn.active {
+            background: linear-gradient(135deg, #5c1d0c 0%, #991b1b 100%);
+            color: #fef3c7;
+            box-shadow: 0 2px 8px rgba(92, 29, 12, 0.25);
+        }
+        .appeal-card {
+            background: #fffdf8;
+            border: 1px solid rgba(217, 119, 6, 0.28);
+            border-radius: 13px;
+            padding: 9px;
+            margin-bottom: 8px;
+        }
+        .appeal-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 5px;
+        }
+        .appeal-card-title {
+            font-size: 0.78rem;
+            font-weight: 900;
+            color: #451a03;
+            flex: 1;
+            min-width: 0;
+        }
+        .appeal-own-badge {
+            font-size: 0.58rem;
+            font-weight: 900;
+            padding: 2px 6px;
+            border-radius: 999px;
+            background: #dcfce7;
+            color: #166534;
+            white-space: nowrap;
+        }
+        .appeal-ta {
+            width: 100%;
+            min-height: 92px;
+            padding: 7px 8px;
+            border: 1px solid #fcd34d;
+            border-radius: 9px;
+            background: #ffffff;
+            color: #1f2937;
+            font-size: 0.76rem;
+            line-height: 1.42;
+            font-family: inherit;
+            resize: vertical;
+        }
+        .appeal-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin-top: 6px;
+            align-items: center;
+        }
+        .appeal-btn {
+            border: 1px solid rgba(217, 119, 6, 0.3);
+            background: #ffffff;
+            color: #451a03;
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-size: 0.67rem;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .appeal-btn.ai { background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; border: none; }
+        .appeal-btn.rec { background: #dc2626; color: #fff; border: none; }
+        .appeal-btn.rec.recording { background: #1f2937; }
+        .appeal-btn.play { background: #059669; color: #fff; border: none; }
+        .appeal-btn.save { background: #1d4ed8; color: #fff; border: none; }
+        .live-mic-stage {
+            background: linear-gradient(155deg, #240c06 0%, #5c1d0c 60%, #7c2d12 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            border-radius: 18px;
+            padding: 16px 14px;
+            text-align: center;
+            color: #fff7ed;
+        }
+        .live-mic-orb {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            margin: 6px auto 10px;
+            border: 3px solid #fde047;
+            background: linear-gradient(135deg, #b91c1c, #dc2626);
+            color: #ffffff;
+            font-size: 2.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(220, 38, 38, 0.45);
+            transition: all 0.2s ease;
+        }
+        .live-mic-orb.is-live {
+            background: linear-gradient(135deg, #059669, #10b981);
+            border-color: #a7f3d0;
+            box-shadow: 0 0 28px rgba(16, 185, 129, 0.78);
+            animation: lapPulse 1.2s ease-in-out infinite;
+        }
+        .vu-meter-track {
+            width: 100%;
+            height: 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+            margin: 10px 0 8px;
+        }
+        .vu-meter-fill {
+            height: 100%;
+            width: 4%;
+            background: linear-gradient(90deg, #10b981 0%, #fbbf24 65%, #ef4444 100%);
+            border-radius: 999px;
+            transition: width 0.08s linear;
+        }
         .fmt-mgr-group-label {
             font-size: 0.68rem;
             font-weight: 900;
@@ -2100,6 +2273,16 @@
             </div>
         </div>
 
+        <!-- Temple Public Appeals & Live Mic Quick Strip (v3.0.0) -->
+        <div class="appeals-quick-strip">
+            <button type="button" class="appeals-pill-btn gold" onclick="openAppealsHub('appeals')">
+                📣 ప్రకటనలు & పిలుపులు (<span id="appealsCountPill">4</span>)
+            </button>
+            <button type="button" class="appeals-pill-btn mic" id="listLiveMicBtn" onclick="openAppealsHub('livemic')">
+                🎙️ లైవ్ మైక్
+            </button>
+        </div>
+
         <div class="card">
             <!-- Search & Village Filter -->
             <div class="list-toolbar">
@@ -2499,7 +2682,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v2.9.1</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.0.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -2635,6 +2818,10 @@
             <button type="button" class="action-tool-btn" style="padding:4px 10px;font-size:0.74rem;background:#dc2626;color:white;border:none;" onclick="retryLastSpeech()">🔄 మళ్లీ ప్రయత్నించు</button>
         </div>
 
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0;">
+            <button type="button" class="appeals-pill-btn gold" style="padding:6px 8px;font-size:0.7rem;" onclick="closeMicModal(); openAppealsHub('appeals');">📣 ఆలయ ప్రకటనలు</button>
+            <button type="button" class="appeals-pill-btn mic" style="padding:6px 8px;font-size:0.7rem;" onclick="closeMicModal(); openAppealsHub('livemic');">🎙️ లైవ్ మైక్</button>
+        </div>
         <div style="display:flex;gap:6px;justify-content:center;margin:10px 0;flex-wrap:wrap;">
             <button class="action-tool-btn" onclick="prevDonor()" data-i18n="btnPrev">⏮️ మునుపటి</button>
             <button class="action-tool-btn gold" id="ttsPlayBtn" onclick="togglePlayCurrent()" data-i18n="btnPlay">▶️ చదువు</button>
@@ -2914,6 +3101,58 @@
             <button type="button" class="action-tool-btn" style="justify-content:center;font-size:0.78rem;" onclick="previewFormatInEditor()">🔊 వినండి</button>
         </div>
         <button type="button" class="action-tool-btn" style="width:100%;justify-content:center;font-size:0.74rem;color:#dc2626;" onclick="resetCurrentFormatTemplate()">↩️ డిఫాల్ట్ ఫార్మాట్‌కి మార్చు</button>
+    </div>
+</div>
+
+<!-- Temple Public Appeals & Live Mic PA Hub Modal (v3.0.0) -->
+<div class="modal-overlay" id="appealsHubModal">
+    <div class="modal-card" style="max-height:88vh;overflow-y:auto;">
+        <div class="modal-header">
+            <div class="modal-title">📣 ఆలయ ప్రకటనలు & లైవ్ మైక్</div>
+            <button class="modal-close-btn" onclick="closeAppealsHub()">✕</button>
+        </div>
+        <div class="pa-tab-bar">
+            <button type="button" class="pa-tab-btn active" id="paTabBtnAppeals" onclick="switchPaHubTab('appeals')">📣 ప్రకటనలు / పిలుపులు</button>
+            <button type="button" class="pa-tab-btn" id="paTabBtnLivemic" onclick="switchPaHubTab('livemic')">🎙️ లైవ్ మైక్ (స్పీకర్)</button>
+        </div>
+
+        <!-- Tab A: Editable Temple Appeals (with AI + Own Voice Recording!) -->
+        <div id="paPaneAppeals">
+            <div style="font-size:0.68rem;color:#78350f;background:#fffbeb;border:1px dashed #f59e0b;border-radius:9px;padding:5px 8px;margin-bottom:8px;line-height:1.35;">
+                💡 ఏ టెక్స్ట్ అయినా నేరుగా మార్చుకోండి — మార్చిన వెంటనే సేవ్ అయ్యి మైక్‌లో అలాగే చదువుతుంది! కోడ్స్: <b>{DEITY}</b>, <b>{HOME_VILLAGE}</b>, <b>{EVENT}</b>, <b>{SUBTITLE}</b>
+            </div>
+            <div id="appealsCardsContainer"></div>
+            <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px;">
+                <input type="text" id="newAppealTitleInput" placeholder="కొత్త ప్రకటన పేరు (ఉదా: ప్రసాద వితరణ)" style="padding:7px 9px;border:1px solid #fcd34d;border-radius:9px;font-size:0.74rem;">
+                <button type="button" class="appeal-btn ai" style="padding:7px 12px;font-size:0.74rem;" onclick="addNewCustomAppeal()">➕ చేర్చు</button>
+            </div>
+            <div style="margin-top:6px;text-align:right;">
+                <button type="button" class="appeal-btn" style="color:#dc2626;" onclick="resetAllDefaultAppeals()">↩️ డిఫాల్ట్ ప్రకటనలు</button>
+            </div>
+        </div>
+
+        <!-- Tab B: LIVE Mic-to-Speaker (PA Megaphone Mode) -->
+        <div id="paPaneLivemic" style="display:none;">
+            <div class="live-mic-stage">
+                <div style="font-size:0.78rem;font-weight:900;color:#fef3c7;">లైవ్ మైక్ → స్పీకర్ (PA మోడ్)</div>
+                <div id="liveMicStatusText" style="font-size:0.69rem;color:#fde68a;margin-top:2px;">ఆన్ చేస్తే మీరు మాట్లాడేది వెంటనే స్పీకర్‌లో వినిపిస్తుంది</div>
+                <button type="button" class="live-mic-orb" id="liveMicOrbBtn" onclick="toggleLiveMicPa()">🎙️</button>
+                <div id="liveMicBtnCaption" style="font-size:0.84rem;font-weight:900;color:#ffffff;">మైక్ ఆన్ చేయి</div>
+                <div class="vu-meter-track"><div class="vu-meter-fill" id="liveMicVuFill"></div></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:0.72rem;font-weight:800;color:#fde68a;">
+                    <span>🔊 వాల్యూమ్ బూస్ట్</span>
+                    <input type="range" id="liveMicGainSlider" min="0.5" max="3.0" step="0.1" value="1.2" oninput="updateLiveMicGain(this.value)" style="flex:1;accent-color:#fbbf24;">
+                    <span id="liveMicGainVal">1.2x</span>
+                </div>
+                <label style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:9px;font-size:0.68rem;color:#fef3c7;cursor:pointer;">
+                    <input type="checkbox" id="liveMicNoiseChk" checked>
+                    <span>నాయిస్ తగ్గింపు (Noise Suppression)</span>
+                </label>
+            </div>
+            <div style="font-size:0.68rem;color:#92400e;background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:7px 9px;margin-top:8px;line-height:1.4;">
+                ⚠️ <b>ఈల (Howling) రాకుండా జాగ్రత్త:</b> బ్లూటూత్ / AUX ఆలయ స్పీకర్‌ను ఫోన్ మైక్ నుండి కనీసం <b>4–6 అడుగుల దూరంలో</b> ఉంచండి.
+            </div>
+        </div>
     </div>
 </div>
 
@@ -3245,8 +3484,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.9.1';
-    const BUILTIN_WEB_VERSION_CODE = 15;
+    const BUILTIN_WEB_VERSION = '3.0.0';
+    const BUILTIN_WEB_VERSION_CODE = 16;
     let batchBlessingSize = parseInt(localStorage.getItem('chandalu_batch_blessing_size') || '5', 10);
     if (![1, 5, 6].includes(batchBlessingSize)) batchBlessingSize = 5;
     let repeatPlaylist = localStorage.getItem('chandalu_repeat_mode') !== '0';
@@ -4048,6 +4287,7 @@
         restorePlayerResumeState();
         syncBatchAndRepeatUI();
         renderHomePausedBanner();
+        saveTempleAppeals();
         refreshOtaUi();
         // Confirm healthy boot to OTA watchdog & silently check for updates
         if (window.AndroidBridge && typeof window.AndroidBridge.confirmOtaBoot === 'function') {
@@ -6360,7 +6600,322 @@
         showToast('🗑️ క్లిప్ తొలగించబడింది.', 'success');
     }
 
+    /* ══════════════════════════════════════════════════
+       v3.0.0: TEMPLE APPEALS & LIVE MIC PA ENGINE
+       ══════════════════════════════════════════════════ */
+    const DEFAULT_TEMPLE_APPEALS = [
+        {
+            id: 'appeal_chanda',
+            title: '🙏 చందాల పిలుపు (గుడి వద్దకు విచ్చేయండి)',
+            builtin: true,
+            text: 'ఓం నమః శివాయ. మన {HOME_VILLAGE} {DEITY} ఆలయ కార్యక్రమం ఘనంగా జరగాలని కోరుకుంటున్నాము. చందాలు సమర్పించదలచిన దాతలు మరియు భక్తులందరూ దయచేసి గుడి వద్దకు విచ్చేసి, తమ శక్తికొద్దీ విరాళాలు అందించి స్వామివారి అనుగ్రహం పొందవలసిందిగా ఆలయ కమిటీ తరపున సవినయంగా కోరుతున్నాము.'
+        },
+        {
+            id: 'appeal_sunday_anna',
+            title: '🍛 ఆదివారం అన్నదానం ఆహ్వానం',
+            builtin: true,
+            text: 'భక్తులందరికీ శుభ వార్త. ఈ ఆదివారం మన {HOME_VILLAGE} {DEITY} ఆలయ సన్నిధిలో మహా అన్నదాన కార్యక్రమం జరుగుతున్నది. గ్రామస్తులు మరియు భక్తులందరూ కుటుంబ సమేతంగా విచ్చేసి, స్వామివారి ప్రసాదాన్ని స్వీకరించి ఆశీస్సులు పొందవలసిందిగా మనవి చేస్తున్నాము.'
+        },
+        {
+            id: 'appeal_items',
+            title: '🥬 అన్నదాన సామగ్రి విరాళం పిలుపు',
+            builtin: true,
+            text: 'ఆదివారం జరగనున్న అన్నదాన కార్యక్రమం కోసం భోజనం ప్లేట్లు, మంచినీటి గ్లాసులు, కూరగాయలు, బియ్యం, వంటనూనె, పాలు, పెరుగు వంటి సామగ్రిని విరాళంగా ఇవ్వాలనుకునే దాతలు దయచేసి గుడి వద్ద ఉన్న కమిటీ సభ్యులను సంప్రదించి నమోదు చేయించుకోగలరు. ఈ {DEITY} మీకు మరియు మీ కుటుంబానికి ఎల్లప్పుడూ శుభాలను ప్రసాదించాలని కోరుకుంటున్నాము.'
+        },
+        {
+            id: 'appeal_blessing',
+            title: '✨ భక్తులకు సాధారణ ఆశీర్వాదం & ముగింపు',
+            builtin: true,
+            text: 'ఈ కార్యక్రమం విజయవంతంగా జరగడానికి సహకరించిన ప్రతి ఒక్క భక్తుడికి మరియు గ్రామస్తులందరికీ ఈ {DEITY} ఎల్లప్పుడూ ఆయురారోగ్య ఐశ్వర్యాలను ప్రసాదించి చల్లగా చూడాలని కోరుకుంటున్నాము. జై శ్రీరామ్, జై హనుమాన్.'
+        }
+    ];
+    function loadTempleAppeals() {
+        try {
+            const raw = localStorage.getItem('chandalu_temple_appeals');
+            if (!raw) return DEFAULT_TEMPLE_APPEALS.map(a => ({ ...a }));
+            const arr = JSON.parse(raw);
+            if (!Array.isArray(arr) || arr.length === 0) return DEFAULT_TEMPLE_APPEALS.map(a => ({ ...a }));
+            return arr;
+        } catch (_) {
+            return DEFAULT_TEMPLE_APPEALS.map(a => ({ ...a }));
+        }
+    }
+    let templeAppeals = loadTempleAppeals();
+    let appealRecordedIds = loadJsonArraySafe('chandalu_appeal_recorded_ids');
+    let _activeAppealRecordingId = '';
+    let _isLiveMicActive = false;
+    let _liveMicStream = null;
+    let _liveMicCtx = null;
+    let _liveMicGain = null;
+    let _liveMicAnalyser = null;
+    let _liveMicRaf = null;
+
+    function saveTempleAppeals() {
+        try { localStorage.setItem('chandalu_temple_appeals', JSON.stringify(templeAppeals)); } catch (_) {}
+        const pill = document.getElementById('appealsCountPill');
+        if (pill) pill.innerText = templeAppeals.length;
+    }
+    function saveAppealRecordedIds() {
+        try { localStorage.setItem('chandalu_appeal_recorded_ids', JSON.stringify(appealRecordedIds)); } catch (_) {}
+    }
+    function renderAppealTextResolved(rawText) {
+        return String(rawText || '')
+            .replaceAll('{DEITY}', (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim())
+            .replaceAll('{HOME_VILLAGE}', (homeVillage || 'లింగారాయుడు గూడెం').trim())
+            .replaceAll('{EVENT}', String(eventTitle || '').trim())
+            .replaceAll('{SUBTITLE}', String(eventSubtitle || '').trim())
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+    }
+    function openAppealsHub(tabName) {
+        const modal = document.getElementById('appealsHubModal');
+        if (modal) modal.classList.add('active');
+        switchPaHubTab(tabName === 'livemic' ? 'livemic' : 'appeals');
+        renderAppealsCards();
+        syncLiveMicUI();
+    }
+    function closeAppealsHub() {
+        const modal = document.getElementById('appealsHubModal');
+        if (modal) modal.classList.remove('active');
+    }
+    function switchPaHubTab(tab) {
+        const isMic = tab === 'livemic';
+        document.getElementById('paPaneAppeals').style.display = isMic ? 'none' : 'block';
+        document.getElementById('paPaneLivemic').style.display = isMic ? 'block' : 'none';
+        document.getElementById('paTabBtnAppeals').classList.toggle('active', !isMic);
+        document.getElementById('paTabBtnLivemic').classList.toggle('active', isMic);
+    }
+    function renderAppealsCards() {
+        const box = document.getElementById('appealsCardsContainer');
+        const pill = document.getElementById('appealsCountPill');
+        if (pill) pill.innerText = templeAppeals.length;
+        if (!box) return;
+        box.innerHTML = templeAppeals.map(a => {
+            const hasOwn = appealRecordedIds.includes(a.id);
+            const isRec = _isRecordingClipNow && _activeAppealRecordingId === a.id;
+            return `<div class="appeal-card">
+                <div class="appeal-card-head">
+                    <div class="appeal-card-title">${escapeExpHtml(a.title)}</div>
+                    ${hasOwn ? '<span class="appeal-own-badge">🎙️ నా వాయిస్ సిద్ధం</span>' : ''}
+                </div>
+                <textarea class="appeal-ta" oninput="onAppealTextInput('${escapeExpHtml(a.id)}', this.value)" onchange="saveSingleAppeal('${escapeExpHtml(a.id)}')">${escapeExpHtml(a.text)}</textarea>
+                <div class="appeal-actions">
+                    <button type="button" class="appeal-btn ai" onclick="speakAppealAi('${escapeExpHtml(a.id)}')">🔊 AI చదువు</button>
+                    <button type="button" class="appeal-btn rec ${isRec ? 'recording' : ''}" onclick="toggleAppealVoiceRecord('${escapeExpHtml(a.id)}')">${isRec ? '⏹️ ఆపు' : '🔴 రికార్డ్'}</button>
+                    ${hasOwn ? `<button type="button" class="appeal-btn play" onclick="playAppealOwnVoice('${escapeExpHtml(a.id)}')">▶️ నా వాయిస్</button>` : ''}
+                    ${hasOwn ? `<button type="button" class="appeal-btn" style="color:#dc2626;" onclick="deleteAppealOwnVoice('${escapeExpHtml(a.id)}')">🗑️</button>` : ''}
+                    <button type="button" class="appeal-btn save" onclick="saveSingleAppeal('${escapeExpHtml(a.id)}')">💾 సేవ్</button>
+                    ${a.builtin
+                        ? `<button type="button" class="appeal-btn" style="margin-left:auto;" onclick="resetSingleAppeal('${escapeExpHtml(a.id)}')">↩️</button>`
+                        : `<button type="button" class="appeal-btn" style="margin-left:auto;color:#dc2626;" onclick="deleteCustomAppeal('${escapeExpHtml(a.id)}')">✕</button>`}
+                </div>
+            </div>`;
+        }).join('');
+    }
+    function onAppealTextInput(id, val) {
+        const a = templeAppeals.find(x => x.id === id);
+        if (a) a.text = val;
+        saveTempleAppeals();
+    }
+    function saveSingleAppeal(id) {
+        saveTempleAppeals();
+        appendAuditLog('APPEAL_EDIT', `Saved temple appeal ${id}`);
+        showToast('✅ ప్రకటన సేవ్ అయింది — మైక్‌లో ఇదే చదువుతుంది!', 'success', 2000);
+    }
+    function speakAppealAi(id) {
+        const a = templeAppeals.find(x => x.id === id);
+        if (!a) return;
+        if (_isLiveMicActive) stopLiveMicPa();
+        const text = renderAppealTextResolved(a.text);
+        if (!text) { showToast('ప్రకటన వాక్యం ఖాళీగా ఉంది.', 'warning'); return; }
+        speakText(text);
+        showToast('🔊 ప్రకటన చదువుతోంది...', 'info', 1800);
+    }
+    function toggleAppealVoiceRecord(id) {
+        if (_isLiveMicActive) stopLiveMicPa();
+        if (!(window.AndroidBridge && typeof window.AndroidBridge.startClipRecording === 'function')) {
+            showToast('వాయిస్ రికార్డింగ్ Android యాప్‌లో మాత్రమే పనిచేస్తుంది.', 'warning');
+            return;
+        }
+        if (_isRecordingClipNow) {
+            window.AndroidBridge.stopClipRecording();
+            return;
+        }
+        _activeAppealRecordingId = id;
+        _isRecordingClipNow = true;
+        renderAppealsCards();
+        window.AndroidBridge.startClipRecording('appeal_' + id);
+    }
+    function playAppealOwnVoice(id) {
+        if (_isLiveMicActive) stopLiveMicPa();
+        if (window.AndroidBridge && typeof window.AndroidBridge.playClipRecording === 'function') {
+            window.AndroidBridge.playClipRecording('appeal_' + id, speechSpeed);
+            showToast('▶️ మీ స్వంత రికార్డ్ ప్లే అవుతోంది...', 'success', 1800);
+        }
+    }
+    function deleteAppealOwnVoice(id) {
+        if (window.AndroidBridge && typeof window.AndroidBridge.deleteClipRecording === 'function') {
+            window.AndroidBridge.deleteClipRecording('appeal_' + id);
+        }
+        appealRecordedIds = appealRecordedIds.filter(x => x !== id);
+        saveAppealRecordedIds();
+        renderAppealsCards();
+        showToast('🗑️ రికార్డ్ చేసిన వాయిస్ తొలగించబడింది.', 'info');
+    }
+    function addNewCustomAppeal() {
+        const inp = document.getElementById('newAppealTitleInput');
+        const title = (inp && inp.value.trim()) ? inp.value.trim() : `ప్రత్యేక ప్రకటన #${templeAppeals.length + 1}`;
+        templeAppeals.push({
+            id: 'custom_' + Date.now(),
+            title: '📣 ' + title,
+            builtin: false,
+            text: `భక్తులందరికీ విజ్ఞప్తి. మన {HOME_VILLAGE} {DEITY} ఆలయ కార్యక్రమంలో పాల్గొని స్వామివారి అనుగ్రహం పొందవలసిందిగా కోరుకుంటున్నాము.`
+        });
+        if (inp) inp.value = '';
+        saveTempleAppeals();
+        renderAppealsCards();
+        showToast('✅ కొత్త ప్రకటన యాడ్ అయింది!', 'success');
+    }
+    function deleteCustomAppeal(id) {
+        deleteAppealOwnVoice(id);
+        templeAppeals = templeAppeals.filter(x => x.id !== id);
+        saveTempleAppeals();
+        renderAppealsCards();
+    }
+    function resetSingleAppeal(id) {
+        const def = DEFAULT_TEMPLE_APPEALS.find(x => x.id === id);
+        const cur = templeAppeals.find(x => x.id === id);
+        if (def && cur) {
+            cur.text = def.text;
+            saveTempleAppeals();
+            renderAppealsCards();
+            showToast('↩️ డిఫాల్ట్ ప్రకటన పునరుద్ధరించబడింది.', 'info');
+        }
+    }
+    function resetAllDefaultAppeals() {
+        if (!confirm('డిఫాల్ట్ ప్రకటనలను మళ్లీ పునరుద్ధరించాలా? (మీ కస్టమ్ ప్రకటనలు ఉంటాయి)')) return;
+        const customOnly = templeAppeals.filter(x => !x.builtin);
+        templeAppeals = DEFAULT_TEMPLE_APPEALS.map(a => ({ ...a })).concat(customOnly);
+        saveTempleAppeals();
+        renderAppealsCards();
+        showToast('↩️ డిఫాల్ట్ ప్రకటనలు సిద్ధం!', 'info');
+    }
+
+    // LIVE Mic-to-Speaker (PA Megaphone Mode) using Web Audio API
+    function syncLiveMicUI() {
+        const orb = document.getElementById('liveMicOrbBtn');
+        const cap = document.getElementById('liveMicBtnCaption');
+        const st = document.getElementById('liveMicStatusText');
+        const stripBtn = document.getElementById('listLiveMicBtn');
+        if (orb) orb.classList.toggle('is-live', _isLiveMicActive);
+        if (cap) cap.innerText = _isLiveMicActive ? '⏹️ లైవ్ మైక్ ఆపు' : 'మైక్ ఆన్ చేయి';
+        if (st) st.innerText = _isLiveMicActive ? '🟢 LIVE — మీ మాటలు స్పీకర్‌లో వినిపిస్తున్నాయి!' : 'ఆన్ చేస్తే మీరు మాట్లాడేది వెంటనే స్పీకర్‌లో వినిపిస్తుంది';
+        if (stripBtn) {
+            stripBtn.classList.toggle('is-live', _isLiveMicActive);
+            stripBtn.innerText = _isLiveMicActive ? '🟢 LIVE ON (ఆపు)' : '🎙️ లైవ్ మైక్';
+        }
+    }
+    function updateLiveMicGain(val) {
+        const g = Math.max(0.5, Math.min(3.0, Number(val) || 1.2));
+        const lbl = document.getElementById('liveMicGainVal');
+        if (lbl) lbl.innerText = g.toFixed(1) + 'x';
+        if (_liveMicGain) _liveMicGain.gain.value = g;
+    }
+    function startLiveMicVuLoop() {
+        if (!_liveMicAnalyser) return;
+        const data = new Uint8Array(_liveMicAnalyser.frequencyBinCount);
+        const fill = document.getElementById('liveMicVuFill');
+        const tick = () => {
+            if (!_isLiveMicActive || !_liveMicAnalyser) return;
+            _liveMicAnalyser.getByteTimeDomainData(data);
+            let sum = 0;
+            for (let i = 0; i < data.length; i++) {
+                const v = (data[i] - 128) / 128;
+                sum += v * v;
+            }
+            const rms = Math.sqrt(sum / data.length);
+            const pct = Math.min(100, Math.max(4, Math.round(rms * 240)));
+            if (fill) fill.style.width = pct + '%';
+            _liveMicRaf = requestAnimationFrame(tick);
+        };
+        tick();
+    }
+    async function startLiveMicPa() {
+        if (!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia)) {
+            showToast('ఈ డివైజ్‌లో లైవ్ మైక్ సపోర్ట్ లేదు.', 'warning');
+            return;
+        }
+        try {
+            if (_playbackState === 'PLAYING') pausePlayback();
+            const noiseOn = document.getElementById('liveMicNoiseChk') ? document.getElementById('liveMicNoiseChk').checked : true;
+            _liveMicStream = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: false, noiseSuppression: noiseOn, autoGainControl: true }
+            });
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            _liveMicCtx = new AudioCtx();
+            const src = _liveMicCtx.createMediaStreamSource(_liveMicStream);
+            _liveMicGain = _liveMicCtx.createGain();
+            const slider = document.getElementById('liveMicGainSlider');
+            _liveMicGain.gain.value = slider ? (Number(slider.value) || 1.2) : 1.2;
+            const comp = _liveMicCtx.createDynamicsCompressor();
+            comp.threshold.value = -14;
+            comp.ratio.value = 6;
+            _liveMicAnalyser = _liveMicCtx.createAnalyser();
+            _liveMicAnalyser.fftSize = 256;
+            src.connect(_liveMicGain);
+            _liveMicGain.connect(comp);
+            comp.connect(_liveMicAnalyser);
+            _liveMicAnalyser.connect(_liveMicCtx.destination);
+            _isLiveMicActive = true;
+            syncLiveMicUI();
+            startLiveMicVuLoop();
+            showToast('🟢 లైవ్ మైక్ ఆన్ అయింది! స్పష్టంగా మాట్లాడండి.', 'success', 2200);
+        } catch (err) {
+            stopLiveMicPa();
+            showToast('⚠️ మైక్ పర్మిషన్ అందలేదు లేదా లైవ్ ఆడియో అందుబాటులో లేదు.', 'error', 3600);
+        }
+    }
+    function stopLiveMicPa() {
+        _isLiveMicActive = false;
+        if (_liveMicRaf) { cancelAnimationFrame(_liveMicRaf); _liveMicRaf = null; }
+        if (_liveMicStream) {
+            try { _liveMicStream.getTracks().forEach(t => t.stop()); } catch (_) {}
+            _liveMicStream = null;
+        }
+        if (_liveMicCtx) {
+            try { _liveMicCtx.close(); } catch (_) {}
+            _liveMicCtx = null;
+        }
+        _liveMicGain = null;
+        _liveMicAnalyser = null;
+        const fill = document.getElementById('liveMicVuFill');
+        if (fill) fill.style.width = '4%';
+        syncLiveMicUI();
+    }
+    function toggleLiveMicPa() {
+        if (_isLiveMicActive) {
+            stopLiveMicPa();
+            showToast('⏹️ లైవ్ మైక్ ఆపబడింది.', 'info', 1600);
+        } else {
+            startLiveMicPa();
+        }
+    }
+
     window.onClipRecordingState = function(clipId, recording, exists) {
+        if (clipId && String(clipId).startsWith('appeal_')) {
+            _isRecordingClipNow = Boolean(recording);
+            const aId = String(clipId).slice(7);
+            if (!recording) {
+                _activeAppealRecordingId = '';
+                if (exists && !appealRecordedIds.includes(aId)) {
+                    appealRecordedIds.push(aId);
+                    saveAppealRecordedIds();
+                    showToast('✅ ప్రకటనకు మీ స్వంత వాయిస్ సేవ్ అయింది!', 'success');
+                }
+            }
+            renderAppealsCards();
+            return;
+        }
         _isRecordingClipNow = Boolean(recording);
         const btn = document.getElementById('btnClipRecordNew');
         if (!recording) {
@@ -6379,6 +6934,8 @@
 
     window.onClipRecordingError = function(msg) {
         _isRecordingClipNow = false;
+        _activeAppealRecordingId = '';
+        renderAppealsCards();
         const btn = document.getElementById('btnClipRecordNew');
         if (btn) { btn.innerText = '🔴 రికార్డ్'; btn.style.background = '#b45309'; }
         if (_activeRecordingClipId) {
@@ -7571,7 +8128,9 @@
             transfers,
             trashItems,
             auditLog,
-            customClips
+            customClips,
+            templeAppeals,
+            appealRecordedIds
         };
         const jsonText = JSON.stringify(envelope, null, 2);
         const fileName = `Chandalu_Backup_${new Date().toISOString().split('T')[0]}.json`;
@@ -7653,6 +8212,14 @@
                     if (Array.isArray(parsed.customClips)) {
                         customClips = parsed.customClips;
                         saveCustomClipsMeta();
+                    }
+                    if (Array.isArray(parsed.templeAppeals) && parsed.templeAppeals.length > 0) {
+                        templeAppeals = parsed.templeAppeals;
+                        saveTempleAppeals();
+                    }
+                    if (Array.isArray(parsed.appealRecordedIds)) {
+                        appealRecordedIds = parsed.appealRecordedIds;
+                        saveAppealRecordedIds();
                     }
                     if (parsed.blessingDeity) {
                         blessingDeity = String(parsed.blessingDeity);

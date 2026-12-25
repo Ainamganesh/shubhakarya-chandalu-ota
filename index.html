@@ -2739,7 +2739,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.3.0</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.4.0</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -2930,7 +2930,7 @@
                 <div class="st-acc-icon" style="background:#dcfce7;color:#166534;">🔄</div>
                 <div class="st-acc-meta">
                     <div class="st-acc-title">మల్టీ-ఫోన్ సింక్ (2 ఫోన్లు ఒకే డేటా)</div>
-                    <div class="st-acc-sub" id="stSyncSummary">Tailscale / WiFi • ఆటో-సింక్ యాక్టివ్</div>
+                    <div class="st-acc-sub" id="stSyncSummary">VPN/Tailscale లేదు • ఆటో-HTTPS సింక్</div>
                 </div>
                 <span id="syncSettingsBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#fef3c7;color:#92400e;">సింక్</span>
                 <span class="st-acc-chev">›</span>
@@ -2941,11 +2941,17 @@
                 </div>
                 <label style="display:flex;align-items:center;gap:8px;font-size:0.74rem;font-weight:800;color:#0f172a;margin-bottom:7px;cursor:pointer;">
                     <input type="checkbox" id="setSyncEnabledInput" style="width:17px;height:17px;" checked>
-                    ఆటో-సింక్ ఎనేబుల్ (ప్రతి 10 సెకన్లు + సేవ్ అయిన వెంటనే)
+                    ఆటో-సింక్ ఎనేబుల్ (సాధారణ 4G/5G/WiFi — VPN అక్కర్లేదు)
                 </label>
-                <div class="input-group" style="margin-bottom:6px;">
-                    <label style="font-size:0.7rem;">సింక్ సర్వర్ URL (Tailscale / WiFi):</label>
-                    <input type="text" id="setSyncUrlInput" placeholder="http://100.104.131.79:8093" style="font-size:0.74rem;">
+                <div class="home-two-col" style="margin-bottom:6px;">
+                    <div class="input-group" style="margin:0;">
+                        <label style="font-size:0.7rem;">🔐 సింక్ పాస్‌కోడ్ (6 అంకెలు):</label>
+                        <input type="tel" id="setSyncKeyInput" placeholder="6 అంకెల కోడ్" maxlength="16" style="font-size:0.8rem;font-weight:800;letter-spacing:1px;">
+                    </div>
+                    <div class="input-group" style="margin:0;">
+                        <label style="font-size:0.7rem;">ఈ ఫోన్ పేరు:</label>
+                        <input type="text" id="setSyncDeviceLabelInput" placeholder="ఫోన్-2" style="font-size:0.74rem;">
+                    </div>
                 </div>
                 <div class="home-two-col" style="margin-bottom:6px;">
                     <div class="input-group" style="margin:0;">
@@ -2953,8 +2959,8 @@
                         <input type="text" id="setSyncWorkspaceInput" placeholder="main" style="font-size:0.74rem;">
                     </div>
                     <div class="input-group" style="margin:0;">
-                        <label style="font-size:0.7rem;">ఈ ఫోన్ పేరు:</label>
-                        <input type="text" id="setSyncDeviceLabelInput" placeholder="ఫోన్-1" style="font-size:0.74rem;">
+                        <label style="font-size:0.7rem;">సర్వర్ URL (ఆటో-అప్‌డేట్):</label>
+                        <input type="text" id="setSyncUrlInput" placeholder="https://...trycloudflare.com" style="font-size:0.68rem;">
                     </div>
                 </div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px;">
@@ -2965,8 +2971,8 @@
                 <div id="syncDevicesListBox" style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin-bottom:7px;">
                     <div style="padding:6px 8px;font-size:0.69rem;color:#64748b;">ఇంకా సింక్ కాలేదు.</div>
                 </div>
-                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:6px 8px;font-size:0.66rem;color:#1e3a8a;line-height:1.4;">
-                    <b>2వ ఫోన్ సెటప్:</b> (1) Tailscale ఇన్‌స్టాల్ చేసి అదే ఖాతాతో సైన్-ఇన్ చేయండి. (2) అదే <b>v3.3.0</b> APK ఇన్‌స్టాల్ చేయండి. (3) వర్క్‌స్పేస్ కోడ్ <b>main</b> ఉంచి ఫోన్ పేరు <b>ఫోన్-2</b> అని మార్చండి — రెండు ఫోన్లలోనూ ఒకే డేటా (Δ ₹0.00) వస్తుంది! *(సొంత మైక్ ఆడియో ఫైల్స్ మాత్రం ఆ ఫోన్‌లోనే ఉంటాయి.)*
+                <div style="background:#ecfdf5;border:1px solid #6ee7b7;border-radius:9px;padding:6px 8px;font-size:0.66rem;color:#065f46;line-height:1.4;">
+                    <b>VPN / Tailscale అవసరం లేదు!</b> 2వ ఫోన్‌లో కేవలం <b>6 అంకెల సింక్ పాస్‌కోడ్</b> ఎంటర్ చేసి <b>💾 సింక్ సేవ్</b> నొక్కండి — సాధారణ 4G/5G/WiFiలో రెండు ఫోన్లలోనూ ఒకే డేటా & <b>Mohan</b> తెలుగు వాయిస్ పనిచేస్తాయి! *(సొంత మైక్ రికార్డింగ్‌లు మాత్రం ఆ ఫోన్‌లోనే ఉంటాయి.)*
                 </div>
             </div>
         </details>
@@ -2979,7 +2985,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.3.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.4.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3926,12 +3932,14 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.3.0';
-    const BUILTIN_WEB_VERSION_CODE = 19;
+    const BUILTIN_WEB_VERSION = '3.4.0';
+    const BUILTIN_WEB_VERSION_CODE = 20;
     /* ══════════════════════════════════════════════════
-       MULTI-PHONE TAILSCALE SQLITE SYNC ENGINE (v3.3.0)
+       MULTI-PHONE VPN-FREE HTTPS & TAILSCALE SYNC (v3.4.0)
        ══════════════════════════════════════════════════ */
     const DEFAULT_SYNC_URL = 'http://100.104.131.79:8093';
+    const SYNC_DISCOVERY_RAW = 'https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/main/sync_endpoint.json';
+    const SYNC_DISCOVERY_API = 'https://api.github.com/repos/Ainamganesh/shubhakarya-chandalu-ota/contents/sync_endpoint.json';
     let _suppressSyncPush = false;
     let _syncInFlight = false;
     let _syncDebounceTimer = null;
@@ -3939,9 +3947,12 @@
     let _syncLastState = 'idle';
     let _syncLastServerTotals = null;
     let _syncLastDevices = [];
+    let _syncLastDiscoverAt = 0;
     let _syncLastTime = parseInt(localStorage.getItem('chandalu_sync_last_at') || '0', 10) || 0;
     let syncEnabled = localStorage.getItem('chandalu_sync_enabled') !== '0';
     let syncServerUrl = (localStorage.getItem('chandalu_sync_url') || DEFAULT_SYNC_URL).replace(/\/+$/, '');
+    let syncTunnelTtsUrl = (localStorage.getItem('chandalu_tts_tunnel_url') || '').replace(/\/+$/, '');
+    let syncKey = (localStorage.getItem('chandalu_sync_key') || '').trim();
     let syncWorkspace = (localStorage.getItem('chandalu_sync_workspace') || 'main').replace(/[^a-zA-Z0-9_\-]/g, '') || 'main';
     let syncDeviceId = localStorage.getItem('chandalu_sync_device_id') || '';
     if (!syncDeviceId) {
@@ -4206,9 +4217,15 @@
             if (strip) strip.className = 'sync-strip warn';
             if (txt) txt.innerText = `⚠️ సింక్ తేడా: ₹${drift} — నొక్కి రీ-సింక్ చేయండి`;
             if (badge) { badge.innerText = 'చెక్!'; badge.style.background = '#ffedd5'; badge.style.color = '#9a3412'; }
+        } else if (_syncLastState === 'auth') {
+            if (strip) strip.className = 'sync-strip warn';
+            if (txt) txt.innerText = '🔐 సింక్ పాస్‌కోడ్ ఎంటర్ చేయండి (VPN లేదు)';
+            if (rt) rt.innerText = 'సెట్టింగ్స్ ›';
+            if (badge) { badge.innerText = 'కోడ్?'; badge.style.background = '#ffedd5'; badge.style.color = '#9a3412'; }
+            if (sumEl) sumEl.innerText = '🔐 6 అంకెల సింక్ పాస్‌కోడ్ అవసరం';
         } else {
             if (strip) strip.className = 'sync-strip off';
-            if (txt) txt.innerText = '🔴 ఆఫ్‌లైన్ — లోకల్‌లో సేవ్ ఉంది (Tailscale ఆన్ చేయండి)';
+            if (txt) txt.innerText = '🔴 ఆఫ్‌లైన్ — లోకల్‌లో సేవ్ ఉంది (నెట్ చెక్ చేయండి)';
             if (rt) rt.innerText = '↻ మళ్లీ';
             if (badge) { badge.innerText = 'ఆఫ్‌లైన్'; badge.style.background = '#fee2e2'; badge.style.color = '#991b1b'; }
             if (sumEl) sumEl.innerText = 'ఆఫ్‌లైన్ (నెట్ రాగానే ఆటో-సింక్)';
@@ -4246,6 +4263,42 @@
             if (timer) clearTimeout(timer);
         }
     }
+    function getSyncHeaders(extra) {
+        const h = { ...(extra || {}) };
+        if (syncKey) h['X-Chandalu-Key'] = syncKey;
+        return h;
+    }
+    async function discoverRemoteSyncEndpoint(force) {
+        const now = Date.now();
+        if (!force && _syncLastDiscoverAt && (now - _syncLastDiscoverAt) < 30000) return '';
+        _syncLastDiscoverAt = now;
+        try {
+            let obj = null;
+            try {
+                const r1 = await fetchWithTimeout(`${SYNC_DISCOVERY_RAW}?t=${now}`, { method: 'GET', cache: 'no-store' }, 5000);
+                if (r1.ok) obj = await r1.json();
+            } catch (_) {}
+            if (!obj || !obj.syncUrl) {
+                const r2 = await fetchWithTimeout(SYNC_DISCOVERY_API, { method: 'GET', headers: { Accept: 'application/vnd.github.raw+json' } }, 5000);
+                if (r2.ok) obj = await r2.json();
+            }
+            if (obj && typeof obj.syncUrl === 'string' && obj.syncUrl.startsWith('https://')) {
+                const cleanUrl = obj.syncUrl.replace(/\/+$/, '');
+                const cleanTts = (obj.ttsUrl && obj.ttsUrl.startsWith('https://')) ? obj.ttsUrl.replace(/\/+$/, '') : `${cleanUrl}/tts`;
+                syncServerUrl = cleanUrl;
+                syncTunnelTtsUrl = cleanTts;
+                try {
+                    localStorage.setItem('chandalu_sync_url', syncServerUrl);
+                    localStorage.setItem('chandalu_tts_tunnel_url', syncTunnelTtsUrl);
+                } catch (_) {}
+                const uEl = document.getElementById('setSyncUrlInput');
+                if (uEl) uEl.value = syncServerUrl;
+                if (typeof applyNeuralTtsStyleUrl === 'function') applyNeuralTtsStyleUrl();
+                return syncServerUrl;
+            }
+        } catch (_) {}
+        return '';
+    }
     function scheduleSyncPush(_reason) {
         if (!syncEnabled || _suppressSyncPush) return;
         clearTimeout(_syncDebounceTimer);
@@ -4256,12 +4309,32 @@
         _syncInFlight = true;
         if (mode === 'manual') { _syncLastState = 'syncing'; renderSyncUi(); }
         try {
-            const payload = buildOutgoingSyncPayload();
-            const res = await fetchWithTimeout(`${syncServerUrl}/api/sync`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(payload)
-            }, 12000);
+            const attempt = async () => {
+                const payload = buildOutgoingSyncPayload();
+                return await fetchWithTimeout(`${syncServerUrl}/api/sync`, {
+                    method: 'POST',
+                    headers: getSyncHeaders({ 'Content-Type': 'application/json' }),
+                    body: JSON.stringify(payload)
+                }, 12000);
+            };
+            let res;
+            try {
+                res = await attempt();
+            } catch (netErr) {
+                const freshUrl = await discoverRemoteSyncEndpoint(mode === 'manual');
+                if (!freshUrl) throw netErr;
+                res = await attempt();
+            }
+            if (res.status === 401) {
+                _syncLastState = 'auth';
+                renderSyncUi();
+                if (mode === 'manual') showToast('🔐 సెట్టింగ్స్ → మల్టీ-ఫోన్ సింక్‌లో 6 అంకెల పాస్‌కోడ్ నమోదు చేయండి.', 'warning', 4000);
+                return false;
+            }
+            if (res.status === 404 || res.status === 502 || res.status === 530) {
+                const freshUrl = await discoverRemoteSyncEndpoint(true);
+                if (freshUrl) res = await attempt();
+            }
             if (!res.ok) throw new Error('HTTP ' + res.status);
             const data = await res.json();
             if (!data || !data.ok) throw new Error((data && data.error) || 'sync_error');
@@ -4271,7 +4344,7 @@
         } catch (err) {
             _syncLastState = 'off';
             renderSyncUi();
-            if (mode === 'manual') showToast('⚠️ సింక్ సర్వర్ అందుబాటులో లేదు — Tailscale / WiFi చెక్ చేయండి.', 'warning', 3200);
+            if (mode === 'manual') showToast('⚠️ సింక్ సర్వర్ అందుబాటులో లేదు — ఇంటర్నెట్ చెక్ చేయండి.', 'warning', 3200);
             return false;
         } finally {
             _syncInFlight = false;
@@ -4280,7 +4353,9 @@
     async function pollSyncStatusLight() {
         if (!syncEnabled || _syncInFlight || (typeof document !== 'undefined' && document.hidden)) return;
         try {
-            const res = await fetchWithTimeout(`${syncServerUrl}/api/status?workspace=${encodeURIComponent(syncWorkspace)}`, { method: 'GET' }, 5000);
+            const res = await fetchWithTimeout(`${syncServerUrl}/api/status?workspace=${encodeURIComponent(syncWorkspace)}`, { method: 'GET', headers: getSyncHeaders() }, 5000);
+            if (res.status === 401) { _syncLastState = 'auth'; renderSyncUi(); return; }
+            if (res.status === 502 || res.status === 530) { await discoverRemoteSyncEndpoint(true); return; }
             if (!res.ok) return;
             const st = await res.json();
             if (!st || !st.ok) return;
@@ -4293,22 +4368,37 @@
                 renderSyncUi(0);
             }
         } catch (_) {
+            await discoverRemoteSyncEndpoint(false);
             if (_syncLastState !== 'off') { _syncLastState = 'off'; renderSyncUi(); }
         }
     }
-    function manualSyncNow() { syncNow('manual'); }
+    function manualSyncNow() {
+        if (_syncLastState === 'auth') {
+            switchMainTab('settings');
+            const acc = document.getElementById('accMultiSync');
+            if (acc) acc.open = true;
+            const inp = document.getElementById('setSyncKeyInput');
+            if (inp) setTimeout(() => inp.focus(), 180);
+            showToast('🔐 6 అంకెల సింక్ పాస్‌కోడ్ ఎంటర్ చేసి సేవ్ నొక్కండి.', 'info', 3000);
+            return;
+        }
+        syncNow('manual');
+    }
     function saveSyncSettings() {
         const en = document.getElementById('setSyncEnabledInput');
         const u = document.getElementById('setSyncUrlInput');
+        const k = document.getElementById('setSyncKeyInput');
         const w = document.getElementById('setSyncWorkspaceInput');
         const l = document.getElementById('setSyncDeviceLabelInput');
         syncEnabled = en ? !!en.checked : true;
         syncServerUrl = ((u && u.value.trim()) || DEFAULT_SYNC_URL).replace(/\/+$/, '');
+        if (k) syncKey = k.value.trim();
         syncWorkspace = ((w && w.value.trim()) || 'main').replace(/[^a-zA-Z0-9_\-]/g, '') || 'main';
         syncDeviceLabel = ((l && l.value.trim()) || ('ఫోన్-' + syncDeviceId.slice(-2))).slice(0, 32);
         try {
             localStorage.setItem('chandalu_sync_enabled', syncEnabled ? '1' : '0');
             localStorage.setItem('chandalu_sync_url', syncServerUrl);
+            localStorage.setItem('chandalu_sync_key', syncKey);
             localStorage.setItem('chandalu_sync_workspace', syncWorkspace);
             localStorage.setItem('chandalu_sync_device_label', syncDeviceLabel);
         } catch (_) {}
@@ -4319,10 +4409,12 @@
     function populateSyncSettingsFields() {
         const en = document.getElementById('setSyncEnabledInput');
         const u = document.getElementById('setSyncUrlInput');
+        const k = document.getElementById('setSyncKeyInput');
         const w = document.getElementById('setSyncWorkspaceInput');
         const l = document.getElementById('setSyncDeviceLabelInput');
         if (en) en.checked = syncEnabled;
         if (u) u.value = syncServerUrl;
+        if (k) k.value = syncKey;
         if (w) w.value = syncWorkspace;
         if (l) l.value = syncDeviceLabel;
         renderSyncUi();
@@ -4331,7 +4423,10 @@
         populateSyncSettingsFields();
         if (_syncPollTimer) clearInterval(_syncPollTimer);
         if (typeof window !== 'undefined' && typeof document !== 'undefined') {
-            setTimeout(() => { syncNow('auto'); }, 900);
+            setTimeout(async () => {
+                await discoverRemoteSyncEndpoint(false);
+                syncNow('auto');
+            }, 600);
             _syncPollTimer = setInterval(pollSyncStatusLight, 10000);
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden && syncEnabled) pollSyncStatusLight();
@@ -4497,8 +4592,10 @@
     }
     function applyNeuralTtsStyleUrl() {
         const cleanStyle = ['reels', 'story', 'temple', 'crisp'].includes(readingStyle) ? readingStyle : 'reels';
-        let baseUrl = 'http://100.104.131.79:8092/tts';
-        if (window.AndroidBridge && typeof window.AndroidBridge.getNeuralTtsServerUrl === 'function') {
+        let baseUrl = (typeof syncTunnelTtsUrl === 'string' && syncTunnelTtsUrl.startsWith('https://'))
+            ? syncTunnelTtsUrl
+            : 'http://100.104.131.79:8092/tts';
+        if (!(typeof syncTunnelTtsUrl === 'string' && syncTunnelTtsUrl.startsWith('https://')) && window.AndroidBridge && typeof window.AndroidBridge.getNeuralTtsServerUrl === 'function') {
             try {
                 const existing = window.AndroidBridge.getNeuralTtsServerUrl();
                 if (existing && (existing.startsWith('http://') || existing.startsWith('https://'))) {
@@ -9628,7 +9725,7 @@
             try {
                 const res = await fetchWithTimeout(`${syncServerUrl}/api/reset`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: getSyncHeaders({ 'Content-Type': 'application/json' }),
                     body: JSON.stringify({ workspace: syncWorkspace, deviceId: syncDeviceId, deviceLabel: syncDeviceLabel })
                 }, 10000);
                 if (!res.ok) throw new Error('HTTP ' + res.status);

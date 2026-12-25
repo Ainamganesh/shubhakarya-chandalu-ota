@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.9.1",
-  "webVersionCode": 15,
+  "webVersion": "3.0.0",
+  "webVersionCode": 16,
   "nativeVersionName": "2.8.1",
   "nativeVersionCode": 6,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/24e279d307fb4e11648a6dda9fcb766b7b382853/index.html",
-  "webSha256": "d9d9425d1d698ce82681f97eadef9e046323d40acafdabb4d633969c9309eb0e",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/f1a6020cb5a15734e91c751dac956ceb90a2519a/index.html",
+  "webSha256": "0b935bf1b83601e54bfc7a6943e9f438430ded006e68f3024b73659df395ec56",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v2.9.1: Removed శ్రీ/శ్రీమతి prefix from all donor names (kept strictly for శ్రీ ఆంజనేయస్వామి). For outside-village donors, speaks village name only and omits father/husband name.",
-  "publishedAt": "2026-12-25T07:27:06.109555+00:00"
+  "releaseNotes": "v3.0.0: Temple Public Appeals & Live Mic PA Hub! 4 live-editable appeal cards (Chanda Appeal, Sunday Annadanam Invitation, Annadanam Items Appeal, Devotee Blessing/Closing) + unlimited custom appeals + own-voice recording per appeal (offline) + real-time Live Mic-to-Speaker PA Mode with Gain Boost, Compressor, VU meter & feedback guard.",
+  "publishedAt": "2026-12-25T07:46:58.030971+00:00"
 }

@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.5.0",
-  "webVersionCode": 21,
+  "webVersion": "3.5.1",
+  "webVersionCode": 22,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/28c14e708f9650a04a5feb6b5fb17720068bb84d/index.html",
-  "webSha256": "f8a3764e33177e0866fcc7a3dd0e93d3710a207b81d1e405cb1fb0ea8eabefd2",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/474ea9131f95addec785426b8db1c1b1b402960a/index.html",
+  "webSha256": "46414b5c8ab9c417c7e47624f285ae45a1848564905a52551a84f896946880df",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.5.0: Option B zero-stale-audio (editing any format clears cache, refreshes micEntries live, auto-switches old recordings to new AI voice while keeping files safe, clears overrides with checkbox, honors dropdown picks) + Proper Telugu rupee grammar (1116='వెయ్యి నూట పదహారు రూపాయలు', 116='నూట పదహారు', 1100='పదకొండు వందల', 100000='ఒక లక్ష', 10000000='ఒక కోటి', singular రూపాయి)",
-  "publishedAt": "2026-12-25T11:31:58.515550+00:00"
+  "releaseNotes": "v3.5.1: Donor name FIRST then father/husband relation ('రామారావు గారు, వెంకట్రావు గారి కుమారుడు, ఐదు వందల రూపాయలు సమర్పించారు'), non-destructive migration + auto voice cache refresh",
+  "publishedAt": "2026-12-25T11:41:15.884853+00:00"
 }

@@ -2273,6 +2273,51 @@
             border: 1px dashed rgba(251, 191, 36, 0.42);
             border-radius: 10px; padding: 4px 6px; position: relative; z-index: 1;
         }
+        .lap-vault-row {
+            margin-top: 5px;
+            background: rgba(6, 78, 59, 0.55);
+            border: 1px solid rgba(52, 211, 153, 0.48);
+            border-radius: 9px;
+            padding: 4px 6px;
+            position: relative;
+            z-index: 1;
+        }
+        .lap-vault-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        .lap-vault-text {
+            font-size: 0.62rem;
+            font-weight: 800;
+            color: #d1fae5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .lap-vault-bar {
+            width: 100%;
+            height: 3.5px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            overflow: hidden;
+            margin-top: 3px;
+        }
+        .lap-vault-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #34d399, #fde047);
+            transition: width 0.22s ease;
+        }
+        .st-vault-box {
+            margin-top: 7px;
+            background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+            border: 1px solid #6ee7b7;
+            border-radius: 10px;
+            padding: 7px 9px;
+        }
 
         /* Non-blocking Toast Notification */
         .app-toast {
@@ -2713,6 +2758,13 @@
                 <button type="button" class="lap-ctrl-btn" style="margin-left:auto;padding:4px 7px;background:rgba(251,191,36,0.22);color:#fef08a;" onclick="openFormatEditorModal()">✏️ ఫార్మాట్</button>
                 <button type="button" class="lap-ctrl-btn" style="padding:4px 6px;" onclick="openDonorScriptOverride()" title="ఈ దాత వాక్యం మార్చు">📝</button>
             </div>
+            <div class="lap-vault-row" id="lapVaultRow">
+                <div class="lap-vault-top">
+                    <span class="lap-vault-text" id="lapVaultText">📦 ఫోన్‌లో ఆఫ్‌లైన్ సేవ్: 0 / 0</span>
+                    <button type="button" class="lap-ctrl-btn" id="lapPreloadAllBtn" style="background:#059669;color:#fff;border:1px solid #6ee7b7;padding:3px 7px;font-size:0.6rem;white-space:nowrap;" onclick="preloadAllVoicesToPhone(true)">📥 అన్నీ లోడ్</button>
+                </div>
+                <div class="lap-vault-bar"><div class="lap-vault-fill" id="lapVaultFill"></div></div>
+            </div>
         </div>
 
         <!-- Temple Public Appeals & Live Mic Quick Strip (v3.0.0) -->
@@ -2948,7 +3000,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.6.0</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.7.0</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -3001,6 +3053,17 @@
                     </div>
                 </div>
                 <div id="voiceActiveSourceLabel" style="font-size:0.66rem;color:#0369a1;font-weight:700;margin-top:4px;"></div>
+                <div class="st-vault-box" id="stVaultBox">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
+                        <span id="stVaultStatusText" style="font-size:0.69rem;font-weight:900;color:#065f46;">📦 ఫోన్‌లో ఆఫ్‌లైన్ సేవ్: 0 / 0</span>
+                        <span id="stVaultSizeLabel" style="font-size:0.62rem;font-weight:800;color:#047857;">0 MB</span>
+                    </div>
+                    <div style="width:100%;height:5px;border-radius:999px;background:#d1fae5;overflow:hidden;margin-bottom:6px;">
+                        <div id="stVaultFill" style="height:100%;width:0%;background:linear-gradient(90deg,#059669,#10b981);transition:width 0.22s ease;"></div>
+                    </div>
+                    <button type="button" id="stPreloadAllBtn" class="action-tool-btn" style="width:100%;justify-content:center;background:#047857;color:#fff;border:none;font-size:0.73rem;padding:7px;" onclick="preloadAllVoicesToPhone(true)">📥 అన్ని వాయిస్‌లు ఒకేసారి ఫోన్‌లో సేవ్ చేయండి</button>
+                    <div style="font-size:0.62rem;color:#065f46;margin-top:4px;line-height:1.35;">ఒక్కసారి సేవ్ అయిన తర్వాత నెట్ లేకున్నా <b>0 సెకన్లలో</b> తక్షణం ప్లే అవుతుంది. కొత్త దాతలు/మార్పులు ఆటోమేటిక్‌గా బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అవుతాయి.</div>
+                </div>
 
                 <!-- Low-frequency technical server & cache tucked cleanly inside! -->
                 <details class="st-sub-details">
@@ -3194,7 +3257,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.6.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.7.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -4175,21 +4238,21 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.6.0';
-    const BUILTIN_WEB_VERSION_CODE = 25;
+    const BUILTIN_WEB_VERSION = '3.7.0';
+    const BUILTIN_WEB_VERSION_CODE = 26;
     let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
     function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
         if (bumpFormatTs) {
             announcementFormatUpdatedAt = Date.now();
             try { localStorage.setItem('chandalu_fmt_updated_at', String(announcementFormatUpdatedAt)); } catch (_) {}
         }
-        _cachedSpeechKeys = [];
-        try { localStorage.setItem('chandalu_cached_speech_keys', '[]'); } catch (_) {}
-        if (window.AndroidBridge && typeof window.AndroidBridge.clearVoiceCache === 'function') {
-            try { window.AndroidBridge.clearVoiceCache(); } catch (_) {}
-        }
+        // v3.7.0: Content-addressed IndexedDB Vault NEVER wipes unchanged MP3s!
+        // Only changed scripts get a new hash key and auto-preload quietly in the background.
         if (typeof syncListAudioPlayer === 'function') {
             try { syncListAudioPlayer(); } catch (_) {}
+        }
+        if (typeof scheduleAutoVoicePreload === 'function') {
+            scheduleAutoVoicePreload(900);
         }
     }
     function shouldUseCustomRecording(item) {
@@ -4446,6 +4509,7 @@
             const drift = Math.round(localTot.remainingBalance - srvNet);
             _syncLastState = (drift === 0 && (!_syncLastServerTotals || _syncLastServerTotals.parityDelta === 0)) ? 'ok' : 'warn';
             renderSyncUi(drift);
+            if (typeof scheduleAutoVoicePreload === 'function') scheduleAutoVoicePreload(1200);
         } finally {
             _suppressSyncPush = false;
         }
@@ -5214,7 +5278,402 @@
     }
     function isSpeechTextLikelyCached(text) {
         if (!text) return false;
+        if (typeof isClipInVault === 'function' && isClipInVault(text)) return true;
         return _cachedSpeechKeys.includes(`${preferredVoiceGender}::${text.trim()}`);
+    }
+
+    /* ══════════════════════════════════════════════════
+       v3.7.0: PERMANENT OFFLINE VOICE VAULT (IndexedDB)
+       Downloads ALL Telugu MP3s into the phone ONCE and plays in 0.00s offline!
+       ══════════════════════════════════════════════════ */
+    const VOICE_VAULT_DB = 'chandalu_voice_vault_v1';
+    const VOICE_VAULT_STORE = 'clips';
+    let _vaultDbPromise = null;
+    let _vaultKeysSet = new Set();
+    let _vaultTotalBytes = 0;
+    let _vaultReady = false;
+    let _vaultAudioEl = null;
+    let _vaultBlobUrl = '';
+    let _vaultPlaybackToken = 0;
+    let _vaultPreloadRunning = false;
+    let _vaultPreloadTimer = null;
+    const _vaultInFlight = new Map();
+
+    function getVaultStyleSafe() {
+        return ['reels', 'story', 'temple', 'crisp'].includes(readingStyle) ? readingStyle : 'reels';
+    }
+    function getVaultGenderSafe() {
+        return preferredVoiceGender === 'female' ? 'female' : 'male';
+    }
+    function makeVaultKey(text, gender, style) {
+        const g = gender === 'female' ? 'female' : 'male';
+        const st = ['reels', 'story', 'temple', 'crisp'].includes(style) ? style : 'reels';
+        return `vv1|${st}|${g}|${String(text || '').trim()}`;
+    }
+    function isClipInVault(text, gender, style) {
+        if (!text || !String(text).trim()) return false;
+        return _vaultKeysSet.has(makeVaultKey(text, gender || getVaultGenderSafe(), style || getVaultStyleSafe()));
+    }
+    function openVoiceVaultDb() {
+        if (_vaultDbPromise) return _vaultDbPromise;
+        _vaultDbPromise = new Promise((resolve) => {
+            if (typeof indexedDB === 'undefined') { resolve(null); return; }
+            try {
+                const req = indexedDB.open(VOICE_VAULT_DB, 1);
+                req.onupgradeneeded = (ev) => {
+                    const db = ev.target.result;
+                    if (!db.objectStoreNames.contains(VOICE_VAULT_STORE)) {
+                        db.createObjectStore(VOICE_VAULT_STORE, { keyPath: 'key' });
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => resolve(null);
+            } catch (_) {
+                resolve(null);
+            }
+        });
+        return _vaultDbPromise;
+    }
+    async function initVoiceVault() {
+        const db = await openVoiceVaultDb();
+        if (!db) { _vaultReady = true; updateVaultProgressUi(); return; }
+        await new Promise((resolve) => {
+            try {
+                const tx = db.transaction(VOICE_VAULT_STORE, 'readonly');
+                const store = tx.objectStore(VOICE_VAULT_STORE);
+                const req = store.getAll();
+                req.onsuccess = () => {
+                    const rows = Array.isArray(req.result) ? req.result : [];
+                    _vaultKeysSet = new Set();
+                    _vaultTotalBytes = 0;
+                    rows.forEach(r => {
+                        if (r && r.key) {
+                            _vaultKeysSet.add(r.key);
+                            _vaultTotalBytes += Number(r.bytes) || (r.blob && r.blob.size) || 0;
+                        }
+                    });
+                    _vaultReady = true;
+                    resolve();
+                };
+                req.onerror = () => { _vaultReady = true; resolve(); };
+            } catch (_) {
+                _vaultReady = true;
+                resolve();
+            }
+        });
+        updateVaultProgressUi();
+        updateVoiceCacheLabel();
+        if (typeof updateAnnouncementPreview === 'function') updateAnnouncementPreview();
+    }
+    async function getVaultBlob(key) {
+        const db = await openVoiceVaultDb();
+        if (!db) return null;
+        return new Promise((resolve) => {
+            try {
+                const tx = db.transaction(VOICE_VAULT_STORE, 'readonly');
+                const req = tx.objectStore(VOICE_VAULT_STORE).get(key);
+                req.onsuccess = () => {
+                    const rec = req.result;
+                    resolve(rec && rec.blob && rec.blob.size > 500 ? rec.blob : null);
+                };
+                req.onerror = () => resolve(null);
+            } catch (_) { resolve(null); }
+        });
+    }
+    async function putVaultBlob(key, blob) {
+        if (!blob || blob.size <= 500) return false;
+        const db = await openVoiceVaultDb();
+        if (!db) return false;
+        const already = _vaultKeysSet.has(key);
+        return new Promise((resolve) => {
+            try {
+                const tx = db.transaction(VOICE_VAULT_STORE, 'readwrite');
+                tx.objectStore(VOICE_VAULT_STORE).put({ key, blob, bytes: blob.size, createdAt: Date.now() });
+                tx.oncomplete = () => {
+                    _vaultKeysSet.add(key);
+                    if (!already) _vaultTotalBytes += blob.size;
+                    resolve(true);
+                };
+                tx.onerror = () => resolve(false);
+            } catch (_) { resolve(false); }
+        });
+    }
+    async function clearVoiceVaultDb() {
+        const db = await openVoiceVaultDb();
+        if (!db) return;
+        await new Promise((resolve) => {
+            try {
+                const tx = db.transaction(VOICE_VAULT_STORE, 'readwrite');
+                tx.objectStore(VOICE_VAULT_STORE).clear();
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => resolve();
+            } catch (_) { resolve(); }
+        });
+        _vaultKeysSet.clear();
+        _vaultTotalBytes = 0;
+        updateVaultProgressUi();
+        updateVoiceCacheLabel();
+    }
+    function getActiveTtsBaseUrl() {
+        if (typeof syncTunnelTtsUrl === 'string' && syncTunnelTtsUrl.startsWith('https://')) {
+            return syncTunnelTtsUrl.split('?')[0];
+        }
+        if (typeof syncServerUrl === 'string' && (syncServerUrl.startsWith('https://') || syncServerUrl.startsWith('http://'))) {
+            return syncServerUrl.replace(/\/+$/, '') + '/tts';
+        }
+        if (window.AndroidBridge && typeof window.AndroidBridge.getNeuralTtsServerUrl === 'function') {
+            try {
+                const u = window.AndroidBridge.getNeuralTtsServerUrl();
+                if (u && (u.startsWith('https://') || u.startsWith('http://'))) return u.split('?')[0];
+            } catch (_) {}
+        }
+        return 'http://100.104.131.79:8092/tts';
+    }
+    async function fetchAndStoreClipInVault(text, gender, style, timeoutMs) {
+        const cleanText = String(text || '').trim();
+        if (!cleanText) return null;
+        const g = gender === 'female' ? 'female' : 'male';
+        const st = ['reels', 'story', 'temple', 'crisp'].includes(style) ? style : 'reels';
+        const key = makeVaultKey(cleanText, g, st);
+        if (_vaultKeysSet.has(key)) {
+            const cached = await getVaultBlob(key);
+            if (cached) return cached;
+        }
+        if (_vaultInFlight.has(key)) return _vaultInFlight.get(key);
+        const promise = (async () => {
+            const base = getActiveTtsBaseUrl();
+            const qs = `voice=${encodeURIComponent(g)}&style=${encodeURIComponent(st)}&rate=${encodeURIComponent('-4%')}&text=${encodeURIComponent(cleanText)}`;
+            const url = `${base}?${qs}`;
+            const tryFetch = async (toMs) => {
+                const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const t = ctrl ? setTimeout(() => ctrl.abort(), toMs) : null;
+                try {
+                    const res = await fetch(url, { method: 'GET', cache: 'force-cache', signal: ctrl ? ctrl.signal : undefined });
+                    if (!res.ok) return null;
+                    const blob = await res.blob();
+                    if (!blob || blob.size <= 500) return null;
+                    return blob;
+                } catch (_) {
+                    return null;
+                } finally {
+                    if (t) clearTimeout(t);
+                }
+            };
+            let blob = await tryFetch(timeoutMs || 22000);
+            if (!blob) blob = await tryFetch(22000);
+            if (blob) {
+                await putVaultBlob(key, blob);
+                markSpeechTextCached(cleanText);
+                return blob;
+            }
+            return null;
+        })().finally(() => {
+            _vaultInFlight.delete(key);
+        });
+        _vaultInFlight.set(key, promise);
+        return promise;
+    }
+    function stopVaultAudioOnly() {
+        _vaultPlaybackToken++;
+        if (_vaultAudioEl) {
+            try {
+                _vaultAudioEl.onended = null;
+                _vaultAudioEl.onerror = null;
+                _vaultAudioEl.pause();
+                _vaultAudioEl.src = '';
+            } catch (_) {}
+            _vaultAudioEl = null;
+        }
+        if (_vaultBlobUrl) {
+            try { URL.revokeObjectURL(_vaultBlobUrl); } catch (_) {}
+            _vaultBlobUrl = '';
+        }
+    }
+    function playBlobFromVault(blob, myTok, wrappedDone, sourceTag) {
+        if (myTok !== _vaultPlaybackToken) return;
+        try {
+            if (window.AndroidBridge && typeof window.AndroidBridge.stopSpeaking === 'function') {
+                try { window.AndroidBridge.stopSpeaking(); } catch (_) {}
+            }
+            if (_vaultBlobUrl) {
+                try { URL.revokeObjectURL(_vaultBlobUrl); } catch (_) {}
+                _vaultBlobUrl = '';
+            }
+            _vaultBlobUrl = URL.createObjectURL(blob);
+            const audio = new Audio(_vaultBlobUrl);
+            // Server stores canonical -4% (~0.95x); scale client-side with ZERO re-download!
+            const rate = Math.max(0.6, Math.min(1.6, Number(speechSpeed || 0.95) / 0.95));
+            audio.playbackRate = rate;
+            _vaultAudioEl = audio;
+            const srcLbl = document.getElementById('voiceActiveSourceLabel');
+            if (srcLbl) srcLbl.innerText = sourceTag === 'vault'
+                ? `📦 ఫోన్ వాల్ట్ — 0 సెకన్లలో ఆఫ్‌లైన్ ప్లే (${getVaultGenderSafe() === 'male' ? 'Mohan' : 'Shruti'})`
+                : `✅ డౌన్‌లోడ్ పూర్తయి ఫోన్‌లో శాశ్వతంగా సేవ్ అయింది (${getVaultGenderSafe() === 'male' ? 'Mohan' : 'Shruti'})`;
+            const lapCache = document.getElementById('lapCacheTag');
+            if (lapCache) lapCache.innerText = '📦 ఫోన్‌లో సేవ్ (0s • ఆఫ్‌లైన్)';
+            audio.onended = () => {
+                if (myTok !== _vaultPlaybackToken) return;
+                stopVaultAudioOnly();
+                if (wrappedDone) wrappedDone();
+            };
+            audio.onerror = () => {
+                if (myTok !== _vaultPlaybackToken) return;
+                stopVaultAudioOnly();
+                showNaturalVoiceError('ఆడియో ఫైల్ ప్లే చేయడంలో లోపం — మళ్లీ ప్రయత్నించండి.');
+            };
+            const p = audio.play();
+            if (p && typeof p.catch === 'function') {
+                p.catch(() => {
+                    if (myTok !== _vaultPlaybackToken) return;
+                    stopVaultAudioOnly();
+                    showNaturalVoiceError('ఆడియో ప్లే కాలేదు — ప్లే బటన్‌ను మళ్లీ నొక్కండి.');
+                });
+            }
+        } catch (_) {
+            showNaturalVoiceError('ఆడియో ప్లేయర్ లోపం — మళ్లీ ప్రయత్నించండి.');
+        }
+    }
+    function collectAllNeededVoiceTexts() {
+        const g = getVaultGenderSafe();
+        const st = getVaultStyleSafe();
+        const seen = new Set();
+        const list = [];
+        const addText = (txt) => {
+            const c = String(txt || '').trim();
+            if (!c) return;
+            const k = makeVaultKey(c, g, st);
+            if (seen.has(k)) return;
+            seen.add(k);
+            list.push({ text: c, key: k });
+        };
+        entries.forEach(item => {
+            if (!item || shouldUseCustomRecording(item)) return;
+            addText(buildAnnouncementText(item));
+            addText(buildDonorOnlyAnnouncementText(item));
+        });
+        if (entries.length > 0 && typeof getGroupBlessingSentenceTe === 'function') {
+            addText(getGroupBlessingSentenceTe(batchBlessingSize || 5));
+        }
+        return list;
+    }
+    function updateVaultProgressUi(extraLabel) {
+        const all = collectAllNeededVoiceTexts();
+        const total = all.length;
+        const ready = all.filter(x => _vaultKeysSet.has(x.key)).length;
+        const pct = total > 0 ? Math.round((ready / total) * 100) : 0;
+        const mb = (_vaultTotalBytes / (1024 * 1024)).toFixed(1);
+
+        const lapTxt = document.getElementById('lapVaultText');
+        const lapFill = document.getElementById('lapVaultFill');
+        const lapBtn = document.getElementById('lapPreloadAllBtn');
+        const stTxt = document.getElementById('stVaultStatusText');
+        const stFill = document.getElementById('stVaultFill');
+        const stSize = document.getElementById('stVaultSizeLabel');
+        const stBtn = document.getElementById('stPreloadAllBtn');
+
+        const msg = extraLabel || (total === 0
+            ? '📦 ఫోన్‌లో ఆఫ్‌లైన్ సేవ్: 0 / 0'
+            : (ready >= total
+                ? `✅ ఫోన్‌లో సేవ్: ${ready}/${total} (100% ఆఫ్‌లైన్ రెడీ!)`
+                : `📦 ఫోన్‌లో సేవ్: ${ready}/${total} (${pct}%)`));
+        if (lapTxt) lapTxt.innerText = msg;
+        if (lapFill) lapFill.style.width = `${pct}%`;
+        if (stTxt) stTxt.innerText = msg;
+        if (stFill) stFill.style.width = `${pct}%`;
+        if (stSize) stSize.innerText = `${mb} MB`;
+        if (lapBtn) {
+            lapBtn.disabled = _vaultPreloadRunning;
+            lapBtn.innerText = _vaultPreloadRunning ? '⏳ లోడ్...' : (total > 0 && ready >= total ? '✅ రెడీ' : '📥 అన్నీ లోడ్');
+        }
+        if (stBtn) {
+            stBtn.disabled = _vaultPreloadRunning;
+            stBtn.innerText = _vaultPreloadRunning
+                ? '⏳ అన్ని వాయిస్‌లు డౌన్‌లోడ్ అవుతున్నాయి...'
+                : (total > 0 && ready >= total ? `✅ అన్నీ ఫోన్‌లో సేవ్ అయ్యాయి (${mb} MB)` : '📥 అన్ని వాయిస్‌లు ఒకేసారి ఫోన్‌లో సేవ్ చేయండి');
+        }
+    }
+    function scheduleAutoVoicePreload(delayMs) {
+        if (typeof _vaultPreloadTimer !== 'undefined' && _vaultPreloadTimer) clearTimeout(_vaultPreloadTimer);
+        _vaultPreloadTimer = setTimeout(() => {
+            if (!navigator.onLine) return;
+            preloadAllVoicesToPhone(false);
+        }, delayMs || 1500);
+    }
+    function prefetchUpcomingDonors(fromIdx) {
+        if (!navigator.onLine || !micEntries || micEntries.length === 0) return;
+        const g = getVaultGenderSafe();
+        const st = getVaultStyleSafe();
+        for (let offset = 1; offset <= 2; offset++) {
+            const nxt = micEntries[(fromIdx + offset) % micEntries.length];
+            if (!nxt || shouldUseCustomRecording(nxt)) continue;
+            const fullT = buildAnnouncementText(nxt);
+            const shortT = buildDonorOnlyAnnouncementText(nxt);
+            if (!isClipInVault(shortT, g, st)) fetchAndStoreClipInVault(shortT, g, st, 20000);
+            if (!isClipInVault(fullT, g, st)) fetchAndStoreClipInVault(fullT, g, st, 20000);
+        }
+    }
+    async function preloadAllVoicesToPhone(isManual) {
+        if (_vaultPreloadRunning) {
+            if (isManual) showToast('⏳ ఇప్పటికే వాయిస్‌లు ఫోన్‌లోకి లోడ్ అవుతున్నాయి...', 'info', 2000);
+            return;
+        }
+        const g = getVaultGenderSafe();
+        const st = getVaultStyleSafe();
+        const all = collectAllNeededVoiceTexts();
+        const missing = all.filter(x => !_vaultKeysSet.has(x.key));
+        if (missing.length === 0) {
+            updateVaultProgressUi();
+            if (isManual) showToast('✅ అన్ని వాయిస్‌లు ఇప్పటికే ఫోన్‌లో సేవ్ అయి ఉన్నాయి (100% ఆఫ్‌లైన్)!', 'success', 2600);
+            return;
+        }
+        if (!navigator.onLine) {
+            if (isManual) showToast('📴 ఆఫ్‌లైన్ లో ఉన్నారు — నెట్ ఆన్ చేసి "అన్నీ లోడ్" నొక్కండి.', 'warning', 3200);
+            return;
+        }
+        if (!(typeof syncTunnelTtsUrl === 'string' && syncTunnelTtsUrl.startsWith('https://')) && typeof discoverRemoteSyncEndpoint === 'function') {
+            try { await discoverRemoteSyncEndpoint(false); } catch (_) {}
+        }
+        _vaultPreloadRunning = true;
+        let done = all.length - missing.length;
+        let consecutiveFails = 0;
+        let failCount = 0;
+        let cursor = 0;
+        if (isManual) {
+            showToast(`📥 ${missing.length} కొత్త వాయిస్‌లు ఫోన్‌లోకి లోడ్ అవుతున్నాయి...`, 'info', 3000);
+        }
+        updateVaultProgressUi(`⬇️ లోడ్ అవుతోంది: ${done}/${all.length}...`);
+
+        const worker = async () => {
+            while (cursor < missing.length && consecutiveFails < 4) {
+                const idx = cursor++;
+                const item = missing[idx];
+                const blob = await fetchAndStoreClipInVault(item.text, g, st, 28000);
+                if (blob) {
+                    done++;
+                    consecutiveFails = 0;
+                } else {
+                    failCount++;
+                    consecutiveFails++;
+                }
+                const pct = Math.round((done / all.length) * 100);
+                updateVaultProgressUi(`⬇️ లోడ్ అవుతోంది: ${done}/${all.length} (${pct}%)`);
+            }
+        };
+
+        const workers = Math.min(3, missing.length);
+        await Promise.all(Array.from({ length: workers }, () => worker()));
+
+        _vaultPreloadRunning = false;
+        updateVaultProgressUi();
+        updateVoiceCacheLabel();
+        if (typeof updateAnnouncementPreview === 'function') updateAnnouncementPreview();
+        if (isManual) {
+            if (failCount === 0) {
+                showToast(`✅ అన్ని ${all.length} వాయిస్‌లు ఫోన్‌లో సేవ్ అయ్యాయి — ఇకపై నెట్ లేకున్నా 0s ప్లే!`, 'success', 4000);
+            } else {
+                showToast(`⚠️ ${done}/${all.length} సేవ్ అయ్యాయి. మిగిలిన ${failCount} కోసం మళ్లీ "అన్నీ లోడ్" నొక్కండి.`, 'warning', 4000);
+            }
+        }
     }
 
     let activeFilter = 'ALL';
@@ -5754,6 +6213,11 @@
         saveTempleAppeals(true);
         refreshOtaUi();
         startSyncLoop();
+        if (typeof initVoiceVault === 'function') {
+            initVoiceVault().then(() => {
+                if (typeof scheduleAutoVoicePreload === 'function') scheduleAutoVoicePreload(2200);
+            });
+        }
         // Confirm healthy boot to OTA watchdog & silently check for updates
         if (window.AndroidBridge && typeof window.AndroidBridge.confirmOtaBoot === 'function') {
             try { window.AndroidBridge.confirmOtaBoot(); } catch (_) {}
@@ -6607,6 +7071,7 @@
         }
 
         speakText(confirmationSpeech, restorePausedUiIfNeeded);
+        if (typeof scheduleAutoVoicePreload === 'function') scheduleAutoVoicePreload(1200);
     }
 
     /* ══════════════════════════════════════════════════
@@ -8555,6 +9020,8 @@
         const setSel = document.getElementById('voiceGenderSelect');
         if (setSel) setSel.value = preferredVoiceGender;
         updateAnnouncementPreview();
+        if (typeof updateVaultProgressUi === 'function') updateVaultProgressUi();
+        if (typeof scheduleAutoVoicePreload === 'function') scheduleAutoVoicePreload(800);
     }
 
     function syncListAudioPlayer() {
@@ -8631,12 +9098,15 @@
                 lapCache.innerText = '🎙️ మీ స్వంత వాయిస్ (Offline)';
             } else if (hasCustomRecording(getEffectiveVoiceKey(item))) {
                 lapCache.innerText = '🤖 కొత్త AI ఫార్మాట్ (పాత రికార్డింగ్ భద్రం)';
+            } else if (typeof isClipInVault === 'function' && isClipInVault(script)) {
+                lapCache.innerText = '📦 ఫోన్‌లో సేవ్ (0s • ఆఫ్‌లైన్)';
             } else if (isSpeechTextLikelyCached(script)) {
                 lapCache.innerText = '📦 సేవ్ అయింది (Instant)';
             } else {
-                lapCache.innerText = '☁️ కొత్త ఫార్మాట్ సిద్ధం';
+                lapCache.innerText = '☁️ ఒకసారి లోడ్ కావాలి';
             }
         }
+        if (typeof updateVaultProgressUi === 'function' && !_vaultPreloadRunning) updateVaultProgressUi();
         updateCustomVoiceUI();
     }
 
@@ -9638,37 +10108,72 @@
         _lastSpokenText = text;
         _lastSpokenCallback = onCompleteCallback || null;
         hideNaturalVoiceError();
-        startPlayerVisuals(text, 'వాయిస్ సిద్ధమవుతోంది...');
+        stopVaultAudioOnly();
+        const myTok = _vaultPlaybackToken;
+        const g = getVaultGenderSafe();
+        const st = getVaultStyleSafe();
+        const key = makeVaultKey(text, g, st);
 
         const wrappedDone = () => {
             stopPlayerVisuals(true);
             if (onCompleteCallback) onCompleteCallback();
         };
 
-        // Natural Telugu Voice ONLY — zero robotic Android TTS or browser speechSynthesis fallback
-        if (window.AndroidBridge && typeof window.AndroidBridge.playNaturalVoiceWithGender === 'function') {
-            window.onAudioChunkFinished = wrappedDone;
-            window.AndroidBridge.playNaturalVoiceWithGender(text, speechSpeed, preferredVoiceGender);
+        const runNativeFallback = () => {
+            if (myTok !== _vaultPlaybackToken) return;
+            if (window.AndroidBridge && typeof window.AndroidBridge.playNaturalVoiceWithGender === 'function') {
+                window.onAudioChunkFinished = wrappedDone;
+                window.AndroidBridge.playNaturalVoiceWithGender(text, speechSpeed, g);
+                return;
+            }
+            if (window.AndroidBridge && typeof window.AndroidBridge.playNaturalVoice === 'function') {
+                window.onAudioChunkFinished = wrappedDone;
+                window.AndroidBridge.playNaturalVoice(text, speechSpeed);
+                return;
+            }
+            showNaturalVoiceError('ఇంటర్నెట్ అందుబాటులో లేదు — ముందుగా "📥 అన్నీ లోడ్" నొక్కి ఆఫ్‌లైన్ సేవ్ చేయండి.');
+        };
+
+        // Priority 0 (INSTANT 0.00s, 100% OFFLINE): Phone IndexedDB Permanent Voice Vault!
+        if (_vaultKeysSet.has(key)) {
+            startPlayerVisuals(text, '📦 ఫోన్‌లో నుండి 0s ప్లే...');
+            getVaultBlob(key).then(blob => {
+                if (myTok !== _vaultPlaybackToken) return;
+                if (blob) {
+                    playBlobFromVault(blob, myTok, wrappedDone, 'vault');
+                    prefetchUpcomingDonors(currentMicIndex);
+                } else {
+                    _vaultKeysSet.delete(key);
+                    fetchAndStoreClipInVault(text, g, st, 22000).then(dl => {
+                        if (myTok !== _vaultPlaybackToken) return;
+                        if (dl) {
+                            playBlobFromVault(dl, myTok, wrappedDone, 'downloaded');
+                            updateVaultProgressUi();
+                        } else runNativeFallback();
+                    });
+                }
+            });
             return;
         }
-        if (window.AndroidBridge && typeof window.AndroidBridge.playNaturalVoice === 'function') {
-            window.onAudioChunkFinished = wrappedDone;
-            window.AndroidBridge.playNaturalVoice(text, speechSpeed);
-            return;
-        }
-        // Web browser natural audio preview (no robotic speechSynthesis fallback!)
-        const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=te&client=tw-ob&q=${encodeURIComponent(text.substring(0, 120))}`;
-        const audio = new Audio(url);
-        audio.playbackRate = speechSpeed;
-        audio.onended = wrappedDone;
-        audio.onerror = () => { showNaturalVoiceError('ఇంటర్నెట్ అందుబాటులో లేదు — సహజ తెలుగు వాయిస్ ప్లే కాలేదు.'); };
-        audio.play().catch(() => {
-            showNaturalVoiceError('ఆడియో ప్లే చేయడం విఫలమైంది. దయచేసి ఇంటర్నెట్ తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.');
+
+        // Priority 1 (first-time miss only): Download ONCE, store permanently in Phone Vault, then play!
+        startPlayerVisuals(text, '☁️ ఒక్కసారి డౌన్‌లోడ్ & సేవ్ అవుతోంది...');
+        fetchAndStoreClipInVault(text, g, st, 22000).then(blob => {
+            if (myTok !== _vaultPlaybackToken) return;
+            if (blob) {
+                playBlobFromVault(blob, myTok, wrappedDone, 'downloaded');
+                updateVaultProgressUi();
+                updateVoiceCacheLabel();
+                prefetchUpcomingDonors(currentMicIndex);
+            } else {
+                runNativeFallback();
+            }
         });
     }
 
     function pausePlayback() {
         clearAutoNextTimer();
+        stopVaultAudioOnly();
         if (window.AndroidBridge && typeof window.AndroidBridge.stopSpeaking === 'function') {
             try { window.AndroidBridge.stopSpeaking(); } catch (_) {}
         }
@@ -9807,6 +10312,7 @@
 
     function stopSpeech() {
         clearAutoNextTimer();
+        stopVaultAudioOnly();
         if (_isCustomVoiceRecording && window.AndroidBridge && typeof window.AndroidBridge.stopCustomVoiceRecording === 'function') {
             window.AndroidBridge.stopCustomVoiceRecording();
         }
@@ -10296,19 +10802,26 @@
     function updateVoiceCacheLabel() {
         const el = document.getElementById('voiceCacheStatus');
         if (!el) return;
-        let count = 0;
+        let nativeCount = 0;
         if (window.AndroidBridge && typeof window.AndroidBridge.getVoiceCacheCount === 'function') {
-            try { count = window.AndroidBridge.getVoiceCacheCount(); } catch (_) {}
+            try { nativeCount = window.AndroidBridge.getVoiceCacheCount(); } catch (_) {}
         }
-        el.innerText = `📦 ${count}`;
+        const vaultCount = _vaultKeysSet ? _vaultKeysSet.size : 0;
+        const mb = (_vaultTotalBytes / (1024 * 1024)).toFixed(1);
+        el.innerText = `📦 ${vaultCount} (${mb} MB)${nativeCount ? ' + ' + nativeCount : ''}`;
     }
 
     function clearNaturalVoiceCache() {
         if (window.AndroidBridge && typeof window.AndroidBridge.clearVoiceCache === 'function') {
             window.AndroidBridge.clearVoiceCache();
         }
-        updateVoiceCacheLabel();
-        showToast('🧹 ఆడియో క్యాష్ క్లియర్ చేయబడింది.', 'success');
+        clearVoiceVaultDb().then(() => {
+            _cachedSpeechKeys = [];
+            try { localStorage.setItem('chandalu_cached_speech_keys', '[]'); } catch (_) {}
+            updateVoiceCacheLabel();
+            updateVaultProgressUi();
+            showToast('🧹 ఫోన్ వాయిస్ వాల్ట్ క్లియర్ అయింది — "అన్నీ లోడ్" నొక్కి మళ్లీ సేవ్ చేయండి.', 'success');
+        });
     }
 
     function setEventPreset(teTitle, teSub, enTitle, enSub) {
@@ -10357,13 +10870,11 @@
         if (!stSel) return;
         readingStyle = ['reels', 'story', 'temple', 'crisp'].includes(stSel.value) ? stSel.value : 'reels';
         localStorage.setItem('chandalu_reading_style', readingStyle);
-        const url = applyNeuralTtsStyleUrl();
-        _cachedSpeechKeys = [];
-        try { localStorage.setItem('chandalu_cached_speech_keys', '[]'); } catch (_) {}
-        if (window.AndroidBridge && typeof window.AndroidBridge.clearVoiceCache === 'function') {
-            try { window.AndroidBridge.clearVoiceCache(); } catch (_) {}
-        }
+        applyNeuralTtsStyleUrl();
+        // v3.7.0: Style is part of Vault key — do NOT wipe previously cached styles!
         updateAnnouncementPreview();
+        if (typeof updateVaultProgressUi === 'function') updateVaultProgressUi();
+        if (typeof scheduleAutoVoicePreload === 'function') scheduleAutoVoicePreload(600);
         const labels = {
             reels: 'యూట్యూబ్ / ఇన్‌స్టాగ్రామ్ నేచురల్ శైలి',
             story: 'కథా / శుభకార్య శైలి',
@@ -10381,6 +10892,8 @@
         localStorage.setItem('chandalu_voice_gender_user_set', '1');
         const lapVSel = document.getElementById('lapVoiceSelect');
         if (lapVSel) lapVSel.value = preferredVoiceGender;
+        if (typeof updateVaultProgressUi === 'function') updateVaultProgressUi();
+        if (typeof scheduleAutoVoicePreload === 'function') scheduleAutoVoicePreload(600);
         showToast(
             preferredVoiceGender === 'male'
                 ? '✅ మోహన్ (Mohan Neural — Male) ఎంపిక చేయబడింది.'

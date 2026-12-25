@@ -1679,6 +1679,37 @@
             color: #fef3c7;
             border-color: #7c2d12;
         }
+        /* v3.3.0: Multi-Phone Tailscale Sync Bar & Panel */
+        .sync-strip {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-top: 5px;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid #cbd5e1;
+            font-size: 0.63rem;
+            font-weight: 800;
+            color: #334155;
+            cursor: pointer;
+            transition: background 0.2s, border-color 0.2s;
+        }
+        .sync-strip.ok { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+        .sync-strip.syncing { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+        .sync-strip.off { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+        .sync-strip.warn { background: #fff7ed; border-color: #fdba74; color: #9a3412; }
+        .sync-dev-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 8px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.7rem;
+            color: #1e293b;
+        }
+        .sync-dev-row:last-child { border-bottom: none; }
         .rcpt-tag {
             font-size: 0.59rem;
             font-weight: 900;
@@ -2146,6 +2177,11 @@
             <div class="stat-card-val" id="grandTotal">₹0</div>
         </div>
     </div>
+    <!-- Compact Live Multi-Phone Sync Strip -->
+    <div id="headerSyncStrip" class="sync-strip syncing" onclick="manualSyncNow()" title="నొక్కితే ఇప్పుడే సింక్ అవుతుంది">
+        <span id="headerSyncText">🟡 సింక్ తనిఖీ చేస్తోంది...</span>
+        <span id="headerSyncRight" style="opacity:0.85;">↻ సింక్</span>
+    </div>
 </div>
 
 <div class="container">
@@ -2309,15 +2345,15 @@
                         <button type="button" class="item-chip" onclick="setQuickSevaItem('వంటనూనె', '1 టిన్')">🫙 వంటనూనె</button>
                         <button type="button" class="item-chip" onclick="setQuickSevaItem('పండ్లు', '')">🍌 పండ్లు</button>
                         <button type="button" class="item-chip" onclick="setQuickSevaItem('గ్లాసులు', '200')">🥤 గ్లాసులు</button>
-                        <button type="button" class="item-chip" onclick="setQuickSevaItem('పెరుగు', '5 లీటర్లు')">🥛 పెరుగు</button>
+                        <button type="button" class="item-chip" onclick="setQuickSevaItem('పెరుగు బకెట్లు', '')">🥛 పెరుగు బకెట్లు</button>
                     </div>
                     <div class="input-wrapper" style="margin-bottom:6px;">
                         <input type="text" id="itemDetailsInput" placeholder="ఉదా: సాంబార్ / కూరగాయలు / భోజనం ప్లేట్లు" oninput="updateHomeAnnadanamPreview()" onkeydown="if(event.key==='Enter') addEntry()">
                         <button class="mic-field-btn" type="button" onclick="triggerFieldVoice('itemDetailsInput', this)">🎤</button>
                     </div>
                     <div class="anna-verb-row">
-                        <button type="button" id="itemVerbVesBtn" class="anna-verb-btn active" onclick="setItemGiveVerb('vesukuntunnaru')">🍲 వేసుకుంటున్నారు</button>
-                        <button type="button" id="itemVerbPetBtn" class="anna-verb-btn" onclick="setItemGiveVerb('pettistunnaru')">🙏 పెట్టిస్తున్నారు</button>
+                        <button type="button" id="itemVerbVesBtn" class="anna-verb-btn active" onclick="setItemGiveVerb('vesukuntunnaru')">🍲 వేసుకునే దాతలు</button>
+                        <button type="button" id="itemVerbPetBtn" class="anna-verb-btn" onclick="setItemGiveVerb('pettistunnaru')">🙏 పెట్టించే దాతలు</button>
                         <input type="hidden" id="itemGiveVerbInput" value="vesukuntunnaru">
                     </div>
                     <div class="home-two-col">
@@ -2354,6 +2390,7 @@
                     <span class="anna-purpose-lbl">🍛 అన్నదానం కోసం?</span>
                     <button type="button" class="anna-p-chip active" data-ap="" onclick="setAnnadanamPurpose('', this)">సాధారణం</button>
                     <button type="button" class="anna-p-chip" data-ap="సాంబార్" onclick="setAnnadanamPurpose('సాంబార్', this)">సాంబార్</button>
+                    <button type="button" class="anna-p-chip" data-ap="పెరుగు బకెట్లు" onclick="setAnnadanamPurpose('పెరుగు బకెట్లు', this)">పెరుగు బకెట్లు</button>
                     <button type="button" class="anna-p-chip" data-ap="కూరగాయలు" onclick="setAnnadanamPurpose('కూరగాయలు', this)">కూరగాయలు</button>
                     <button type="button" class="anna-p-chip" data-ap="ప్లేట్లు" onclick="setAnnadanamPurpose('ప్లేట్లు', this)">ప్లేట్లు</button>
                     <button type="button" class="anna-p-chip" data-ap="బియ్యం" onclick="setAnnadanamPurpose('బియ్యం', this)">బియ్యం</button>
@@ -2702,7 +2739,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.2.0</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.3.0</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -2887,6 +2924,53 @@
             </div>
         </details>
 
+        <!-- 4B. MULTI-PHONE SYNC (Tailscale / WiFi SQLite SSOT) -->
+        <details class="st-acc" id="accMultiSync">
+            <summary>
+                <div class="st-acc-icon" style="background:#dcfce7;color:#166534;">🔄</div>
+                <div class="st-acc-meta">
+                    <div class="st-acc-title">మల్టీ-ఫోన్ సింక్ (2 ఫోన్లు ఒకే డేటా)</div>
+                    <div class="st-acc-sub" id="stSyncSummary">Tailscale / WiFi • ఆటో-సింక్ యాక్టివ్</div>
+                </div>
+                <span id="syncSettingsBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#fef3c7;color:#92400e;">సింక్</span>
+                <span class="st-acc-chev">›</span>
+            </summary>
+            <div class="st-acc-body">
+                <div id="syncStatusBox" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:7px 9px;font-size:0.7rem;color:#0f172a;line-height:1.45;margin-bottom:8px;">
+                    సింక్ వివరాలు లోడ్ అవుతున్నాయి...
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;font-size:0.74rem;font-weight:800;color:#0f172a;margin-bottom:7px;cursor:pointer;">
+                    <input type="checkbox" id="setSyncEnabledInput" style="width:17px;height:17px;" checked>
+                    ఆటో-సింక్ ఎనేబుల్ (ప్రతి 10 సెకన్లు + సేవ్ అయిన వెంటనే)
+                </label>
+                <div class="input-group" style="margin-bottom:6px;">
+                    <label style="font-size:0.7rem;">సింక్ సర్వర్ URL (Tailscale / WiFi):</label>
+                    <input type="text" id="setSyncUrlInput" placeholder="http://100.104.131.79:8093" style="font-size:0.74rem;">
+                </div>
+                <div class="home-two-col" style="margin-bottom:6px;">
+                    <div class="input-group" style="margin:0;">
+                        <label style="font-size:0.7rem;">వర్క్‌స్పేస్ కోడ్ (2 ఫోన్లలో ఒకటే):</label>
+                        <input type="text" id="setSyncWorkspaceInput" placeholder="main" style="font-size:0.74rem;">
+                    </div>
+                    <div class="input-group" style="margin:0;">
+                        <label style="font-size:0.7rem;">ఈ ఫోన్ పేరు:</label>
+                        <input type="text" id="setSyncDeviceLabelInput" placeholder="ఫోన్-1" style="font-size:0.74rem;">
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:7px;">
+                    <button type="button" class="action-tool-btn gold" style="justify-content:center;font-size:0.73rem;padding:7px;" onclick="saveSyncSettings()">💾 సింక్ సేవ్</button>
+                    <button type="button" class="action-tool-btn" style="background:#047857;color:white;border:none;justify-content:center;font-size:0.73rem;padding:7px;" onclick="manualSyncNow()">🔄 ఇప్పుడే సింక్</button>
+                </div>
+                <div style="font-size:0.7rem;font-weight:900;color:#451a03;margin:4px 0 3px;">📱 కనెక్ట్ అయిన ఫోన్లు:</div>
+                <div id="syncDevicesListBox" style="background:#fff;border:1px solid #e2e8f0;border-radius:8px;overflow:hidden;margin-bottom:7px;">
+                    <div style="padding:6px 8px;font-size:0.69rem;color:#64748b;">ఇంకా సింక్ కాలేదు.</div>
+                </div>
+                <div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:9px;padding:6px 8px;font-size:0.66rem;color:#1e3a8a;line-height:1.4;">
+                    <b>2వ ఫోన్ సెటప్:</b> (1) Tailscale ఇన్‌స్టాల్ చేసి అదే ఖాతాతో సైన్-ఇన్ చేయండి. (2) అదే <b>v3.3.0</b> APK ఇన్‌స్టాల్ చేయండి. (3) వర్క్‌స్పేస్ కోడ్ <b>main</b> ఉంచి ఫోన్ పేరు <b>ఫోన్-2</b> అని మార్చండి — రెండు ఫోన్లలోనూ ఒకే డేటా (Δ ₹0.00) వస్తుంది! *(సొంత మైక్ ఆడియో ఫైల్స్ మాత్రం ఆ ఫోన్‌లోనే ఉంటాయి.)*
+                </div>
+            </div>
+        </details>
+
         <!-- 5. OTA LIVE UPDATE & DANGER ZONE -->
         <details class="st-acc" id="accOtaSystem">
             <summary>
@@ -2895,7 +2979,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.2.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.3.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3318,6 +3402,7 @@
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{ITEM}')">{ITEM}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{QTY_ITEM}')">{QTY_ITEM}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{ACTION}')">{ACTION}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{ACTION_PART}')">{ACTION_PART}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{BIZ_NAME}')">{BIZ_NAME}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{OWNERSHIP}')">{OWNERSHIP}</button>
             </div>
@@ -3460,7 +3545,10 @@
             gender: item.gender === 'female' ? 'female' : (item.relation === 'husband' ? 'female' : 'male'),
             voiceKey: item.voiceKey ? String(item.voiceKey) : '',
             returnStatus: Boolean(item.returnStatus),
-            customAnnouncement: item.customAnnouncement ? String(item.customAnnouncement) : ''
+            customAnnouncement: item.customAnnouncement ? String(item.customAnnouncement) : '',
+            uid: item.uid ? String(item.uid).trim() : '',
+            updatedAt: Number(item.updatedAt) || 0,
+            updatedBy: String(item.updatedBy || '')
         };
     }
 
@@ -3620,7 +3708,10 @@
             paymentMethod: pay,
             vendor: String(item.vendor || '').trim(),
             notes: String(item.notes || '').trim(),
-            billPhoto: (typeof item.billPhoto === 'string' && item.billPhoto.startsWith('data:image/')) ? item.billPhoto : ''
+            billPhoto: (typeof item.billPhoto === 'string' && item.billPhoto.startsWith('data:image/')) ? item.billPhoto : '',
+            uid: item.uid ? String(item.uid).trim() : '',
+            updatedAt: Number(item.updatedAt) || 0,
+            updatedBy: String(item.updatedBy || '')
         };
     }
 
@@ -3654,6 +3745,7 @@
         }
         renderExpenseBook();
         renderReportsBalanceCard();
+        if (typeof scheduleSyncPush === 'function' && !_suppressSyncPush) scheduleSyncPush('expenses');
     }
 
     function loadJsonArraySafe(key) {
@@ -3687,7 +3779,10 @@
             date: String(item.date || new Date().toISOString().split('T')[0]),
             direction,
             amount,
-            note: String(item.note || '').trim()
+            note: String(item.note || '').trim(),
+            uid: item.uid ? String(item.uid).trim() : '',
+            updatedAt: Number(item.updatedAt) || 0,
+            updatedBy: String(item.updatedBy || '')
         };
     }
 
@@ -3791,11 +3886,13 @@
         try { localStorage.setItem('chandalu_transfers', JSON.stringify(transfers)); } catch (_) {}
         renderExpenseBook();
         renderReportsBalanceCard();
+        if (typeof scheduleSyncPush === 'function' && !_suppressSyncPush) scheduleSyncPush('transfers');
     }
 
     function saveTrashToStorage() {
         try { localStorage.setItem('chandalu_trash', JSON.stringify(trashItems)); } catch (_) {}
         renderTrashBin();
+        if (typeof scheduleSyncPush === 'function' && !_suppressSyncPush) scheduleSyncPush('trash');
     }
 
     function saveCustomClipsMeta() {
@@ -3820,7 +3917,7 @@
     let auditLog = loadJsonArraySafe('chandalu_audit_log');
     let customClips = loadJsonArraySafe('chandalu_custom_clips');
     let preferredVoiceEngine = 'HUMAN';
-    let preferredVoiceGender = localStorage.getItem('chandalu_voice_gender') || 'male';
+    let preferredVoiceGender = (localStorage.getItem('chandalu_voice_gender') === 'female' && localStorage.getItem('chandalu_voice_gender_user_set') === '1') ? 'female' : 'male';
     let speechSpeed = parseFloat(localStorage.getItem('chandalu_speech_speed')) || 0.95;
     let currentLang = localStorage.getItem('chandalu_lang') || 'te';
     let _lastSpokenText = '';
@@ -3829,8 +3926,418 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.2.0';
-    const BUILTIN_WEB_VERSION_CODE = 18;
+    const BUILTIN_WEB_VERSION = '3.3.0';
+    const BUILTIN_WEB_VERSION_CODE = 19;
+    /* ══════════════════════════════════════════════════
+       MULTI-PHONE TAILSCALE SQLITE SYNC ENGINE (v3.3.0)
+       ══════════════════════════════════════════════════ */
+    const DEFAULT_SYNC_URL = 'http://100.104.131.79:8093';
+    let _suppressSyncPush = false;
+    let _syncInFlight = false;
+    let _syncDebounceTimer = null;
+    let _syncPollTimer = null;
+    let _syncLastState = 'idle';
+    let _syncLastServerTotals = null;
+    let _syncLastDevices = [];
+    let _syncLastTime = parseInt(localStorage.getItem('chandalu_sync_last_at') || '0', 10) || 0;
+    let syncEnabled = localStorage.getItem('chandalu_sync_enabled') !== '0';
+    let syncServerUrl = (localStorage.getItem('chandalu_sync_url') || DEFAULT_SYNC_URL).replace(/\/+$/, '');
+    let syncWorkspace = (localStorage.getItem('chandalu_sync_workspace') || 'main').replace(/[^a-zA-Z0-9_\-]/g, '') || 'main';
+    let syncDeviceId = localStorage.getItem('chandalu_sync_device_id') || '';
+    if (!syncDeviceId) {
+        syncDeviceId = 'D' + Math.random().toString(36).slice(2, 6).toUpperCase();
+        try { localStorage.setItem('chandalu_sync_device_id', syncDeviceId); } catch (_) {}
+    }
+    let syncDeviceLabel = localStorage.getItem('chandalu_sync_device_label') || ('ఫోన్-' + syncDeviceId.slice(-2));
+    let syncRev = parseInt(localStorage.getItem('chandalu_sync_rev') || '0', 10) || 0;
+    let syncResetEpoch = parseInt(localStorage.getItem('chandalu_sync_reset_epoch') || '0', 10) || 0;
+    let syncKvTs = (() => {
+        try { const o = JSON.parse(localStorage.getItem('chandalu_sync_kv_ts') || '{}'); return (o && typeof o === 'object') ? o : {}; }
+        catch (_) { return {}; }
+    })();
+    let syncTombstones = (() => {
+        try {
+            const o = JSON.parse(localStorage.getItem('chandalu_sync_tombstones') || '{}');
+            return {
+                entries: (o && o.entries) || {},
+                expenses: (o && o.expenses) || {},
+                transfers: (o && o.transfers) || {},
+                trash: (o && o.trash) || {}
+            };
+        } catch (_) { return { entries: {}, expenses: {}, transfers: {}, trash: {} }; }
+    })();
+
+    function makeSyncUid(prefix) {
+        return `${prefix || 'r'}-${Date.now()}-${syncDeviceId}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+    function ensureItemSyncMeta(item, prefix) {
+        if (!item || typeof item !== 'object') return item;
+        if (!item.uid) item.uid = `${prefix || 'r'}-${item.id || Date.now()}`;
+        if (!item.updatedAt) item.updatedAt = Number(item.id) > 1000000000000 ? Math.round(Number(item.id)) : Date.now();
+        if (!item.updatedBy) item.updatedBy = syncDeviceId;
+        return item;
+    }
+    function saveSyncMeta() {
+        try {
+            localStorage.setItem('chandalu_sync_rev', String(syncRev));
+            localStorage.setItem('chandalu_sync_reset_epoch', String(syncResetEpoch));
+            localStorage.setItem('chandalu_sync_last_at', String(_syncLastTime));
+            localStorage.setItem('chandalu_sync_kv_ts', JSON.stringify(syncKvTs));
+            localStorage.setItem('chandalu_sync_tombstones', JSON.stringify(syncTombstones));
+        } catch (_) {}
+    }
+    function markKvUpdated(key) {
+        if (_suppressSyncPush) return;
+        syncKvTs[key] = Date.now();
+        saveSyncMeta();
+        scheduleSyncPush('kv:' + key);
+    }
+    function recordSyncTombstone(coll, item) {
+        if (!item || !syncTombstones[coll]) return;
+        ensureItemSyncMeta(item, coll[0]);
+        const nowTs = Date.now();
+        syncTombstones[coll][item.uid] = { data: { ...item, updatedAt: nowTs, updatedBy: syncDeviceId }, updatedAt: nowTs, updatedBy: syncDeviceId };
+        const keys = Object.keys(syncTombstones[coll]);
+        if (keys.length > 400) {
+            keys.sort((a, b) => (syncTombstones[coll][a].updatedAt || 0) - (syncTombstones[coll][b].updatedAt || 0));
+            keys.slice(0, keys.length - 400).forEach(k => delete syncTombstones[coll][k]);
+        }
+        saveSyncMeta();
+    }
+    function parseReceiptNumLocal(rn) {
+        const m = /^R-(\d+)$/.exec(String(rn || '').trim());
+        return m ? parseInt(m[1], 10) : 0;
+    }
+    function sortEntriesDeterministically() {
+        entries.sort((a, b) => {
+            const na = parseReceiptNumLocal(a.receiptNo);
+            const nb = parseReceiptNumLocal(b.receiptNo);
+            if (na > 0 && nb > 0 && na !== nb) return na - nb;
+            if (na > 0 && nb === 0) return -1;
+            if (na === 0 && nb > 0) return 1;
+            return (Number(a.updatedAt) || Number(a.id) || 0) - (Number(b.updatedAt) || Number(b.id) || 0);
+        });
+        entries.forEach((e, i) => { e.sno = i + 1; });
+    }
+    function buildOutgoingSyncPayload() {
+        const recs = { entries: [], expenses: [], transfers: [], trash: [] };
+        entries.forEach(e => { ensureItemSyncMeta(e, 'd'); recs.entries.push({ uid: e.uid, data: e, updatedAt: e.updatedAt, deleted: false, updatedBy: e.updatedBy || syncDeviceId }); });
+        expenses.forEach(x => { ensureItemSyncMeta(x, 'x'); recs.expenses.push({ uid: x.uid, data: x, updatedAt: x.updatedAt, deleted: false, updatedBy: x.updatedBy || syncDeviceId }); });
+        transfers.forEach(t => { ensureItemSyncMeta(t, 't'); recs.transfers.push({ uid: t.uid, data: t, updatedAt: t.updatedAt, deleted: false, updatedBy: t.updatedBy || syncDeviceId }); });
+        trashItems.forEach(tr => { ensureItemSyncMeta(tr, 'tr'); recs.trash.push({ uid: tr.uid, data: tr, updatedAt: tr.updatedAt, deleted: false, updatedBy: tr.updatedBy || syncDeviceId }); });
+        ['entries', 'expenses', 'transfers', 'trash'].forEach(coll => {
+            Object.entries(syncTombstones[coll] || {}).forEach(([uid, tb]) => {
+                recs[coll].push({ uid, data: tb.data || {}, updatedAt: tb.updatedAt || Date.now(), deleted: true, updatedBy: tb.updatedBy || syncDeviceId });
+            });
+        });
+        const kv = {};
+        if (syncKvTs.openingBalances) kv.openingBalances = { value: openingBalances, updatedAt: syncKvTs.openingBalances, updatedBy: syncDeviceId };
+        if (syncKvTs.eventConfig) kv.eventConfig = { value: { eventTitle, eventSubtitle, blessingDeity, homeVillage, upiId, upiName }, updatedAt: syncKvTs.eventConfig, updatedBy: syncDeviceId };
+        if (syncKvTs.announcementTemplates) kv.announcementTemplates = { value: announcementTemplates, updatedAt: syncKvTs.announcementTemplates, updatedBy: syncDeviceId };
+        if (syncKvTs.templeAppeals) kv.templeAppeals = { value: templeAppeals, updatedAt: syncKvTs.templeAppeals, updatedBy: syncDeviceId };
+        return {
+            workspace: syncWorkspace,
+            deviceId: syncDeviceId,
+            deviceLabel: syncDeviceLabel,
+            resetEpoch: syncResetEpoch,
+            records: recs,
+            kv
+        };
+    }
+    function applyMergedSyncState(state) {
+        if (!state || !state.ok || !state.records) return;
+        _suppressSyncPush = true;
+        try {
+            if (state.forceReset) {
+                try {
+                    localStorage.setItem('chandalu_pre_sync_reset_snapshot', JSON.stringify({ ts: new Date().toISOString(), entries, expenses, transfers, trashItems, openingBalances }));
+                } catch (_) {}
+                syncTombstones = { entries: {}, expenses: {}, transfers: {}, trash: {} };
+                auditLog = [];
+                appendAuditLog('SYNC_RESET', `Synced Full Reset from server (epoch=${state.resetEpoch})`);
+                showToast('🧹 మరో ఫోన్‌లో రీసెట్ అయింది — ఈ ఫోన్ కూడా R-0001 నుండి కొత్తగా సింక్ అయింది!', 'info', 4500);
+            }
+
+            const activeEntries = [];
+            const nextTb = { entries: {}, expenses: {}, transfers: {}, trash: {} };
+            (state.records.entries || []).forEach(r => {
+                if (r.deleted) {
+                    nextTb.entries[r.uid] = { data: r.data || {}, updatedAt: r.updatedAt, updatedBy: r.updatedBy };
+                } else {
+                    const ne = normalizeEntry({ ...r.data, uid: r.uid, updatedAt: r.updatedAt, updatedBy: r.updatedBy }, activeEntries.length);
+                    if (ne) activeEntries.push(ne);
+                }
+            });
+            entries = activeEntries;
+            sortEntriesDeterministically();
+
+            const activeExp = [];
+            (state.records.expenses || []).forEach(r => {
+                if (r.deleted) {
+                    nextTb.expenses[r.uid] = { data: r.data || {}, updatedAt: r.updatedAt, updatedBy: r.updatedBy };
+                } else {
+                    const nx = normalizeExpense({ ...r.data, uid: r.uid, updatedAt: r.updatedAt, updatedBy: r.updatedBy }, activeExp.length);
+                    if (nx) activeExp.push(nx);
+                }
+            });
+            expenses = activeExp;
+
+            const activeTr = [];
+            (state.records.transfers || []).forEach(r => {
+                if (r.deleted) {
+                    nextTb.transfers[r.uid] = { data: r.data || {}, updatedAt: r.updatedAt, updatedBy: r.updatedBy };
+                } else {
+                    const nt = normalizeTransfer({ ...r.data, uid: r.uid, updatedAt: r.updatedAt, updatedBy: r.updatedBy }, activeTr.length);
+                    if (nt) activeTr.push(nt);
+                }
+            });
+            transfers = activeTr;
+
+            const activeTrash = [];
+            (state.records.trash || []).forEach(r => {
+                if (r.deleted) {
+                    nextTb.trash[r.uid] = { data: r.data || {}, updatedAt: r.updatedAt, updatedBy: r.updatedBy };
+                } else if (r.data && r.data.data) {
+                    activeTrash.push({ ...r.data, uid: r.uid, updatedAt: r.updatedAt, updatedBy: r.updatedBy });
+                }
+            });
+            activeTrash.sort((a, b) => (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0));
+            trashItems = activeTrash;
+            syncTombstones = nextTb;
+
+            const kv = state.kv || {};
+            if (kv.openingBalances && kv.openingBalances.value) {
+                const ob = kv.openingBalances.value;
+                openingBalances = { cash: Math.max(0, Math.round(Number(ob.cash) || 0)), bank: Math.max(0, Math.round(Number(ob.bank) || 0)) };
+                syncKvTs.openingBalances = Number(kv.openingBalances.updatedAt) || 0;
+                localStorage.setItem('chandalu_opening_balances', JSON.stringify(openingBalances));
+            }
+            if (kv.eventConfig && kv.eventConfig.value) {
+                const ec = kv.eventConfig.value;
+                if (ec.eventTitle) { eventTitle = String(ec.eventTitle); localStorage.setItem('chandalu_event', eventTitle); }
+                if (ec.eventSubtitle) { eventSubtitle = String(ec.eventSubtitle); localStorage.setItem('chandalu_sankalpam', eventSubtitle); }
+                if (ec.blessingDeity) { blessingDeity = String(ec.blessingDeity); localStorage.setItem('chandalu_blessing_deity', blessingDeity); }
+                if (ec.homeVillage) { homeVillage = String(ec.homeVillage); localStorage.setItem('chandalu_home_village', homeVillage); }
+                if (ec.upiId) { upiId = String(ec.upiId); localStorage.setItem('chandalu_upi_id', upiId); }
+                if (ec.upiName) { upiName = String(ec.upiName); localStorage.setItem('chandalu_upi_name', upiName); }
+                const te = document.getElementById('topEventTitle'); if (te) te.innerText = eventTitle;
+                const ts = document.getElementById('topSankalpam'); if (ts) ts.innerText = eventSubtitle;
+                syncKvTs.eventConfig = Number(kv.eventConfig.updatedAt) || 0;
+            }
+            if (kv.announcementTemplates && kv.announcementTemplates.value && typeof kv.announcementTemplates.value === 'object') {
+                announcementTemplates = { ...DEFAULT_ANNOUNCEMENT_TEMPLATES, ...kv.announcementTemplates.value };
+                syncKvTs.announcementTemplates = Number(kv.announcementTemplates.updatedAt) || 0;
+                localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+                renderSettingsAllFormatsList();
+            }
+            if (kv.templeAppeals && Array.isArray(kv.templeAppeals.value) && kv.templeAppeals.value.length > 0) {
+                templeAppeals = kv.templeAppeals.value;
+                syncKvTs.templeAppeals = Number(kv.templeAppeals.updatedAt) || 0;
+                saveTempleAppeals(true);
+            }
+
+            if (typeof state.receiptSeq === 'number') {
+                localStorage.setItem('chandalu_receipt_seq', String(state.receiptSeq));
+            }
+            syncRev = Number(state.rev) || syncRev;
+            syncResetEpoch = Number(state.resetEpoch) || syncResetEpoch;
+            _syncLastTime = Date.now();
+            _syncLastDevices = Array.isArray(state.devices) ? state.devices : [];
+            _syncLastServerTotals = state.serverTotals || null;
+            saveSyncMeta();
+
+            saveToStorage();
+            saveExpensesToStorage();
+            saveTransfersToStorage();
+            saveTrashToStorage();
+
+            if (Array.isArray(state.renumbered) && state.renumbered.length > 0) {
+                const msg = state.renumbered.map(x => `${x.old}→${x.new}`).join(', ');
+                appendAuditLog('SYNC_RCPT_FIX', `Auto-resolved receipt clash: ${msg}`);
+                showToast(`🧾 డూప్లికేట్ రసీదు సరిదిద్దబడింది: ${msg}`, 'info', 4500);
+            }
+            const localTot = getCollectionAndExpenseTotals();
+            const srvNet = _syncLastServerTotals ? Number(_syncLastServerTotals.remainingBalance) : localTot.remainingBalance;
+            const drift = Math.round(localTot.remainingBalance - srvNet);
+            _syncLastState = (drift === 0 && (!_syncLastServerTotals || _syncLastServerTotals.parityDelta === 0)) ? 'ok' : 'warn';
+            renderSyncUi(drift);
+        } finally {
+            _suppressSyncPush = false;
+        }
+    }
+    function formatRelativeTimeTe(ms) {
+        if (!ms) return '-';
+        const s = Math.max(0, Math.round((Date.now() - ms) / 1000));
+        if (s < 30) return 'ఇప్పుడే';
+        if (s < 3600) return `${Math.floor(s / 60)} ని. క్రితం`;
+        if (s < 86400) return `${Math.floor(s / 3600)} గం. క్రితం`;
+        return new Date(ms).toLocaleDateString('te-IN');
+    }
+    function renderSyncUi(driftVal) {
+        const strip = document.getElementById('headerSyncStrip');
+        const txt = document.getElementById('headerSyncText');
+        const rt = document.getElementById('headerSyncRight');
+        const badge = document.getElementById('syncSettingsBadge');
+        const sumEl = document.getElementById('stSyncSummary');
+        const box = document.getElementById('syncStatusBox');
+        const devBox = document.getElementById('syncDevicesListBox');
+        const devCnt = _syncLastDevices.length || 1;
+        const drift = typeof driftVal === 'number' ? driftVal : 0;
+
+        if (!syncEnabled) {
+            if (strip) strip.className = 'sync-strip off';
+            if (txt) txt.innerText = '⚪ మల్టీ-ఫోన్ సింక్ ఆఫ్‌లో ఉంది';
+            if (rt) rt.innerText = 'సెట్టింగ్స్';
+            if (badge) { badge.innerText = 'ఆఫ్'; badge.style.background = '#f1f5f9'; badge.style.color = '#475569'; }
+            if (sumEl) sumEl.innerText = 'లోకల్ మోడ్ మాత్రమే';
+            return;
+        }
+        if (_syncLastState === 'ok') {
+            if (strip) strip.className = 'sync-strip ok';
+            if (txt) txt.innerText = `🟢 సింక్ అయింది • ${devCnt} ఫోన్${devCnt > 1 ? 'లు' : ''} • Δ ₹0`;
+            if (rt) rt.innerText = _syncLastTime ? formatRelativeTimeTe(_syncLastTime) : '↻';
+            if (badge) { badge.innerText = `${devCnt} ఫోన్లు`; badge.style.background = '#dcfce7'; badge.style.color = '#166534'; }
+            if (sumEl) sumEl.innerText = `✅ ఒకే డేటా (Δ ₹0) • ${syncWorkspace}`;
+        } else if (_syncLastState === 'syncing') {
+            if (strip) strip.className = 'sync-strip syncing';
+            if (txt) txt.innerText = '🟡 సింక్ అవుతోంది...';
+            if (badge) { badge.innerText = 'సింక్...'; badge.style.background = '#fef3c7'; badge.style.color = '#92400e'; }
+        } else if (_syncLastState === 'warn') {
+            if (strip) strip.className = 'sync-strip warn';
+            if (txt) txt.innerText = `⚠️ సింక్ తేడా: ₹${drift} — నొక్కి రీ-సింక్ చేయండి`;
+            if (badge) { badge.innerText = 'చెక్!'; badge.style.background = '#ffedd5'; badge.style.color = '#9a3412'; }
+        } else {
+            if (strip) strip.className = 'sync-strip off';
+            if (txt) txt.innerText = '🔴 ఆఫ్‌లైన్ — లోకల్‌లో సేవ్ ఉంది (Tailscale ఆన్ చేయండి)';
+            if (rt) rt.innerText = '↻ మళ్లీ';
+            if (badge) { badge.innerText = 'ఆఫ్‌లైన్'; badge.style.background = '#fee2e2'; badge.style.color = '#991b1b'; }
+            if (sumEl) sumEl.innerText = 'ఆఫ్‌లైన్ (నెట్ రాగానే ఆటో-సింక్)';
+        }
+
+        if (box) {
+            const st = _syncLastServerTotals;
+            const localTot = getCollectionAndExpenseTotals();
+            box.innerHTML = st
+                ? `<div><b>స్థితి:</b> ${_syncLastState === 'ok' ? '✅ సర్వర్ & ఫోన్ 100% సమానం' : '⚠️ తేడా గమనించండి'} (rev #${syncRev})</div>
+                   <div><b>సర్వర్ నిల్వ:</b> ₹${Number(st.remainingBalance || 0).toLocaleString('en-IN')} | <b>ఫోన్ నిల్వ:</b> ₹${Number(localTot.remainingBalance || 0).toLocaleString('en-IN')} | <b>Delta:</b> ₹${st.parityDelta || 0}</div>
+                   <div><b>దాతలు:</b> ${st.donorCount || 0} | <b>ఖర్చులు:</b> ${st.expenseCount || 0} | <b>వస్తువులు:</b> ${st.itemCount || 0} | <b>చివరి సింక్:</b> ${formatRelativeTimeTe(_syncLastTime)}</div>`
+                : `<div><b>వర్క్‌స్పేస్:</b> ${escapeExpHtml(syncWorkspace)} | <b>ఫోన్ ID:</b> ${escapeExpHtml(syncDeviceId)}</div><div><b>చివరి సింక్:</b> ఇంకా సర్వర్‌కు కనెక్ట్ కాలేదు</div>`;
+        }
+        if (devBox) {
+            if (_syncLastDevices.length === 0) {
+                devBox.innerHTML = '<div style="padding:6px 8px;font-size:0.69rem;color:#64748b;">ఇంకా ఫోన్లు నమోదు కాలేదు.</div>';
+            } else {
+                devBox.innerHTML = _syncLastDevices.map(d => {
+                    const isMe = d.deviceId === syncDeviceId;
+                    return `<div class="sync-dev-row">
+                        <div><b>📱 ${escapeExpHtml(d.deviceLabel || d.deviceId)}</b> ${isMe ? '<span style="color:#047857;font-size:0.62rem;">(ఈ ఫోన్)</span>' : ''}<div style="font-size:0.61rem;color:#64748b;">ID: ${escapeExpHtml(d.deviceId)} • rev #${d.lastRev || 0}</div></div>
+                        <div style="font-size:0.63rem;font-weight:800;color:#475569;">${formatRelativeTimeTe(d.lastSeen)}</div>
+                    </div>`;
+                }).join('');
+            }
+        }
+    }
+    async function fetchWithTimeout(url, opts, ms) {
+        const ctrl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), ms || 8000) : null;
+        try {
+            return await fetch(url, ctrl ? { ...opts, signal: ctrl.signal } : opts);
+        } finally {
+            if (timer) clearTimeout(timer);
+        }
+    }
+    function scheduleSyncPush(_reason) {
+        if (!syncEnabled || _suppressSyncPush) return;
+        clearTimeout(_syncDebounceTimer);
+        _syncDebounceTimer = setTimeout(() => { syncNow('auto'); }, 450);
+    }
+    async function syncNow(mode) {
+        if (!syncEnabled || _syncInFlight) return false;
+        _syncInFlight = true;
+        if (mode === 'manual') { _syncLastState = 'syncing'; renderSyncUi(); }
+        try {
+            const payload = buildOutgoingSyncPayload();
+            const res = await fetchWithTimeout(`${syncServerUrl}/api/sync`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }, 12000);
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const data = await res.json();
+            if (!data || !data.ok) throw new Error((data && data.error) || 'sync_error');
+            applyMergedSyncState(data);
+            if (mode === 'manual') showToast(`✅ సింక్ పూర్తయింది (${_syncLastDevices.length} ఫోన్లు, Δ ₹0)!`, 'success', 2200);
+            return true;
+        } catch (err) {
+            _syncLastState = 'off';
+            renderSyncUi();
+            if (mode === 'manual') showToast('⚠️ సింక్ సర్వర్ అందుబాటులో లేదు — Tailscale / WiFi చెక్ చేయండి.', 'warning', 3200);
+            return false;
+        } finally {
+            _syncInFlight = false;
+        }
+    }
+    async function pollSyncStatusLight() {
+        if (!syncEnabled || _syncInFlight || (typeof document !== 'undefined' && document.hidden)) return;
+        try {
+            const res = await fetchWithTimeout(`${syncServerUrl}/api/status?workspace=${encodeURIComponent(syncWorkspace)}`, { method: 'GET' }, 5000);
+            if (!res.ok) return;
+            const st = await res.json();
+            if (!st || !st.ok) return;
+            _syncLastDevices = Array.isArray(st.devices) ? st.devices : _syncLastDevices;
+            _syncLastServerTotals = st.serverTotals || _syncLastServerTotals;
+            if (Number(st.resetEpoch || 0) !== syncResetEpoch || Number(st.rev || 0) !== syncRev) {
+                await syncNow('poll');
+            } else {
+                _syncLastState = 'ok';
+                renderSyncUi(0);
+            }
+        } catch (_) {
+            if (_syncLastState !== 'off') { _syncLastState = 'off'; renderSyncUi(); }
+        }
+    }
+    function manualSyncNow() { syncNow('manual'); }
+    function saveSyncSettings() {
+        const en = document.getElementById('setSyncEnabledInput');
+        const u = document.getElementById('setSyncUrlInput');
+        const w = document.getElementById('setSyncWorkspaceInput');
+        const l = document.getElementById('setSyncDeviceLabelInput');
+        syncEnabled = en ? !!en.checked : true;
+        syncServerUrl = ((u && u.value.trim()) || DEFAULT_SYNC_URL).replace(/\/+$/, '');
+        syncWorkspace = ((w && w.value.trim()) || 'main').replace(/[^a-zA-Z0-9_\-]/g, '') || 'main';
+        syncDeviceLabel = ((l && l.value.trim()) || ('ఫోన్-' + syncDeviceId.slice(-2))).slice(0, 32);
+        try {
+            localStorage.setItem('chandalu_sync_enabled', syncEnabled ? '1' : '0');
+            localStorage.setItem('chandalu_sync_url', syncServerUrl);
+            localStorage.setItem('chandalu_sync_workspace', syncWorkspace);
+            localStorage.setItem('chandalu_sync_device_label', syncDeviceLabel);
+        } catch (_) {}
+        renderSyncUi();
+        if (syncEnabled) syncNow('manual');
+        else showToast('⚪ మల్టీ-ఫోన్ సింక్ ఆఫ్ చేయబడింది.', 'info');
+    }
+    function populateSyncSettingsFields() {
+        const en = document.getElementById('setSyncEnabledInput');
+        const u = document.getElementById('setSyncUrlInput');
+        const w = document.getElementById('setSyncWorkspaceInput');
+        const l = document.getElementById('setSyncDeviceLabelInput');
+        if (en) en.checked = syncEnabled;
+        if (u) u.value = syncServerUrl;
+        if (w) w.value = syncWorkspace;
+        if (l) l.value = syncDeviceLabel;
+        renderSyncUi();
+    }
+    function startSyncLoop() {
+        populateSyncSettingsFields();
+        if (_syncPollTimer) clearInterval(_syncPollTimer);
+        if (typeof window !== 'undefined' && typeof document !== 'undefined') {
+            setTimeout(() => { syncNow('auto'); }, 900);
+            _syncPollTimer = setInterval(pollSyncStatusLight, 10000);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden && syncEnabled) pollSyncStatusLight();
+            });
+        }
+    }
     let batchBlessingSize = parseInt(localStorage.getItem('chandalu_batch_blessing_size') || '5', 10);
     if (![1, 5, 6].includes(batchBlessingSize)) batchBlessingSize = 5;
     let repeatPlaylist = localStorage.getItem('chandalu_repeat_mode') !== '0';
@@ -3861,14 +4368,14 @@
     }
     const DEFAULT_ANNOUNCEMENT_TEMPLATES = {
         SHORT_ITEM: '{VILLAGE}{PERSON}, {AMOUNT}.',
-        ANNADANAM_SHORT: '{VILLAGE}{PERSON}, అన్నదానం కోసం {QTY_ITEM} {ACTION}.',
+        ANNADANAM_SHORT: 'అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} దాతలు, {VILLAGE}{PERSON}.',
         GROUP_BLESSING: 'పై {COUNT} మంది భక్తులను మరియు వారి కుటుంబ సభ్యులను ఈ {DEITY} ఎల్లప్పుడూ చల్లగా కాపాడి, ఆయురారోగ్య ఐశ్వర్యాలను ప్రసాదించాలని కోరుకుంటున్నాము.',
         SINGLE_BLESSING: 'ఈ {DEITY} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాన్ని చల్లగా చూడాలని కోరుకుంటున్నాము.',
         FAST: '{PERSON}, {VILLAGE} {AMOUNT}. {BLESSING}',
         ANNADANAM_ITEM: '{QTY} {ITEM}',
         PRIEST: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
-        ANNADANAM_FULL: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} అన్నదానం కోసం {QTY_ITEM} {ACTION}. {BLESSING}',
-        ANNADANAM_CASH: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} అన్నదానంలో {ITEM} కోసం {AMOUNT} ఇచ్చారు. {BLESSING}',
+        ANNADANAM_FULL: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} దాతలు, {VILLAGE}{PERSON}. {BLESSING}',
+        ANNADANAM_CASH: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} ఇచ్చిన దాతలు, {VILLAGE}{PERSON}. {BLESSING}',
         TEMPLE: 'స్వామివారి భక్తులు {VILLAGE}{PERSON} సమర్పించిన చందా {AMOUNT}. {BLESSING}',
         WEDDING: 'నవదంపతులను ఆశీర్వదిస్తూ {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
         ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
@@ -3952,6 +4459,9 @@
     function getItemActionVerbTe(item) {
         return (item && item.itemGiveVerb === 'pettistunnaru') ? 'పెట్టిస్తున్నారు' : 'వేసుకుంటున్నారు';
     }
+    function getItemActionParticipleTe(item) {
+        return (item && item.itemGiveVerb === 'pettistunnaru') ? 'పెట్టించే' : 'వేసుకునే';
+    }
     function buildCleanQtyItemTe(item) {
         if (!item) return 'అన్నదాన సామగ్రి';
         let qty = item.itemQty ? String(item.itemQty).replace(/\s*\/\s*/g, ', ').trim() : '';
@@ -4028,6 +4538,7 @@
             : (safeItem.itemDetails ? String(safeItem.itemDetails).replace(/\s*\/\s*/g, ' మరియు ').trim() : 'సాంబార్');
         const qtyItemVal = buildCleanQtyItemTe(safeItem);
         const actionVerb = getItemActionVerbTe(safeItem);
+        const actionPart = getItemActionParticipleTe(safeItem);
         const amtWords = (safeItem.mode === 'Item')
             ? formatItemSpokenTe(safeItem)
             : (options.rawAmount ? `రూ. ${Number(safeItem.amount || 0).toLocaleString('en-IN')}` : numberToTeluguWords(safeItem.amount));
@@ -4048,6 +4559,7 @@
             .replaceAll('{QTY_ITEM}', qtyItemVal)
             .replaceAll('{QTY}', qtyVal)
             .replaceAll('{ITEM}', itemVal)
+            .replaceAll('{ACTION_PART}', actionPart)
             .replaceAll('{ACTION}', actionVerb)
             .replaceAll('{BIZ_NAME}', String(safeItem.businessName || safeItem.name || ''))
             .replaceAll('{OWNERSHIP}', safeItem.donorType === 'business' ? getBusinessOwnershipTe(safeItem) : '')
@@ -4083,6 +4595,7 @@
         if (!confirm('అన్ని 15 ఫార్మాట్లను తిరిగి డిఫాల్ట్‌కి మార్చాలా?')) return;
         announcementTemplates = { ...DEFAULT_ANNOUNCEMENT_TEMPLATES };
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+        markKvUpdated('announcementTemplates');
         renderSettingsAllFormatsList();
         updateAnnouncementPreview();
         appendAuditLog('FMT_RESET_ALL', 'Reset all 15 formats to defaults');
@@ -4161,6 +4674,7 @@
         if (!val) { showToast('ఫార్మాట్ ఖాళీగా ఉండకూడదు.', 'warning'); return; }
         announcementTemplates[key] = val;
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+        markKvUpdated('announcementTemplates');
         if (['PRIEST', 'TEMPLE', 'WEDDING', 'FAST', 'CUSTOM'].includes(key)) {
             const mainSel = document.getElementById('micTemplateSelect');
             const lapSel = document.getElementById('lapTemplateSelect');
@@ -4186,6 +4700,7 @@
         const key = sel.value || 'PRIEST';
         announcementTemplates[key] = DEFAULT_ANNOUNCEMENT_TEMPLATES[key];
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+        markKvUpdated('announcementTemplates');
         loadFormatIntoEditor();
         renderSettingsAllFormatsList();
         updateAnnouncementPreview();
@@ -4690,11 +5205,40 @@
                 try { localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates)); } catch (_) {}
             }
         }
+        // One-time v3.3.0 upgrade: Annasamaradhana phrasing + Lock Mohan Male as strict default
+        if (!localStorage.getItem('chandalu_annadanam_tmpl_v330')) {
+            localStorage.setItem('chandalu_annadanam_tmpl_v330', '1');
+            let tmplChanged = false;
+            if (!announcementTemplates.ANNADANAM_FULL || announcementTemplates.ANNADANAM_FULL.trim() === 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} అన్నదానం కోసం {QTY_ITEM} {ACTION}. {BLESSING}') {
+                announcementTemplates.ANNADANAM_FULL = DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_FULL;
+                tmplChanged = true;
+            }
+            if (!announcementTemplates.ANNADANAM_SHORT || announcementTemplates.ANNADANAM_SHORT.trim() === '{VILLAGE}{PERSON}, అన్నదానం కోసం {QTY_ITEM} {ACTION}.') {
+                announcementTemplates.ANNADANAM_SHORT = DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_SHORT;
+                tmplChanged = true;
+            }
+            if (!announcementTemplates.ANNADANAM_CASH || announcementTemplates.ANNADANAM_CASH.trim() === 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} అన్నదానంలో {ITEM} కోసం {AMOUNT} ఇచ్చారు. {BLESSING}') {
+                announcementTemplates.ANNADANAM_CASH = DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_CASH;
+                tmplChanged = true;
+            }
+            if (tmplChanged) {
+                try { localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates)); } catch (_) {}
+            }
+        }
+        // Strictly ensure Male (Mohan) default across boots unless user explicitly selected Female
+        if (localStorage.getItem('chandalu_voice_gender_user_set') !== '1' || localStorage.getItem('chandalu_voice_gender') !== 'female') {
+            preferredVoiceGender = 'male';
+            localStorage.setItem('chandalu_voice_gender', 'male');
+        }
         applyNeuralTtsStyleUrl();
         const lapSel = document.getElementById('lapTemplateSelect');
         const micSel = document.getElementById('micTemplateSelect');
+        const lapVoiceInit = document.getElementById('lapVoiceSelect');
+        const setVoiceInit = document.getElementById('voiceGenderSelect');
         if (lapSel) lapSel.value = 'PRIEST';
         if (micSel) micSel.value = 'PRIEST';
+        if (lapVoiceInit) lapVoiceInit.value = preferredVoiceGender;
+        if (setVoiceInit) setVoiceInit.value = preferredVoiceGender;
 
         applyTranslations();
         updateSpeechSpeedDisplay();
@@ -4710,8 +5254,9 @@
         restorePlayerResumeState();
         syncBatchAndRepeatUI();
         renderHomePausedBanner();
-        saveTempleAppeals();
+        saveTempleAppeals(true);
         refreshOtaUi();
+        startSyncLoop();
         // Confirm healthy boot to OTA watchdog & silently check for updates
         if (window.AndroidBridge && typeof window.AndroidBridge.confirmOtaBoot === 'function') {
             try { window.AndroidBridge.confirmOtaBoot(); } catch (_) {}
@@ -4743,6 +5288,7 @@
         renderAnnadanamItemsSummary();
         renderVillageSummary();
         updateNavBadge();
+        if (typeof scheduleSyncPush === 'function' && !_suppressSyncPush) scheduleSyncPush('entries');
     }
 
     /* ══════════════════════════════════════════════════
@@ -5126,7 +5672,9 @@
                 expenses[idx] = {
                     ...expenses[idx],
                     date, title, category, amount, paymentMethod, vendor, notes,
-                    billPhoto: _currentExpenseBillPhoto
+                    billPhoto: _currentExpenseBillPhoto,
+                    updatedAt: Date.now(),
+                    updatedBy: syncDeviceId
                 };
                 appendAuditLog('EXP_EDIT', `${title}: ₹${prevAmt} → ₹${amount} (${paymentMethod})`);
             }
@@ -5134,6 +5682,9 @@
         } else {
             expenses.push({
                 id: Date.now(),
+                uid: makeSyncUid('x'),
+                updatedAt: Date.now(),
+                updatedBy: syncDeviceId,
                 eventName: eventTitle,
                 date, title, category, amount, paymentMethod, vendor, notes,
                 billPhoto: _currentExpenseBillPhoto
@@ -5149,8 +5700,10 @@
         const item = expenses.find(x => x.id === id);
         if (!item) return;
         if (!promptOrSetupPin(currentLang === 'te' ? "ఖర్చును డిలీట్" : "Delete Expense")) return;
-        trashItems.unshift({ trashId: Date.now(), type: 'expense', deletedAt: new Date().toISOString(), data: item });
+        const trObj = { trashId: Date.now(), uid: makeSyncUid('tr'), updatedAt: Date.now(), updatedBy: syncDeviceId, type: 'expense', deletedAt: new Date().toISOString(), data: item };
+        trashItems.unshift(trObj);
         if (trashItems.length > 100) trashItems = trashItems.slice(0, 100);
+        recordSyncTombstone('expenses', item);
         saveTrashToStorage();
         expenses = expenses.filter(x => x.id !== id);
         appendAuditLog('EXP_DEL', `${item.title}: ₹${item.amount} (moved to Trash)`);
@@ -5177,7 +5730,7 @@
             showToast('సరైన తేదీ మరియు మొత్తాన్ని నమోదు చేయండి.', 'warning');
             return;
         }
-        transfers.push({ id: Date.now(), date, direction, amount, note });
+        transfers.push({ id: Date.now(), uid: makeSyncUid('t'), updatedAt: Date.now(), updatedBy: syncDeviceId, date, direction, amount, note });
         appendAuditLog('TRANSFER', `${direction === 'CASH_TO_BANK' ? 'Cash→Bank' : 'Bank→Cash'} ₹${amount}`);
         saveTransfersToStorage();
         closeTransferModal();
@@ -5187,6 +5740,7 @@
         const item = transfers.find(t => t.id === id);
         if (!item) return;
         if (!promptOrSetupPin("ట్రాన్స్‌ఫర్ తొలగించు")) return;
+        recordSyncTombstone('transfers', item);
         transfers = transfers.filter(t => t.id !== id);
         appendAuditLog('TR_DEL', `${item.direction} ₹${item.amount}`);
         saveTransfersToStorage();
@@ -5235,18 +5789,24 @@
         if (!found) return;
         if (!promptOrSetupPin("రికార్డ్ రీస్టోర్")) return;
         if (found.type === 'expense') {
-            expenses.push(normalizeExpense(found.data, expenses.length));
-            appendAuditLog('EXP_RESTORE', `${found.data.title} (₹${found.data.amount})`);
-            saveExpensesToStorage();
+            const restoredX = normalizeExpense({ ...found.data, updatedAt: Date.now(), updatedBy: syncDeviceId }, expenses.length);
+            if (restoredX) {
+                if (restoredX.uid && syncTombstones.expenses) delete syncTombstones.expenses[restoredX.uid];
+                expenses.push(restoredX);
+                appendAuditLog('EXP_RESTORE', `${found.data.title} (₹${found.data.amount})`);
+                saveExpensesToStorage();
+            }
         } else {
-            const restored = normalizeEntry(found.data, entries.length);
+            const restored = normalizeEntry({ ...found.data, updatedAt: Date.now(), updatedBy: syncDeviceId }, entries.length);
             if (restored) {
+                if (restored.uid && syncTombstones.entries) delete syncTombstones.entries[restored.uid];
                 entries.push(restored);
-                entries.forEach((e, i) => e.sno = i + 1);
+                sortEntriesDeterministically();
                 appendAuditLog('DONOR_RESTORE', `${restored.name} (₹${restored.amount})`);
                 saveToStorage();
             }
         }
+        recordSyncTombstone('trash', found);
         trashItems = trashItems.filter(t => t.trashId !== trashId);
         saveTrashToStorage();
         showToast('✅ రికార్డు మళ్లీ పునరుద్ధరించబడింది!', 'success');
@@ -5361,6 +5921,9 @@
         const receiptNo = nextReceiptNo();
         const newEntry = {
             id: Date.now(),
+            uid: makeSyncUid('d'),
+            updatedAt: Date.now(),
+            updatedBy: syncDeviceId,
             receiptNo: receiptNo,
             donorType: donorType,
             businessName: donorType === 'business' ? businessName : '',
@@ -5517,6 +6080,8 @@
 
         item.returnStatus = !item.returnStatus;
         item.returnDate = item.returnStatus ? new Date().toISOString().split('T')[0] : '';
+        item.updatedAt = Date.now();
+        item.updatedBy = syncDeviceId;
         appendAuditLog('RETURN_TOGGLE', `${item.receiptNo || '#' + item.sno} ${item.name}: ${item.returnStatus ? 'Returned' : 'Pending'}`);
         saveToStorage();
     }
@@ -5959,6 +6524,7 @@
             upiName = name;
             localStorage.setItem('chandalu_upi_name', upiName);
         }
+        markKvUpdated('eventConfig');
         showToast(currentLang === 'te' ? "✅ UPI వివరాలు సేవ్ చేయబడ్డాయి!" : "✅ UPI settings saved successfully!", 'success');
     }
 
@@ -7068,6 +7634,7 @@
     function syncPlayerVoice(val) {
         preferredVoiceGender = val === 'female' ? 'female' : 'male';
         localStorage.setItem('chandalu_voice_gender', preferredVoiceGender);
+        localStorage.setItem('chandalu_voice_gender_user_set', '1');
         const setSel = document.getElementById('voiceGenderSelect');
         if (setSel) setSel.value = preferredVoiceGender;
         updateAnnouncementPreview();
@@ -7363,10 +7930,11 @@
     let _liveMicAnalyser = null;
     let _liveMicRaf = null;
 
-    function saveTempleAppeals() {
+    function saveTempleAppeals(isSilent) {
         try { localStorage.setItem('chandalu_temple_appeals', JSON.stringify(templeAppeals)); } catch (_) {}
         const pill = document.getElementById('appealsCountPill');
         if (pill) pill.innerText = templeAppeals.length;
+        if (!isSilent && typeof markKvUpdated === 'function') markKvUpdated('templeAppeals');
     }
     function saveAppealRecordedIds() {
         try { localStorage.setItem('chandalu_appeal_recorded_ids', JSON.stringify(appealRecordedIds)); } catch (_) {}
@@ -7688,7 +8256,7 @@
             return renderAnnouncementFromTemplate(aShort, item, { skipBlessingToken: true });
         }
         if (item.annadanamPurpose && String(item.annadanamPurpose).trim()) {
-            return renderAnnouncementFromTemplate('{VILLAGE}{PERSON}, అన్నదానంలో {ITEM} కోసం {AMOUNT} ఇచ్చారు.', item, { skipBlessingToken: true });
+            return renderAnnouncementFromTemplate('అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} ఇచ్చిన దాతలు, {VILLAGE}{PERSON}.', item, { skipBlessingToken: true });
         }
         const tmpl = (announcementTemplates && announcementTemplates.SHORT_ITEM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.SHORT_ITEM;
         return renderAnnouncementFromTemplate(tmpl, item, { skipBlessingToken: true });
@@ -8477,6 +9045,8 @@
         if (document.getElementById('editItemGiveVerbInput')) item.itemGiveVerb = newMode === 'Item' ? (document.getElementById('editItemGiveVerbInput').value === 'pettistunnaru' ? 'pettistunnaru' : 'vesukuntunnaru') : 'vesukuntunnaru';
         if (document.getElementById('editAnnadanamPurpose')) item.annadanamPurpose = newMode === 'Item' ? '' : document.getElementById('editAnnadanamPurpose').value.trim();
         item.returnStatus = document.getElementById('editReturnStatus').checked;
+        item.updatedAt = Date.now();
+        item.updatedBy = syncDeviceId;
 
         appendAuditLog('DONOR_EDIT', `${item.receiptNo || '#' + item.sno} ${prev.name}→${item.name} | ${prev.mode}/₹${prev.amount}→${item.mode}/₹${item.amount}`);
         saveToStorage();
@@ -8489,8 +9059,9 @@
         if (!item) return;
 
         if (!promptOrSetupPin(currentLang === 'te' ? "ఎంట్రీని డిలీట్" : "Delete Entry")) return;
-        trashItems.unshift({ trashId: Date.now(), type: 'donor', deletedAt: new Date().toISOString(), data: item });
+        trashItems.unshift({ trashId: Date.now(), uid: makeSyncUid('tr'), updatedAt: Date.now(), updatedBy: syncDeviceId, type: 'donor', deletedAt: new Date().toISOString(), data: item });
         if (trashItems.length > 100) trashItems = trashItems.slice(0, 100);
+        recordSyncTombstone('entries', item);
         saveTrashToStorage();
         entries = entries.filter(e => e.id !== id);
         entries.forEach((e, idx) => e.sno = idx + 1);
@@ -8531,11 +9102,16 @@
         updateVoiceCacheLabel();
         renderTrashBin();
         refreshOtaUi();
+        if (typeof populateSyncSettingsFields === 'function') populateSyncSettingsFields();
         const stProf = document.getElementById('stProfileEventName');
         if (stProf) stProf.innerText = eventTitle || 'శుభకార్య చందాలు';
         const stProfSub = document.getElementById('stProfileSub');
         if (stProfSub) stProfSub.innerText = `${homeVillage || 'లింగారాయుడు గూడెం'} • v${BUILTIN_WEB_VERSION}`;
         const styleNames = { reels: 'YouTube/Reels', story: 'కథా శైలి', temple: 'ఆలయ ప్రకటన', crisp: 'ఫాస్ట్' };
+        const lapSelReset = document.getElementById('lapVoiceSelect');
+        const setSelReset = document.getElementById('voiceGenderSelect');
+        if (lapSelReset) lapSelReset.value = preferredVoiceGender;
+        if (setSelReset) setSelReset.value = preferredVoiceGender;
         const stVS = document.getElementById('stVoiceSummary');
         if (stVS) stVS.innerText = `${preferredVoiceGender === 'male' ? 'Mohan Male' : 'Shruti Female'} • ${styleNames[readingStyle] || 'YouTube/Reels'} • ${speechSpeed.toFixed(2)}x`;
         const stEU = document.getElementById('stEventUpiSummary');
@@ -8596,6 +9172,7 @@
         const ob = Math.max(0, Math.round(Number(document.getElementById('setOpeningBankInput').value) || 0));
         openingBalances = { cash: oc, bank: ob };
         localStorage.setItem('chandalu_opening_balances', JSON.stringify(openingBalances));
+        markKvUpdated('openingBalances');
         appendAuditLog('OPENING_BAL', `Cash ₹${oc}, Bank ₹${ob}`);
         renderExpenseBook();
         renderReportsBalanceCard();
@@ -8776,6 +9353,7 @@
 
             document.getElementById('topEventTitle').innerText = eventTitle;
             document.getElementById('topSankalpam').innerText = eventSubtitle;
+            markKvUpdated('eventConfig');
 
             showToast(currentLang === 'te' ? "✅ ఈవెంట్ పేరు సేవ్ చేయబడింది!" : "✅ Event details saved!", 'success');
         }
@@ -8805,8 +9383,11 @@
     function saveVoiceGenderPref() {
         const gSel = document.getElementById('voiceGenderSelect');
         if (!gSel) return;
-        preferredVoiceGender = gSel.value === 'male' ? 'male' : 'female';
+        preferredVoiceGender = gSel.value === 'female' ? 'female' : 'male';
         localStorage.setItem('chandalu_voice_gender', preferredVoiceGender);
+        localStorage.setItem('chandalu_voice_gender_user_set', '1');
+        const lapVSel = document.getElementById('lapVoiceSelect');
+        if (lapVSel) lapVSel.value = preferredVoiceGender;
         showToast(
             preferredVoiceGender === 'male'
                 ? '✅ మోహన్ (Mohan Neural — Male) ఎంపిక చేయబడింది.'
@@ -9017,6 +9598,7 @@
                 }));
             } catch (_) {}
             const prevCount = entries.length;
+            entries.forEach(e => recordSyncTombstone('entries', e));
             entries = [];
             appendAuditLog('CLEAR_ALL', `Cleared ${prevCount} donor records (snapshot saved)`);
             saveToStorage();
@@ -9024,9 +9606,9 @@
         }
     }
 
-    function resetAllSampleData() {
+    async function resetAllSampleData() {
         if (!promptOrSetupPin("పూర్తి శాంపుల్ డేటా రీసెట్ (R-0001)")) return;
-        const msg = "⚠️ శాంపుల్ డేటా మొత్తం డిలీట్ చేసి R-0001 నుండి కొత్తగా ప్రారంభించాలా?\n\nక్లియర్ అయ్యేవి: దాతలు, ఖర్చులు, ట్రాన్స్‌ఫర్లు, రీసైకిల్ బిన్, ప్రారంభ నిల్వలు, రసీదు నంబర్.\nసురక్షితంగా ఉండేవి: ఆడియో ఫార్మాట్లు, రికార్డింగ్‌లు, ఆలయ వివరాలు, UPI, PIN.\n(పూర్తి స్నాప్‌షాట్ సేవ్ చేయబడుతుంది.)";
+        const msg = "⚠️ శాంపుల్ డేటా మొత్తం డిలీట్ చేసి R-0001 నుండి కొత్తగా ప్రారంభించాలా?\n\nక్లియర్ అయ్యేవి: దాతలు, ఖర్చులు, ట్రాన్స్‌ఫర్లు, రీసైకిల్ బిన్, ప్రారంభ నిల్వలు, రసీదు నంబర్ (2 ఫోన్లలోనూ!).\nసురక్షితంగా ఉండేవి: ఆడియో ఫార్మాట్లు, రికార్డింగ్‌లు, ఆలయ వివరాలు, UPI, PIN.\n(పూర్తి స్నాప్‌షాట్ సేవ్ చేయబడుతుంది.)";
         if (!confirm(msg)) return;
         try {
             localStorage.setItem('chandalu_pre_clear_snapshot', JSON.stringify({
@@ -9040,29 +9622,60 @@
                 trashItems
             }));
         } catch (_) {}
+        let serverResetEpoch = syncResetEpoch;
+        let serverRev = syncRev;
+        if (syncEnabled) {
+            try {
+                const res = await fetchWithTimeout(`${syncServerUrl}/api/reset`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ workspace: syncWorkspace, deviceId: syncDeviceId, deviceLabel: syncDeviceLabel })
+                }, 10000);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const rdata = await res.json();
+                if (!rdata || !rdata.ok) throw new Error('reset_failed');
+                serverResetEpoch = Number(rdata.resetEpoch) || (syncResetEpoch + 1);
+                serverRev = Number(rdata.rev) || (syncRev + 1);
+                _syncLastServerTotals = rdata.serverTotals || null;
+                _syncLastDevices = Array.isArray(rdata.devices) ? rdata.devices : _syncLastDevices;
+            } catch (_) {
+                if (!confirm("⚠️ సింక్ సర్వర్ అందుబాటులో లేదు! ఈ ఫోన్‌లోనే రీసెట్ చేస్తే, నెట్ వచ్చిన తర్వాత మరో ఫోన్‌లోని పాత డేటా తిరిగి రావచ్చు. అయినా లోకల్‌గా రీసెట్ చేయాలా?")) return;
+            }
+        }
         const prevDonors = entries.length;
         const prevExp = expenses.length;
-        entries = [];
-        expenses = [];
-        transfers = [];
-        trashItems = [];
-        openingBalances = { cash: 0, bank: 0 };
-        micEntries = [];
-        currentMicIndex = 0;
-        _playbackState = 'IDLE';
-        _pausedDonorId = null;
-        localStorage.setItem('chandalu_receipt_seq', '0');
-        localStorage.setItem('chandalu_opening_balances', JSON.stringify(openingBalances));
-        localStorage.removeItem('chandalu_player_resume');
-        saveExpensesToStorage();
-        saveTransfersToStorage();
-        saveTrashToStorage();
-        auditLog = [];
-        appendAuditLog('FULL_RESET', `Fresh start R-0001 (cleared ${prevDonors} donors, ${prevExp} expenses; snapshot saved)`);
-        saveToStorage();
-        renderTrashBin();
-        populateSettingsFields();
-        showToast("✅ పూర్తి రీసెట్ పూర్తయింది! తదుపరి దాత R-0001 నుండి మొదలవుతుంది.", 'success', 4500);
+        _suppressSyncPush = true;
+        try {
+            entries = [];
+            expenses = [];
+            transfers = [];
+            trashItems = [];
+            openingBalances = { cash: 0, bank: 0 };
+            syncTombstones = { entries: {}, expenses: {}, transfers: {}, trash: {} };
+            syncResetEpoch = serverResetEpoch;
+            syncRev = serverRev;
+            syncKvTs.openingBalances = Date.now();
+            micEntries = [];
+            currentMicIndex = 0;
+            _playbackState = 'IDLE';
+            _pausedDonorId = null;
+            localStorage.setItem('chandalu_receipt_seq', '0');
+            localStorage.setItem('chandalu_opening_balances', JSON.stringify(openingBalances));
+            localStorage.removeItem('chandalu_player_resume');
+            saveSyncMeta();
+            saveExpensesToStorage();
+            saveTransfersToStorage();
+            saveTrashToStorage();
+            auditLog = [];
+            appendAuditLog('FULL_RESET', `Fresh start R-0001 (epoch=${syncResetEpoch}, cleared ${prevDonors} donors, ${prevExp} expenses; snapshot saved)`);
+            saveToStorage();
+            renderTrashBin();
+            populateSettingsFields();
+            renderSyncUi(0);
+        } finally {
+            _suppressSyncPush = false;
+        }
+        showToast("✅ పూర్తి రీసెట్ పూర్తయింది! రెండు ఫోన్లలోనూ R-0001 నుండి మొదలవుతుంది.", 'success', 4500);
     }
 </script>
 </body>

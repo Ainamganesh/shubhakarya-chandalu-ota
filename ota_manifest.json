@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.0.0",
-  "webVersionCode": 16,
+  "webVersion": "3.1.0",
+  "webVersionCode": 17,
   "nativeVersionName": "2.8.1",
   "nativeVersionCode": 6,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/f1a6020cb5a15734e91c751dac956ceb90a2519a/index.html",
-  "webSha256": "0b935bf1b83601e54bfc7a6943e9f438430ded006e68f3024b73659df395ec56",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/822fdcf93769d25b5ade40afac4e21dade4f94c1/index.html",
+  "webSha256": "2eb7dc8fe3a668a2861044e768e96840c566dc2cdca9fb58fadd5f67e07e7613",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.0.0: Temple Public Appeals & Live Mic PA Hub! 4 live-editable appeal cards (Chanda Appeal, Sunday Annadanam Invitation, Annadanam Items Appeal, Devotee Blessing/Closing) + unlimited custom appeals + own-voice recording per appeal (offline) + real-time Live Mic-to-Speaker PA Mode with Gain Boost, Compressor, VU meter & feedback guard.",
-  "publishedAt": "2026-12-25T07:46:58.030971+00:00"
+  "releaseNotes": "v3.1.0: Business Donors (Plan 1: Individual|Business inline switch, Proprietor/Partners, Partner Count + auto-calc Share Box, BUSINESS_DONOR format, Reports & A4 PDF table) + 8-point Forensic Anti-Fraud Hardening (immutable R-0001 receipt numbers + gap detector, hash-chained 1000-entry audit seal, strict positive-integer edit validation, PIN required on restore + 5-attempt lockout, duplicate expense guard, negative drawer warning, HTML-escaped PDF, full pre-clear snapshot).",
+  "publishedAt": "2026-12-25T09:41:51.711532+00:00"
 }

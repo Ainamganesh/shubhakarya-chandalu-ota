@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.7.0",
-  "webVersionCode": 26,
+  "webVersion": "3.8.0",
+  "webVersionCode": 27,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/ae2fa761a7587a534364d9fea3bcfbc9aab0dd7b/index.html",
-  "webSha256": "c604622417203658fa33523fd9791e206ecdf99c3d608865c63a318965c9213e",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/ddd459447f95730c5f5939f25f56b45cf389e7d0/index.html",
+  "webSha256": "8f75334085bb6018c4954793d057612735ddeec712e0bed595df2f40bc4f06ae",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.7.0: శాశ్వత ఆఫ్‌లైన్ వాయిస్ వాల్ట్ (IndexedDB) + 'అన్నీ లోడ్' ఒకేసారి ఫోన్‌లోకి డౌన్‌లోడ్! ఒక్కసారి సేవ్ అయితే నెట్ లేకున్నా 0 సెకన్లలో ప్లే అవుతుంది. ఫార్మాట్/సింక్ చేసినా పాత MP3లు డిలీట్ కావు; సర్వర్ వేగం కూడా పెంచాం.",
-  "publishedAt": "2026-12-25T13:04:36.955922+00:00"
+  "releaseNotes": "v3.8.0: అన్నసమారాధన దాతల కోసం ప్రత్యేక విభాగం (జాబితాలో కింద, ఐటమ్ వారీగా గ్రూప్ చేయబడింది) + '📢 అన్నీ చదువు' మైక్ బటన్! ఒకేసారి అన్ని పేర్లు చదివి చివర ఒక సామూహిక ఆశీర్వాదం ఇస్తుంది. Offline Voice Vault లో కూడా ఆటో ప్రీ-లోడ్.",
+  "publishedAt": "2026-12-25T13:34:44.153873+00:00"
 }

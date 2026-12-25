@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.4.0",
-  "webVersionCode": 20,
+  "webVersion": "3.5.0",
+  "webVersionCode": 21,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/f0ab0eb70c81f6af8a4240dc24223fc635c7cc9d/index.html",
-  "webSha256": "94c79c0c7e07570cffc9acff43f7977a14b4364d7fe4c121960deef230f5ab21",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/28c14e708f9650a04a5feb6b5fb17720068bb84d/index.html",
+  "webSha256": "f8a3764e33177e0866fcc7a3dd0e93d3710a207b81d1e405cb1fb0ea8eabefd2",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.4.0: VPN-Free & Tailscale-Free Cloudflare HTTPS Sync + Mohan Voice proxy over normal 4G/5G/WiFi, auto-discovery via sync_endpoint.json, lightweight 6-digit Sync Passcode protection",
-  "publishedAt": "2026-12-25T11:17:09.936662+00:00"
+  "releaseNotes": "v3.5.0: Option B zero-stale-audio (editing any format clears cache, refreshes micEntries live, auto-switches old recordings to new AI voice while keeping files safe, clears overrides with checkbox, honors dropdown picks) + Proper Telugu rupee grammar (1116='వెయ్యి నూట పదహారు రూపాయలు', 116='నూట పదహారు', 1100='పదకొండు వందల', 100000='ఒక లక్ష', 10000000='ఒక కోటి', singular రూపాయి)",
+  "publishedAt": "2026-12-25T11:31:58.515550+00:00"
 }

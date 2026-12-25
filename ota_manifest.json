@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.8.0",
-  "webVersionCode": 11,
-  "nativeVersionName": "2.8.0",
-  "nativeVersionCode": 5,
+  "webVersion": "2.8.1",
+  "webVersionCode": 12,
+  "nativeVersionName": "2.8.1",
+  "nativeVersionCode": 6,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/9f06bf2a89dd643191bbe7fd7f798107e45bfb22/index.html",
-  "webSha256": "a0803fe8a4f345138a8c83512be58fb2dae3bbaaf06d1a7c318a8da21da6ac4a",
-  "apkUrl": "https://github.com/Ainamganesh/shubhakarya-chandalu-ota/releases/download/v2.8.0/Shubhakarya_Chandalu_OTA_Latest.apk",
-  "apkSha256": "1f76c575f2b1127a5f879c72f70c874aae4739a97fd5772df8a27d649285dbfc",
-  "releaseNotes": "v2.8.0: Single-screen compact Home (Date+Mode side-by-side, Submit visible), sleek compact Studio Media Player, Continuous/Repeat Group Blessing (every 5/6/1 donors), TRUE Pause/Resume across tabs (+ Home paused banner), and Native Android Media Notification + Lock-Screen/Bluetooth Controls APK (optional 1-tap install in Settings).",
-  "publishedAt": "2026-12-25T06:34:09.502442+00:00"
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/090b31f0b59c265e30aa68ca8c56962bb36b1174/index.html",
+  "webSha256": "c59b1eaf8f30bce7ad87c7b0c589d4b502a8a9fa0de2a8e21ac7f6d39160f746",
+  "apkUrl": "https://github.com/Ainamganesh/shubhakarya-chandalu-ota/releases/download/v2.8.1/Shubhakarya_Chandalu_OTA_Latest.apk",
+  "apkSha256": "bda9af9e0af41fb5a8316569cead2eb66d992612a095c539c063001c049211c6",
+  "releaseNotes": "v2.8.1: All 11 Short & Long customizable formats directly in Settings (Group Play item, Group Blessing 5/6, Single Blessing, Annadanam, Entry Confirmation, WhatsApp Thanks, Priest/Temple/Wedding/Fast/Custom) + Native Media Notification APK (ChandaluMediaService) + Compact Single-Screen Home + Pause/Resume across tabs.",
+  "publishedAt": "2026-12-25T06:43:12.132015+00:00"
 }

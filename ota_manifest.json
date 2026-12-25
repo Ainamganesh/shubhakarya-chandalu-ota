@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.1.0",
-  "webVersionCode": 17,
+  "webVersion": "3.2.0",
+  "webVersionCode": 18,
   "nativeVersionName": "2.8.1",
   "nativeVersionCode": 6,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/822fdcf93769d25b5ade40afac4e21dade4f94c1/index.html",
-  "webSha256": "2eb7dc8fe3a668a2861044e768e96840c566dc2cdca9fb58fadd5f67e07e7613",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/f2b8a6a95a4c7be8e20708c26c2302fa1464c164/index.html",
+  "webSha256": "26c4cff7bad377c833c4033d841525b3ed0be1b3202cfb7e7bc3e9874aade3a1",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.1.0: Business Donors (Plan 1: Individual|Business inline switch, Proprietor/Partners, Partner Count + auto-calc Share Box, BUSINESS_DONOR format, Reports & A4 PDF table) + 8-point Forensic Anti-Fraud Hardening (immutable R-0001 receipt numbers + gap detector, hash-chained 1000-entry audit seal, strict positive-integer edit validation, PIN required on restore + 5-attempt lockout, duplicate expense guard, negative drawer warning, HTML-escaped PDF, full pre-clear snapshot).",
-  "publishedAt": "2026-12-25T09:41:51.711532+00:00"
+  "releaseNotes": "v3.2.0: Natural Telugu Annadanam templates (vesukuntunnaru / pettistunnaru & Cash-for-Annadanam item), 15 editable formats, clean Sambar preset & slash-free qty, PIN-protected Full Sample Data Reset (R-0001)",
+  "publishedAt": "2026-12-25T10:05:58.884420+00:00"
 }

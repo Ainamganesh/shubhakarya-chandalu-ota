@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.6.0",
-  "webVersionCode": 25,
+  "webVersion": "3.7.0",
+  "webVersionCode": 26,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/764511746e0925c93beaf5da0f54c4cd4367d446/index.html",
-  "webSha256": "866f5da5862b4f87d7d288a37971d6d865f55d6030372371e7d39054903c5a94",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/ae2fa761a7587a534364d9fea3bcfbc9aab0dd7b/index.html",
+  "webSha256": "c604622417203658fa33523fd9791e206ecdf99c3d608865c63a318965c9213e",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.6.0: గ్రూప్ / బహుళ-సభ్యుల అన్నదాన స్పాన్సర్‌షిప్ (బియ్యం, సాంబార్, పెరుగు — అన్ని ఐటమ్‌లు, Cash/UPI/Item). ఒకే రసీదు R-XXXX కింద అపరిమిత సభ్యులు + తండ్రి/భర్త పేరు + ఐచ్ఛిక ₹ వాటా + సమానంగా పంచు బటన్ + 17 ఫార్మాట్లు + Reports/PDF/CSV/Edit.",
-  "publishedAt": "2026-12-25T12:43:08.755597+00:00"
+  "releaseNotes": "v3.7.0: శాశ్వత ఆఫ్‌లైన్ వాయిస్ వాల్ట్ (IndexedDB) + 'అన్నీ లోడ్' ఒకేసారి ఫోన్‌లోకి డౌన్‌లోడ్! ఒక్కసారి సేవ్ అయితే నెట్ లేకున్నా 0 సెకన్లలో ప్లే అవుతుంది. ఫార్మాట్/సింక్ చేసినా పాత MP3లు డిలీట్ కావు; సర్వర్ వేగం కూడా పెంచాం.",
+  "publishedAt": "2026-12-25T13:04:36.955922+00:00"
 }

@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.5.0",
-  "webVersionCode": 7,
+  "webVersion": "2.7.0",
+  "webVersionCode": 9,
   "nativeVersionName": "2.2.0",
   "nativeVersionCode": 4,
   "minNativeVersionCode": 2,
   "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/main/index.html",
-  "webSha256": "21e3cd7721594306b9b613684977589e5ac2a9cfd967b3d6fc5ac39c0e79e0da",
+  "webSha256": "3c8e7999111ad8cbd6fd8bd5507d9119b68f7f181dbbcf2aa88e702a64bd425a",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v2.5.0 (Auto In-App Live OTA): Editable Announcement Format Editor ({VILLAGE}/{PERSON}/{NAME}/{AMOUNT}/{DEITY}/{BLESSING}/{EVENT}) + Per-Donor custom script override + Luxury Royal Temple Studio Media Player with live animated equalizer, golden progress bar & elapsed/total timer (00:00 / 00:00)!",
-  "publishedAt": "2026-12-25T05:51:20.660688+00:00"
+  "releaseNotes": "v2.7.0: YouTube/Instagram Natural Telugu Voice (v4, Zero Heavy Bass), Continuous Play button in Screen-2 Player, Home Screen reorder (Gender toggle, Default Lingarayudu Gudem beside Phone, Inline Voice Record), Smart Home-Village Omission, Annadanam Seva Items (Memo-Only), Royal Temple visual polish.",
+  "publishedAt": "2026-12-25T06:04:19.075772+00:00"
 }

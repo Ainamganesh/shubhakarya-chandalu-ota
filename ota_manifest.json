@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.5.2",
-  "webVersionCode": 23,
+  "webVersion": "3.5.3",
+  "webVersionCode": 24,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/059c4b410816614e1c2d42f2b588036f40a2987a/index.html",
-  "webSha256": "19eed7f57ffbd4de8e80c406989505a8aeea8ebe419142ac79ebe09efd73b644",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/8157ed1ef0e635a441f2ff69c7bf644da84eba07/index.html",
+  "webSha256": "66cf483f048263ccbd827b566768e2442024b90058faad9ae30af16b8b5363c6",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.5.2: Fixed crushed vertical Telugu donor names on mobile list cards (full-width 2-row card layout for Business, Annadanam, long names, single-line dates, 30px action icons)",
-  "publishedAt": "2026-12-25T12:09:01.962856+00:00"
+  "releaseNotes": "v3.5.3: Ultra-compact 2-row donor cards (~58px height, fits 6-7+ donors per screen), full details crystal-clear, inline father/husband, compact DD-MM date, clean Annadanam & Business bands, zero text crushing",
+  "publishedAt": "2026-12-25T12:19:43.090556+00:00"
 }

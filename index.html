@@ -2739,7 +2739,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.5.0</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.5.1</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -2985,7 +2985,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.5.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.5.1</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3937,8 +3937,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.5.0';
-    const BUILTIN_WEB_VERSION_CODE = 21;
+    const BUILTIN_WEB_VERSION = '3.5.1';
+    const BUILTIN_WEB_VERSION_CODE = 22;
     let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
     function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
         if (bumpFormatTs) {
@@ -4502,16 +4502,16 @@
         ANNADANAM_SHORT: 'అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} దాతలు, {VILLAGE}{PERSON}.',
         GROUP_BLESSING: 'పై {COUNT} మంది భక్తులను మరియు వారి కుటుంబ సభ్యులను ఈ {DEITY} ఎల్లప్పుడూ చల్లగా కాపాడి, ఆయురారోగ్య ఐశ్వర్యాలను ప్రసాదించాలని కోరుకుంటున్నాము.',
         SINGLE_BLESSING: 'ఈ {DEITY} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాన్ని చల్లగా చూడాలని కోరుకుంటున్నాము.',
-        FAST: '{PERSON}, {VILLAGE} {AMOUNT}. {BLESSING}',
+        FAST: '{VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
         ANNADANAM_ITEM: '{QTY} {ITEM}',
-        PRIEST: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
+        PRIEST: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
         ANNADANAM_FULL: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} దాతలు, {VILLAGE}{PERSON}. {BLESSING}',
         ANNADANAM_CASH: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} ఇచ్చిన దాతలు, {VILLAGE}{PERSON}. {BLESSING}',
-        TEMPLE: 'స్వామివారి భక్తులు {VILLAGE}{PERSON} సమర్పించిన చందా {AMOUNT}. {BLESSING}',
-        WEDDING: 'నవదంపతులను ఆశీర్వదిస్తూ {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
-        ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
-        CUSTOM: 'భక్తులు {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
-        BUSINESS_DONOR: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{BIZ_NAME} {OWNERSHIP} సమర్పించిన {AMOUNT}. {BLESSING}',
+        TEMPLE: 'స్వామివారి భక్తులు {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
+        WEDDING: 'నవదంపతులను ఆశీర్వదిస్తూ {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
+        ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
+        CUSTOM: 'భక్తులు {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
+        BUSINESS_DONOR: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{BIZ_NAME} {OWNERSHIP}, {AMOUNT} సమర్పించారు. {BLESSING}',
         WHATSAPP_THANKS: 'నమస్కారం {NAME} గారు, "{EVENT}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక {AMOUNT} నమోదు చేయబడింది. {BLESSING} - {SUBTITLE}'
     };
     const FORMAT_CATALOG = [
@@ -4578,12 +4578,12 @@
         if (isOutsideVillage) {
             return `${nm} గారు`;
         }
-        // Home village rule: NO "శ్రీ/శ్రీమతి" prefix before donor name (only before శ్రీ ఆంజనేయస్వామి!)
+        // Home village rule: donor name FIRST, then father/husband relation; NO "శ్రీ/శ్రీమతి" prefix before donor name!
         if (item.father) {
             if (item.relation === 'husband') {
-                return `${item.father} గారి సతీమణి ${nm} గారు`;
+                return `${nm} గారు, ${item.father} గారి సతీమణి`;
             }
-            return `${item.father} గారి ${isFem ? 'కుమార్తె' : 'కుమారుడు'} ${nm} గారు`;
+            return `${nm} గారు, ${item.father} గారి ${isFem ? 'కుమార్తె' : 'కుమారుడు'}`;
         }
         return `${nm} గారు`;
     }
@@ -5372,6 +5372,30 @@
             }
             if (tmplChanged) {
                 try { localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates)); } catch (_) {}
+            }
+        }
+        // One-time v3.5.1 upgrade: Donor name FIRST + father/husband relation + "{AMOUNT} సమర్పించారు"
+        if (!localStorage.getItem('chandalu_person_order_v351')) {
+            localStorage.setItem('chandalu_person_order_v351', '1');
+            const oldPairs = {
+                PRIEST: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
+                ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
+                TEMPLE: 'స్వామివారి భక్తులు {VILLAGE}{PERSON} సమర్పించిన చందా {AMOUNT}. {BLESSING}',
+                WEDDING: 'నవదంపతులను ఆశీర్వదిస్తూ {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
+                CUSTOM: 'భక్తులు {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
+                FAST: '{PERSON}, {VILLAGE} {AMOUNT}. {BLESSING}',
+                BUSINESS_DONOR: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{BIZ_NAME} {OWNERSHIP} సమర్పించిన {AMOUNT}. {BLESSING}'
+            };
+            let upg = false;
+            Object.entries(oldPairs).forEach(([k, oldVal]) => {
+                if (!announcementTemplates[k] || announcementTemplates[k].trim() === oldVal) {
+                    announcementTemplates[k] = DEFAULT_ANNOUNCEMENT_TEMPLATES[k];
+                    upg = true;
+                }
+            });
+            if (upg) {
+                try { localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates)); } catch (_) {}
+                invalidateVoiceCacheAndRefreshPlayer(true);
             }
         }
         // Strictly ensure Male (Mohan) default across boots unless user explicitly selected Female

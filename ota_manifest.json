@@ -1,0 +1,14 @@
+{
+  "appId": "com.shubhakarya.chandalu",
+  "webVersion": "2.0.0",
+  "webVersionCode": 2,
+  "nativeVersionName": "2.0.0",
+  "nativeVersionCode": 2,
+  "minNativeVersionCode": 2,
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/main/index.html",
+  "webSha256": "537c2f9f14c3137197694f05456a508e251c00f271a6ee9a230f927106a45ab1",
+  "apkUrl": "https://github.com/Ainamganesh/shubhakarya-chandalu-ota/releases/download/v2.0.0/Shubhakarya_Chandalu_OTA_Latest.apk",
+  "apkSha256": "86eaa17b46b26ddd9b76472c422531bf54fe09ee0362dc6b4da258ce8215ce97",
+  "releaseNotes": "Initial OTA-enabled release v2.0.0: Dual-Mode OTA (Web UI + APK), CA-grade Cash/UPI/Bank reconciliation (DR-CR Delta ₹0), Opening Balances, Self-Transfers, Audit Trail, Recycle Bin, Duplicate Donor Guard, and Reusable Offline Announcement Clips.",
+  "publishedAt": "2026-12-25T04:52:13.254604+00:00"
+}

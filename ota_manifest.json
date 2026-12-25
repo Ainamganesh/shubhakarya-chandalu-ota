@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.3.0",
-  "webVersionCode": 5,
+  "webVersion": "2.5.0",
+  "webVersionCode": 7,
   "nativeVersionName": "2.2.0",
   "nativeVersionCode": 4,
   "minNativeVersionCode": 2,
   "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/main/index.html",
-  "webSha256": "62d2bf4607f21291780e081a43b55a302b1dab8f33f94264ec173cfe92a6f6c7",
+  "webSha256": "21e3cd7721594306b9b613684977589e5ac2a9cfd967b3d6fc5ac39c0e79e0da",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v2.3.0 (Auto In-App Live OTA): Replaced all thank-you closings with Sri Anjaneya Swamy blessings (customizable deity in Settings), added full dedicated Audio Player + settings + Own Voice recording inside Screen 2 (జాబితా), and added instant cache status tags!",
-  "publishedAt": "2026-12-25T05:42:58.527705+00:00"
+  "releaseNotes": "v2.5.0 (Auto In-App Live OTA): Editable Announcement Format Editor ({VILLAGE}/{PERSON}/{NAME}/{AMOUNT}/{DEITY}/{BLESSING}/{EVENT}) + Per-Donor custom script override + Luxury Royal Temple Studio Media Player with live animated equalizer, golden progress bar & elapsed/total timer (00:00 / 00:00)!",
+  "publishedAt": "2026-12-25T05:51:20.660688+00:00"
 }

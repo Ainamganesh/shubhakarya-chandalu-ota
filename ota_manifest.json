@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.5.3",
-  "webVersionCode": 24,
+  "webVersion": "3.6.0",
+  "webVersionCode": 25,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/8157ed1ef0e635a441f2ff69c7bf644da84eba07/index.html",
-  "webSha256": "66cf483f048263ccbd827b566768e2442024b90058faad9ae30af16b8b5363c6",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/764511746e0925c93beaf5da0f54c4cd4367d446/index.html",
+  "webSha256": "866f5da5862b4f87d7d288a37971d6d865f55d6030372371e7d39054903c5a94",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.5.3: Ultra-compact 2-row donor cards (~58px height, fits 6-7+ donors per screen), full details crystal-clear, inline father/husband, compact DD-MM date, clean Annadanam & Business bands, zero text crushing",
-  "publishedAt": "2026-12-25T12:19:43.090556+00:00"
+  "releaseNotes": "v3.6.0: గ్రూప్ / బహుళ-సభ్యుల అన్నదాన స్పాన్సర్‌షిప్ (బియ్యం, సాంబార్, పెరుగు — అన్ని ఐటమ్‌లు, Cash/UPI/Item). ఒకే రసీదు R-XXXX కింద అపరిమిత సభ్యులు + తండ్రి/భర్త పేరు + ఐచ్ఛిక ₹ వాటా + సమానంగా పంచు బటన్ + 17 ఫార్మాట్లు + Reports/PDF/CSV/Edit.",
+  "publishedAt": "2026-12-25T12:43:08.755597+00:00"
 }

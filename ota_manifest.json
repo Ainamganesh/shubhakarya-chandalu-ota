@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.9.0",
-  "webVersionCode": 14,
+  "webVersion": "2.9.1",
+  "webVersionCode": 15,
   "nativeVersionName": "2.8.1",
   "nativeVersionCode": 6,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/6344081999633ac1a550fb61285f7516c989d099/index.html",
-  "webSha256": "779fe8d20452afe4f5366603ea1b9336fed549d1807e9717144cd81addf30e20",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/24e279d307fb4e11648a6dda9fcb766b7b382853/index.html",
+  "webSha256": "d9d9425d1d698ce82681f97eadef9e046323d40acafdabb4d633969c9309eb0e",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v2.9.0: Executive UI overhaul! Settings decluttered from 3,150px wall into a gorgeous 1-screen collapsible hub (Voice open + Formats/Event-UPI/Backup-Security/OTA-System drawers), Reports upgraded with Royal Temple A4 PDF hero banner & collapsible Audit Trail, duplicate icons removed, 0 JS errors across all 5 screens.",
-  "publishedAt": "2026-12-25T07:08:51.528913+00:00"
+  "releaseNotes": "v2.9.1: Removed శ్రీ/శ్రీమతి prefix from all donor names (kept strictly for శ్రీ ఆంజనేయస్వామి). For outside-village donors, speaks village name only and omits father/husband name.",
+  "publishedAt": "2026-12-25T07:27:06.109555+00:00"
 }

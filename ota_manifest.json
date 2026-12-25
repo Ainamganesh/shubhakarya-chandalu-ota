@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.8.2",
-  "webVersionCode": 13,
+  "webVersion": "2.9.0",
+  "webVersionCode": 14,
   "nativeVersionName": "2.8.1",
   "nativeVersionCode": 6,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/25f6ec4984c7475a4d676546c4ca594ac2ab7769/index.html",
-  "webSha256": "42f96a42a666621dd567357c649a82230926816712c68d4583c6605ff2a4705e",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/6344081999633ac1a550fb61285f7516c989d099/index.html",
+  "webSha256": "779fe8d20452afe4f5366603ea1b9336fed549d1807e9717144cd81addf30e20",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v2.8.2: Read FULL announcement script by default immediately after saving ANY new donation (even while continuous mic queue is paused — safely preserves paused queue position & group count!).",
-  "publishedAt": "2026-12-25T06:53:06.295493+00:00"
+  "releaseNotes": "v2.9.0: Executive UI overhaul! Settings decluttered from 3,150px wall into a gorgeous 1-screen collapsible hub (Voice open + Formats/Event-UPI/Backup-Security/OTA-System drawers), Reports upgraded with Royal Temple A4 PDF hero banner & collapsible Audit Trail, duplicate icons removed, 0 JS errors across all 5 screens.",
+  "publishedAt": "2026-12-25T07:08:51.528913+00:00"
 }

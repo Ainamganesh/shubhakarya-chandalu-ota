@@ -2499,7 +2499,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v2.9.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v2.9.1</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -2614,7 +2614,7 @@
         <div id="customTemplateRow" style="display:none;background:#f8fafc;padding:10px;border-radius:12px;margin-bottom:8px;border:1px solid #e2e8f0;">
             <div class="input-group">
                 <label data-i18n="customPrefixLabel">పేరుకు ముందు (Prefix):</label>
-                <input type="text" id="customPrefix" value="భక్తులు శ్రీ" oninput="updateAnnouncementPreview()">
+                <input type="text" id="customPrefix" value="భక్తులు" oninput="updateAnnouncementPreview()">
             </div>
             <div class="input-group">
                 <label data-i18n="customSuffixLabel">పేరు తర్వాత (Suffix):</label>
@@ -3245,8 +3245,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.9.0';
-    const BUILTIN_WEB_VERSION_CODE = 14;
+    const BUILTIN_WEB_VERSION = '2.9.1';
+    const BUILTIN_WEB_VERSION_CODE = 15;
     let batchBlessingSize = parseInt(localStorage.getItem('chandalu_batch_blessing_size') || '5', 10);
     if (![1, 5, 6].includes(batchBlessingSize)) batchBlessingSize = 5;
     let repeatPlaylist = localStorage.getItem('chandalu_repeat_mode') !== '0';
@@ -3325,16 +3325,22 @@
     }
     function getDonorPersonDescriptionTe(item) {
         if (!item) return '';
-        const nm = String(item.name || '').trim();
+        const nm = String(item.name || '').trim().replace(/^(శ్రీమతి|శ్రీ)\s+/, '');
         const isFem = inferIsFemaleDonor(item);
-        const titlePrefix = nm.startsWith('శ్రీమతి') || nm.startsWith('శ్రీ ') ? '' : (isFem ? 'శ్రీమతి ' : 'శ్రీ ');
+        const villageRaw = (item.village && item.village !== '-') ? String(item.village).trim() : '';
+        const isOutsideVillage = Boolean(villageRaw && !isHomeVillageName(villageRaw));
+        // Outside village rule: speak village name, DO NOT speak father/husband name!
+        if (isOutsideVillage) {
+            return `${nm} గారు`;
+        }
+        // Home village rule: NO "శ్రీ/శ్రీమతి" prefix before donor name (only before శ్రీ ఆంజనేయస్వామి!)
         if (item.father) {
             if (item.relation === 'husband') {
-                return `${item.father} గారి సతీమణి ${nm.startsWith('శ్రీమతి') ? '' : 'శ్రీమతి '}${nm} గారు`;
+                return `${item.father} గారి సతీమణి ${nm} గారు`;
             }
-            return `${item.father} గారి ${isFem ? 'కుమార్తె' : 'కుమారుడు'} ${titlePrefix}${nm} గారు`;
+            return `${item.father} గారి ${isFem ? 'కుమార్తె' : 'కుమారుడు'} ${nm} గారు`;
         }
-        return `${titlePrefix}${nm} గారు`;
+        return `${nm} గారు`;
     }
     function formatItemSpokenTe(item) {
         if (!item) return 'కానుక';
@@ -3405,7 +3411,7 @@
             .replaceAll('{VILLAGE}', villageText)
             .replaceAll('{PERSON}', personDescr)
             .replaceAll('{NAME}', String(safeItem.name || ''))
-            .replaceAll('{FATHER}', String(safeItem.father || ''))
+            .replaceAll('{FATHER}', (villageRaw && !isHomeVillageName(villageRaw)) ? '' : String(safeItem.father || ''))
             .replaceAll('{AMOUNT}', amtWords)
             .replaceAll('{DEITY}', deityName)
             .replaceAll('{BLESSING}', blessing)
@@ -4749,8 +4755,9 @@
             confirmationSpeech = renderAnnouncementFromTemplate(confTmpl, newEntry);
         } else {
             let relDescEn = newEntry.name;
-            if (newEntry.father) {
-                relDescEn = newEntry.relation === 'husband' ? `Mrs. ${newEntry.name}, wife of ${newEntry.father}` : `${newEntry.name}, child of ${newEntry.father}`;
+            const isOutEn = Boolean(newEntry.village && newEntry.village !== '-' && !isHomeVillageName(newEntry.village));
+            if (newEntry.father && !isOutEn) {
+                relDescEn = newEntry.relation === 'husband' ? `${newEntry.name}, wife of ${newEntry.father}` : `${newEntry.name}, child of ${newEntry.father}`;
             }
             const vEn = (newEntry.village && newEntry.village !== '-' && !isHomeVillageName(newEntry.village)) ? 'from ' + newEntry.village : '';
             if (newEntry.mode === 'Item') {
@@ -6701,8 +6708,9 @@
             spokenText = buildAnnouncementText(item);
         } else {
             let relDescEn = item.name;
-            if (item.father) {
-                relDescEn = item.relation === 'husband' ? `Mrs. ${item.name}, wife of ${item.father}` : `${item.name}, child of ${item.father}`;
+            const isOutEn = Boolean(item.village && item.village !== '-' && !isHomeVillageName(item.village));
+            if (item.father && !isOutEn) {
+                relDescEn = item.relation === 'husband' ? `${item.name}, wife of ${item.father}` : `${item.name}, child of ${item.father}`;
             }
             const vEn = (item.village && item.village !== '-' && !isHomeVillageName(item.village)) ? ` from ${item.village}` : '';
             spokenText = `Generous offering by ${relDescEn}${vEn}: ${item.mode === 'Item' ? (item.itemQty ? item.itemQty + ' ' : '') + item.itemDetails : item.amount + ' rupees'}. ${getBlessingSentenceEn()}`;

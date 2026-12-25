@@ -2739,7 +2739,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.4.0</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.5.0</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -2985,7 +2985,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.4.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.5.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3417,10 +3417,14 @@
             <label>అనౌన్స్‌మెంట్ వాక్య ఫార్మాట్:</label>
             <textarea id="fmtEditorTextarea" rows="4" style="width:100%;padding:8px 10px;border-radius:10px;border:1.5px solid var(--border);font-size:0.84rem;line-height:1.45;font-family:inherit;" oninput="updateFmtEditorPreview()"></textarea>
         </div>
-        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin-bottom:10px;">
+        <div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 10px;margin-bottom:8px;">
             <div style="font-size:0.68rem;font-weight:800;color:#b45309;margin-bottom:2px;">👁️ లైవ్ ప్రివ్యూ (ఇలా చదువుతుంది):</div>
             <div id="fmtEditorPreviewText" style="font-size:0.8rem;color:#451a03;font-weight:700;line-height:1.4;"></div>
         </div>
+        <label style="display:flex;align-items:center;gap:7px;font-size:0.7rem;font-weight:800;color:#78350f;background:#fef3c7;border:1px solid #fcd34d;border-radius:8px;padding:6px 8px;margin-bottom:8px;cursor:pointer;">
+            <input type="checkbox" id="fmtApplyAllCheckbox" style="width:16px;height:16px;" checked>
+            ఇప్పటికే సేవ్ చేసిన పాత దాతలందరికీ ఈ కొత్త ఫార్మాట్ వర్తింపజేయండి (Option B: ఆటో-AI వాయిస్)
+        </label>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
             <button type="button" class="action-tool-btn gold" style="justify-content:center;font-size:0.78rem;" onclick="saveFormatFromEditor()">💾 సేవ్ చేయి</button>
             <button type="button" class="action-tool-btn" style="justify-content:center;font-size:0.78rem;" onclick="previewFormatInEditor()">🔊 వినండి</button>
@@ -3550,6 +3554,7 @@
             annadanamPurpose: mode === 'Item' ? '' : String(item.annadanamPurpose || '').trim(),
             gender: item.gender === 'female' ? 'female' : (item.relation === 'husband' ? 'female' : 'male'),
             voiceKey: item.voiceKey ? String(item.voiceKey) : '',
+            voiceRecordedAt: Number(item.voiceRecordedAt) || 0,
             returnStatus: Boolean(item.returnStatus),
             customAnnouncement: item.customAnnouncement ? String(item.customAnnouncement) : '',
             uid: item.uid ? String(item.uid).trim() : '',
@@ -3932,8 +3937,33 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.4.0';
-    const BUILTIN_WEB_VERSION_CODE = 20;
+    const BUILTIN_WEB_VERSION = '3.5.0';
+    const BUILTIN_WEB_VERSION_CODE = 21;
+    let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
+    function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
+        if (bumpFormatTs) {
+            announcementFormatUpdatedAt = Date.now();
+            try { localStorage.setItem('chandalu_fmt_updated_at', String(announcementFormatUpdatedAt)); } catch (_) {}
+        }
+        _cachedSpeechKeys = [];
+        try { localStorage.setItem('chandalu_cached_speech_keys', '[]'); } catch (_) {}
+        if (window.AndroidBridge && typeof window.AndroidBridge.clearVoiceCache === 'function') {
+            try { window.AndroidBridge.clearVoiceCache(); } catch (_) {}
+        }
+        if (typeof syncListAudioPlayer === 'function') {
+            try { syncListAudioPlayer(); } catch (_) {}
+        }
+    }
+    function shouldUseCustomRecording(item) {
+        if (!item) return false;
+        const key = getEffectiveVoiceKey(item);
+        if (!hasCustomRecording(key)) return false;
+        // Option B: If ANY format was changed after this recording was created (or legacy rec with no timestamp after a format update),
+        // automatically play the NEW AI format voice! The old recording stays safe on disk for manual replay.
+        const recTs = Number(item.voiceRecordedAt) || 0;
+        if (announcementFormatUpdatedAt > 0 && recTs < announcementFormatUpdatedAt) return false;
+        return true;
+    }
     /* ══════════════════════════════════════════════════
        MULTI-PHONE VPN-FREE HTTPS & TAILSCALE SYNC (v3.4.0)
        ══════════════════════════════════════════════════ */
@@ -4136,9 +4166,15 @@
                 syncKvTs.eventConfig = Number(kv.eventConfig.updatedAt) || 0;
             }
             if (kv.announcementTemplates && kv.announcementTemplates.value && typeof kv.announcementTemplates.value === 'object') {
+                const incomingFmtTs = Number(kv.announcementTemplates.updatedAt) || 0;
                 announcementTemplates = { ...DEFAULT_ANNOUNCEMENT_TEMPLATES, ...kv.announcementTemplates.value };
-                syncKvTs.announcementTemplates = Number(kv.announcementTemplates.updatedAt) || 0;
+                syncKvTs.announcementTemplates = incomingFmtTs;
                 localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+                if (incomingFmtTs > announcementFormatUpdatedAt) {
+                    announcementFormatUpdatedAt = incomingFmtTs;
+                    localStorage.setItem('chandalu_fmt_updated_at', String(announcementFormatUpdatedAt));
+                    invalidateVoiceCacheAndRefreshPlayer(false);
+                }
                 renderSettingsAllFormatsList();
             }
             if (kv.templeAppeals && Array.isArray(kv.templeAppeals.value) && kv.templeAppeals.value.length > 0) {
@@ -4689,14 +4725,17 @@
             longItems.map(makeRow).join('');
     }
     function resetAllFormatTemplates() {
-        if (!confirm('అన్ని 15 ఫార్మాట్లను తిరిగి డిఫాల్ట్‌కి మార్చాలా?')) return;
+        if (!confirm('అన్ని 15 ఫార్మాట్లను తిరిగి డిఫాల్ట్‌కి మార్చాలా? పాత దాతలందరికీ కొత్త డిఫాల్ట్ AI వాయిస్ వర్తిస్తుంది.')) return;
         announcementTemplates = { ...DEFAULT_ANNOUNCEMENT_TEMPLATES };
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+        let clearedCustom = 0;
+        entries.forEach(e => { if (e.customAnnouncement) { delete e.customAnnouncement; e.updatedAt = Date.now(); e.updatedBy = syncDeviceId; clearedCustom++; } });
+        if (clearedCustom > 0) saveToStorage();
         markKvUpdated('announcementTemplates');
+        invalidateVoiceCacheAndRefreshPlayer(true);
         renderSettingsAllFormatsList();
-        updateAnnouncementPreview();
-        appendAuditLog('FMT_RESET_ALL', 'Reset all 15 formats to defaults');
-        showToast('↩️ అన్ని ఫార్మాట్లు డిఫాల్ట్‌కి మారాయి!', 'info');
+        appendAuditLog('FMT_RESET_ALL', `Reset all 15 formats (cleared ${clearedCustom} overrides, Option B AI auto)`);
+        showToast('↩️ అన్ని ఫార్మాట్లు డిఫాల్ట్‌కి మారాయి — కొత్త AI వాయిస్ సిద్ధం!', 'info');
     }
     function openFormatEditorModal(optKey) {
         const sel = document.getElementById('fmtEditorSelect');
@@ -4765,23 +4804,36 @@
     function saveFormatFromEditor() {
         const sel = document.getElementById('fmtEditorSelect');
         const ta = document.getElementById('fmtEditorTextarea');
+        const applyAllChk = document.getElementById('fmtApplyAllCheckbox');
         if (!sel || !ta) return;
         const key = sel.value || 'PRIEST';
         const val = ta.value.trim();
         if (!val) { showToast('ఫార్మాట్ ఖాళీగా ఉండకూడదు.', 'warning'); return; }
         announcementTemplates[key] = val;
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
+        let clearedCustom = 0;
+        if (!applyAllChk || applyAllChk.checked) {
+            entries.forEach(e => {
+                if (e.customAnnouncement) {
+                    delete e.customAnnouncement;
+                    e.updatedAt = Date.now();
+                    e.updatedBy = syncDeviceId;
+                    clearedCustom++;
+                }
+            });
+            if (clearedCustom > 0) saveToStorage();
+        }
         markKvUpdated('announcementTemplates');
         if (['PRIEST', 'TEMPLE', 'WEDDING', 'FAST', 'CUSTOM'].includes(key)) {
             const mainSel = document.getElementById('micTemplateSelect');
             const lapSel = document.getElementById('lapTemplateSelect');
-            if (mainSel) mainSel.value = key;
-            if (lapSel) lapSel.value = key;
+            if (mainSel) { mainSel.value = key; mainSel.dataset.userPicked = '1'; }
+            if (lapSel) { lapSel.value = key; lapSel.dataset.userPicked = '1'; }
         }
+        invalidateVoiceCacheAndRefreshPlayer(true);
         renderSettingsAllFormatsList();
-        updateAnnouncementPreview();
-        appendAuditLog('FMT_EDIT', `Updated ${key} format`);
-        showToast('✅ ఫార్మాట్ సేవ్ అయింది!', 'success');
+        appendAuditLog('FMT_EDIT', `Updated ${key} format (Option B AI refresh, cleared ${clearedCustom} overrides)`);
+        showToast(`✅ ఫార్మాట్ సేవ్ అయింది! పాత ఆడియో క్యాష్ క్లియర్ — ఇకపై కొత్త AI వాయిస్ వస్తుంది.${clearedCustom > 0 ? ' (' + clearedCustom + ' దాతలు ఆటోకి మారారు)' : ''}`, 'success', 3500);
     }
     function previewFormatInEditor() {
         const sel = document.getElementById('fmtEditorSelect');
@@ -4798,10 +4850,10 @@
         announcementTemplates[key] = DEFAULT_ANNOUNCEMENT_TEMPLATES[key];
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
         markKvUpdated('announcementTemplates');
+        invalidateVoiceCacheAndRefreshPlayer(true);
         loadFormatIntoEditor();
         renderSettingsAllFormatsList();
-        updateAnnouncementPreview();
-        showToast('↩️ డిఫాల్ట్ ఫార్మాట్ పునరుద్ధరించబడింది.', 'info');
+        showToast('↩️ డిఫాల్ట్ ఫార్మాట్ & కొత్త AI వాయిస్ పునరుద్ధరించబడ్డాయి.', 'info');
     }
     function openDonorScriptOverride() {
         if (!micEntries || micEntries.length === 0) { showToast('ముందు దాతను ఎంచుకోండి.', 'warning'); return; }
@@ -6045,6 +6097,7 @@
             annadanamPurpose: mode !== 'Item' ? annadanamPurpose : '',
             gender: gender,
             voiceKey: _pendingHomeVoiceKey || '',
+            voiceRecordedAt: _pendingHomeVoiceKey ? Date.now() : 0,
             returnStatus: false,
             returnDate: '',
             returnNotes: ''
@@ -6783,6 +6836,7 @@
                         <div class="donor-line-sub">
                             <span class="donor-village-badge">📍 <b>${item.village || '-'}</b></span>
                             <span>📅 ${item.date || '-'}</span>
+                            ${item.customAnnouncement ? `<button class="return-pill-badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="clearSingleDonorCustomScript(${item.id})" title="నొక్కితే ఆటో ఫార్మాట్‌కి మారుతుంది">🔒 కస్టమ్ ↩️</button>` : ''}
                             <button class="return-pill-badge ${retBadgeClass}" onclick="toggleReturnStatus(${item.id})" title="${dict.returnStatusLabel || 'రిటర్న్ కానుక మార్పు'}">
                                 ${retBadgeText}
                             </button>
@@ -6819,48 +6873,65 @@
        NUMBER TO TELUGU WORDS
        ══════════════════════════════════════════════════ */
     function numberToTeluguWords(num) {
-        if (!num || isNaN(num)) return "సున్నా రూపాయలు";
+        const raw = Math.round(Number(num) || 0);
+        if (!raw || raw <= 0 || isNaN(raw)) return "సున్నా రూపాయలు";
         const ones = ['', 'ఒక', 'రెండు', 'మూడు', 'నాలుగు', 'ఐదు', 'ఆరు', 'ఏడు', 'ఎనిమిది', 'తొమ్మిది'];
         const teens = ['పది', 'పదకొండు', 'పన్నెండు', 'పదమూడు', 'పద్నాలుగు', 'పదిహేను', 'పదహారు', 'పదిహేడు', 'పద్దెనిమిది', 'పంతొమ్మిది'];
         const tens = ['', '', 'ఇరవై', 'ముప్పై', 'నలభై', 'యాభై', 'అరవై', 'డెబ్బై', 'ఎనభై', 'తొంభై'];
 
-        function convertLessThanThousand(n) {
+        function convertLessThanThousand(val, useOkkaTail) {
+            let k = Math.floor(val);
             let str = '';
-            if (n >= 100) {
-                const h = Math.floor(n / 100);
-                str += (h === 1 ? 'వంద' : ones[h] + ' వందల') + ' ';
-                n %= 100;
+            if (k >= 100) {
+                const h = Math.floor(k / 100);
+                const rem = k % 100;
+                if (h === 1) {
+                    // 101..199 => "నూట ..." (never "వంద పదహారు"!), exact 100 => "వంద"
+                    str += (rem > 0 ? 'నూట ' : 'వంద ');
+                } else {
+                    str += ones[h] + ' వందల ';
+                }
+                k = rem;
             }
-            if (n >= 20) {
-                str += tens[Math.floor(n / 10)] + ' ';
-                if (n % 10 > 0) str += ones[n % 10] + ' ';
-            } else if (n >= 10) {
-                str += teens[n - 10] + ' ';
-            } else if (n > 0) {
-                str += ones[n] + ' ';
+            if (k >= 20) {
+                str += tens[Math.floor(k / 10)] + ' ';
+                const u = k % 10;
+                if (u > 0) str += (u === 1 && useOkkaTail ? 'ఒక్క' : ones[u]) + ' ';
+            } else if (k >= 10) {
+                str += teens[k - 10] + ' ';
+            } else if (k > 0) {
+                str += (k === 1 && useOkkaTail ? 'ఒక్క' : ones[k]) + ' ';
             }
             return str.trim();
         }
 
-        let n = Math.floor(num);
-        let result = '';
+        let n = raw;
+        let parts = [];
         if (n >= 10000000) {
-            result += convertLessThanThousand(Math.floor(n / 10000000)) + ' కోట్ల ';
+            const cr = Math.floor(n / 10000000);
+            parts.push(cr === 1 ? 'ఒక కోటి' : `${convertLessThanThousand(cr, false)} కోట్ల`);
             n %= 10000000;
         }
         if (n >= 100000) {
-            result += convertLessThanThousand(Math.floor(n / 100000)) + ' లక్షల ';
+            const lk = Math.floor(n / 100000);
+            parts.push(lk === 1 ? 'ఒక లక్ష' : `${convertLessThanThousand(lk, false)} లక్షల`);
             n %= 100000;
         }
-        if (n >= 1000) {
+        // Natural AP/TS phrasing for exact 1100 (e.g., "పదకొండు వందల రూపాయలు" instead of awkward "వెయ్యి వంద")
+        if (n === 1100) {
+            parts.push('పదకొండు వందల');
+            n = 0;
+        } else if (n >= 1000) {
             const th = Math.floor(n / 1000);
-            result += (th === 1 ? 'వెయ్యి' : convertLessThanThousand(th) + ' వేల') + ' ';
+            parts.push(th === 1 ? 'వెయ్యి' : `${convertLessThanThousand(th, false)} వేల`);
             n %= 1000;
         }
         if (n > 0) {
-            result += convertLessThanThousand(n);
+            parts.push(convertLessThanThousand(n, true));
         }
-        return result.trim() + " రూపాయలు";
+        // Singular "రూపాయి" ONLY when total ends in exact 1 (1, 101, 501, 1001, 1101...), excluding 11!
+        const isSingularRupee = (raw % 10 === 1) && (raw % 100 !== 11);
+        return parts.join(' ').replace(/\s{2,}/g, ' ').trim() + (isSingularRupee ? ' రూపాయి' : ' రూపాయలు');
     }
 
     /* ══════════════════════════════════════════════════
@@ -7697,10 +7768,27 @@
         updateAnnouncementPreview();
     }
 
+    function clearSingleDonorCustomScript(id) {
+        const mainItem = entries.find(e => e.id === id);
+        if (!mainItem || !mainItem.customAnnouncement) return;
+        delete mainItem.customAnnouncement;
+        mainItem.updatedAt = Date.now();
+        mainItem.updatedBy = syncDeviceId;
+        saveToStorage();
+        invalidateVoiceCacheAndRefreshPlayer(false);
+        showToast('↩️ ఈ దాత ఆటో ఫార్మాట్‌కి మార్చబడ్డారు!', 'info', 2200);
+    }
     function buildAnnouncementText(item) {
         if (!item) return "";
         if (item.customAnnouncement && String(item.customAnnouncement).trim()) {
             return String(item.customAnnouncement).trim();
+        }
+        const selEl = document.getElementById('micTemplateSelect');
+        const selVal = selEl ? selEl.value : 'PRIEST';
+        const userPickedNonDefault = Boolean(selEl && selEl.dataset.userPicked === '1' && selVal && selVal !== 'PRIEST');
+        if (userPickedNonDefault) {
+            const pickedStr = announcementTemplates[selVal] || DEFAULT_ANNOUNCEMENT_TEMPLATES[selVal] || DEFAULT_ANNOUNCEMENT_TEMPLATES.PRIEST;
+            return renderAnnouncementFromTemplate(pickedStr, item);
         }
         if (item.mode === 'Item') {
             const aTmpl = announcementTemplates.ANNADANAM_FULL || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_FULL;
@@ -7714,9 +7802,7 @@
             const bTmpl = announcementTemplates.BUSINESS_DONOR || DEFAULT_ANNOUNCEMENT_TEMPLATES.BUSINESS_DONOR;
             return renderAnnouncementFromTemplate(bTmpl, item);
         }
-        const selEl = document.getElementById('micTemplateSelect');
-        const tmpl = selEl ? selEl.value : 'TEMPLE';
-        const templateStr = announcementTemplates[tmpl] || DEFAULT_ANNOUNCEMENT_TEMPLATES[tmpl] || DEFAULT_ANNOUNCEMENT_TEMPLATES.TEMPLE;
+        const templateStr = announcementTemplates[selVal] || DEFAULT_ANNOUNCEMENT_TEMPLATES[selVal] || DEFAULT_ANNOUNCEMENT_TEMPLATES.PRIEST;
         return renderAnnouncementFromTemplate(templateStr, item);
     }
 
@@ -7738,15 +7824,22 @@
     }
 
     function syncListAudioPlayer() {
+        const liveById = new Map(entries.map(e => [String(e.id), e]));
         if (!micEntries || micEntries.length === 0) {
             micEntries = [...entries];
             currentMicIndex = 0;
-        } else if (_playbackState === 'PAUSED' && _pausedDonorId !== null) {
-            // Merge any newly added donors WITHOUT losing the paused queue position!
-            const existingIds = new Set(micEntries.map(e => e.id));
-            entries.forEach(e => { if (!existingIds.has(e.id)) micEntries.push(e); });
-            const matched = micEntries.findIndex(e => e.id === _pausedDonorId);
-            if (matched !== -1) currentMicIndex = matched;
+        } else {
+            // Always refresh every queued entry with the latest live donor object (prevents stale text/audio!)
+            micEntries = micEntries
+                .map(m => liveById.get(String(m.id)))
+                .filter(Boolean);
+            const existingIds = new Set(micEntries.map(e => String(e.id)));
+            entries.forEach(e => { if (!existingIds.has(String(e.id))) micEntries.push(e); });
+            if (_playbackState === 'PAUSED' && _pausedDonorId !== null) {
+                const matched = micEntries.findIndex(e => String(e.id) === String(_pausedDonorId));
+                if (matched !== -1) currentMicIndex = matched;
+            }
+            if (currentMicIndex >= micEntries.length) currentMicIndex = 0;
         }
         syncBatchAndRepeatUI();
         const lapSel = document.getElementById('lapTemplateSelect');
@@ -7800,12 +7893,14 @@
         const totEl = document.getElementById('lapTimeTotal');
         if (totEl && !_playerTimerInterval) totEl.innerText = formatTimeMMSS(estimateTeluguDurationSec(script));
         if (lapCache) {
-            if (hasCustomRecording(getEffectiveVoiceKey(item))) {
+            if (shouldUseCustomRecording(item)) {
                 lapCache.innerText = '🎙️ మీ స్వంత వాయిస్ (Offline)';
+            } else if (hasCustomRecording(getEffectiveVoiceKey(item))) {
+                lapCache.innerText = '🤖 కొత్త AI ఫార్మాట్ (పాత రికార్డింగ్ భద్రం)';
             } else if (isSpeechTextLikelyCached(script)) {
                 lapCache.innerText = '📦 సేవ్ అయింది (Instant)';
             } else {
-                lapCache.innerText = '☁️ మొదటిసారి ప్రాసెస్ అవుతుంది';
+                lapCache.innerText = '☁️ కొత్త ఫార్మాట్ సిద్ధం';
             }
         }
         updateCustomVoiceUI();
@@ -7911,6 +8006,14 @@
             return;
         }
         _isCustomVoiceRecording = Boolean(recording);
+        if (!recording && exists && micEntries && micEntries[currentMicIndex]) {
+            const curItem = micEntries[currentMicIndex];
+            const recTs = Date.now();
+            curItem.voiceRecordedAt = recTs;
+            const mainItem = entries.find(e => String(e.id) === String(curItem.id));
+            if (mainItem) { mainItem.voiceRecordedAt = recTs; mainItem.updatedAt = recTs; mainItem.updatedBy = syncDeviceId; }
+            saveToStorage();
+        }
         updateCustomVoiceUI();
         if (!recording && exists) {
             showToast('✅ మీ స్వంత వాయిస్ సేవ్ చేయబడింది!', 'success');
@@ -8664,7 +8767,7 @@
             updateAnnouncementPreview();
         }
         const vKey = getEffectiveVoiceKey(item);
-        if (hasCustomRecording(vKey)) {
+        if (shouldUseCustomRecording(item)) {
             startPlayerVisuals(spokenText, '🎙️ మీ స్వంత వాయిస్...');
             window.onAudioChunkFinished = () => stopPlayerVisuals(true);
             window.AndroidBridge.playCustomVoiceRecording(vKey, speechSpeed);
@@ -8916,7 +9019,7 @@
         const previewEl = document.getElementById('lapScriptPreview');
         if (previewEl) previewEl.innerText = speechText;
 
-        if (hasCustomRecording(key)) {
+        if (shouldUseCustomRecording(item)) {
             hideNaturalVoiceError();
             startPlayerVisuals(speechText, '🎙️ మీ స్వంత వాయిస్...');
             window.onAudioChunkFinished = () => {
@@ -9147,8 +9250,9 @@
 
         appendAuditLog('DONOR_EDIT', `${item.receiptNo || '#' + item.sno} ${prev.name}→${item.name} | ${prev.mode}/₹${prev.amount}→${item.mode}/₹${item.amount}`);
         saveToStorage();
+        invalidateVoiceCacheAndRefreshPlayer(false);
         closeEditModal();
-        showToast('✅ సవరణ ఆడిట్ లాగ్‌లో నమోదయింది!', 'success');
+        showToast('✅ సవరణ సేవ్ అయింది — కొత్త ఆడియో సిద్ధం!', 'success');
     }
 
     function deleteEntry(id) {
@@ -9451,8 +9555,9 @@
             document.getElementById('topEventTitle').innerText = eventTitle;
             document.getElementById('topSankalpam').innerText = eventSubtitle;
             markKvUpdated('eventConfig');
+            invalidateVoiceCacheAndRefreshPlayer(true);
 
-            showToast(currentLang === 'te' ? "✅ ఈవెంట్ పేరు సేవ్ చేయబడింది!" : "✅ Event details saved!", 'success');
+            showToast(currentLang === 'te' ? "✅ ఈవెంట్ పేరు సేవ్ అయింది — కొత్త AI వాయిస్ సిద్ధం!" : "✅ Event details saved!", 'success');
         }
     }
 

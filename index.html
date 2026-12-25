@@ -1611,20 +1611,29 @@
                 </button>
             </div>
 
-            <!-- 4. Natural Telugu Voice Only -->
+            <!-- 4. Natural Telugu Neural Voice (Male & Female, ₹0 Free) -->
             <div class="settings-section">
-                <div class="settings-section-title" data-i18n="voiceEngineTitle">🎙️ సహజ తెలుగు వాయిస్ మాత్రమే (Natural Voice Only)</div>
+                <div class="settings-section-title" data-i18n="voiceEngineTitle">🎙️ సహజ తెలుగు వాయిస్ (Studio Neural Voice)</div>
                 <div style="font-size:0.72rem;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 9px;margin-bottom:8px;line-height:1.4;">
-                    ✅ రోబోటిక్ Android TTS పూర్తిగా తొలగించబడింది. కేవలం సహజ తెలుగు వాయిస్ మాత్రమే ప్లే అవుతుంది. ఒకసారి ప్లే అయిన ఆడియో ఫోన్ క్యాష్‌లో సేవ్ అయ్యి ఆఫ్‌లైన్‌లో కూడా పనిచేస్తుంది.
+                    ✅ అసలైన Microsoft Neural తెలుగు వాయిస్‌లు (<b>Mohan Male</b> &amp; <b>Shruti Female</b>) యాడ్ చేయబడ్డాయి. ఒకసారి ప్లే అయిన ఆడియో ఆఫ్‌లైన్‌లో కూడా పనిచేస్తుంది. రోబోటిక్ Android TTS పూర్తిగా తొలగించబడింది.
                 </div>
                 <div class="input-group">
-                    <label>వాయిస్ ప్రొఫైల్ (Voice Profile):</label>
+                    <label>వాయిస్ ఎంచుకోండి (Voice Profile):</label>
                     <select id="voiceGenderSelect" onchange="saveVoiceGenderPref()">
-                        <option value="female">👩 సహజ స్త్రీ వాయిస్ (Natural Female — Default)</option>
-                        <option value="male">👨 పురుష శైలి (Warm Pitch Profile — Paid API optional for true Male)</option>
+                        <option value="male">👨 మోహన్ (Mohan Neural — సహజ పురుష వాయిస్)</option>
+                        <option value="female">👩 శ్రుతి (Shruti Neural — సహజ స్త్రీ వాయిస్)</option>
                     </select>
-                    <div style="font-size:0.68rem;color:var(--text3);margin-top:4px;">
-                        ℹ️ ఉచిత ఎండ్‌పాయింట్ ఒక సహజ స్త్రీ వాయిస్‌ను అందిస్తుంది. ప్రత్యేక స్టూడియో Male neural వాయిస్ కోసం Azure/Google Cloud API సెటప్ అవసరం (APK లో ఎటువంటి paid keys లేవు).
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+                    <button type="button" class="action-tool-btn gold" style="justify-content:center;font-size:0.75rem;" onclick="previewSelectedVoice()">🔊 వాయిస్ వినండి</button>
+                    <button type="button" class="action-tool-btn" style="justify-content:center;font-size:0.75rem;" onclick="stopSpeech()">⏹️ ఆపు</button>
+                </div>
+                <div id="voiceActiveSourceLabel" style="font-size:0.69rem;color:#0369a1;font-weight:700;margin-top:5px;"></div>
+                <div class="input-group" style="margin-top:8px;">
+                    <label style="font-size:0.72rem;">Neural TTS సర్వర్ URL (Tailscale / HTTPS):</label>
+                    <div style="display:flex;gap:6px;">
+                        <input type="text" id="setNeuralTtsUrlInput" placeholder="http://100.104.131.79:8092/tts" style="flex:1;font-size:0.74rem;">
+                        <button type="button" class="action-tool-btn" style="padding:5px 10px;font-size:0.72rem;" onclick="saveNeuralTtsUrl()">సేవ్</button>
                     </div>
                 </div>
                 <!-- Speed & Cadence Control -->
@@ -2327,7 +2336,7 @@
     let auditLog = loadJsonArraySafe('chandalu_audit_log');
     let customClips = loadJsonArraySafe('chandalu_custom_clips');
     let preferredVoiceEngine = 'HUMAN';
-    let preferredVoiceGender = localStorage.getItem('chandalu_voice_gender') || 'female';
+    let preferredVoiceGender = localStorage.getItem('chandalu_voice_gender') || 'male';
     let speechSpeed = parseFloat(localStorage.getItem('chandalu_speech_speed')) || 0.90;
     let currentLang = localStorage.getItem('chandalu_lang') || 'te';
     let _lastSpokenText = '';
@@ -2336,7 +2345,7 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.0.0';
+    const BUILTIN_WEB_VERSION = '2.1.0';
 
     let activeFilter = 'ALL';
     let activeVillageFilter = 'ALL';
@@ -5186,10 +5195,52 @@
         if (ob) ob.value = openingBalances.bank || 0;
         const gSel = document.getElementById('voiceGenderSelect');
         if (gSel) gSel.value = preferredVoiceGender;
+        const ttsUrlInp = document.getElementById('setNeuralTtsUrlInput');
+        if (ttsUrlInp) {
+            if (window.AndroidBridge && typeof window.AndroidBridge.getNeuralTtsServerUrl === 'function') {
+                try { ttsUrlInp.value = window.AndroidBridge.getNeuralTtsServerUrl(); } catch (_) {}
+            } else {
+                ttsUrlInp.value = 'http://100.104.131.79:8092/tts';
+            }
+        }
         updateVoiceCacheLabel();
         renderTrashBin();
         refreshOtaUi();
     }
+
+    function saveNeuralTtsUrl() {
+        const inp = document.getElementById('setNeuralTtsUrlInput');
+        if (!inp) return;
+        const url = inp.value.trim();
+        if (!(url.startsWith('http://') || url.startsWith('https://'))) {
+            showToast('సరైన http:// లేదా https:// URL నమోదు చేయండి.', 'warning');
+            return;
+        }
+        if (window.AndroidBridge && typeof window.AndroidBridge.setNeuralTtsServerUrl === 'function') {
+            window.AndroidBridge.setNeuralTtsServerUrl(url);
+        }
+        showToast('✅ Neural TTS సర్వర్ URL సేవ్ అయింది!', 'success');
+    }
+
+    function previewSelectedVoice() {
+        const sample = "ఓం నమః శివాయ. మన ఆలయ వార్షికోత్సవ చందాల కార్యక్రమంలో భాగంగా దాతలందరికీ హృదయపూర్వక ధన్యవాదాలు.";
+        speakText(sample);
+        showToast('🎙️ సహజ తెలుగు వాయిస్ ప్లే అవుతోంది...', 'info', 2200);
+    }
+
+    window.onNaturalVoicePlayed = function(source) {
+        const el = document.getElementById('voiceActiveSourceLabel');
+        if (!el) return;
+        const map = {
+            neural_male: '🟢 ప్లే అవుతోంది: Mohan Neural (Studio Male)',
+            neural_female: '🟢 ప్లే అవుతోంది: Shruti Neural (Studio Female)',
+            cache_male: '📦 ఆఫ్‌లైన్ క్యాష్: Mohan Neural (Male)',
+            cache_female: '📦 ఆఫ్‌లైన్ క్యాష్: Shruti Neural (Female)',
+            cloud_natural: '🔵 ప్లే అవుతోంది: Cloud Natural Telugu (Direct)',
+            cache_cloud: '📦 ఆఫ్‌లైన్ క్యాష్: Cloud Natural Telugu'
+        };
+        el.innerText = map[source] || ('🎙️ ' + source);
+    };
 
     function saveOpeningBalances() {
         if (!promptOrSetupPin("ప్రారంభ నిల్వలు మార్చడానికి")) return;
@@ -5331,11 +5382,12 @@
         if (!gSel) return;
         preferredVoiceGender = gSel.value === 'male' ? 'male' : 'female';
         localStorage.setItem('chandalu_voice_gender', preferredVoiceGender);
-        if (preferredVoiceGender === 'male') {
-            showToast('ℹ️ Warm pitch పురుష శైలి ఎంచుకోబడింది (True Male neural కోసం API సెటప్ అవసరం).', 'info', 3500);
-        } else {
-            showToast('✅ సహజ స్త్రీ వాయిస్ ఎంచుకోబడింది.', 'success');
-        }
+        showToast(
+            preferredVoiceGender === 'male'
+                ? '✅ మోహన్ (Mohan Neural — Male) ఎంపిక చేయబడింది.'
+                : '✅ శ్రుతి (Shruti Neural — Female) ఎంపిక చేయబడింది.',
+            'success'
+        );
     }
 
     function changePassword() {

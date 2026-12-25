@@ -645,60 +645,99 @@
 .donor-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 13px;
-    padding: 8px 10px;
-    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.05);
-    transition: all 0.15s ease;
+    border-radius: 10px;
+    padding: 5px 8px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    transition: all 0.12s ease;
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: 5px;
+    gap: 3px;
     box-sizing: border-box;
     width: 100%;
     min-width: 0;
 }
 .donor-card:hover {
     border-color: var(--gold-border);
-    box-shadow: 0 3px 8px rgba(15, 23, 42, 0.07);
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
 }
-.donor-top-row {
+.donor-c-row1 {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+    width: 100%;
+}
+.donor-c-identity {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    flex: 1 1 175px;
+    min-width: 0;
+    flex-wrap: wrap;
+}
+.donor-c-amt {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    margin-left: auto;
+    white-space: nowrap;
+}
+.donor-c-item-line {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
     flex-wrap: wrap;
+    font-size: 0.72rem;
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 6px;
+    padding: 2px 6px;
 }
-.donor-top-left,
-.donor-top-right {
+.donor-c-row2 {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    flex-wrap: nowrap;
+    width: 100%;
+}
+.donor-c-meta {
     display: flex;
     align-items: center;
     gap: 4px;
-    flex-wrap: wrap;
-}
-.donor-col-details {
-    width: 100%;
+    font-size: 0.63rem;
+    color: var(--text3);
+    font-weight: 700;
     min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+    flex: 1 1 auto;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
-.donor-line-primary {
-    display: flex;
-    align-items: baseline;
-    gap: 5px;
-    min-width: 0;
-    flex-wrap: wrap;
-    width: 100%;
+.donor-c-meta-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.donor-c-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
 }
 .donor-sno-tag {
-    min-width: 22px;
-    height: 20px;
-    padding: 0 5px;
-    border-radius: 6px;
+    min-width: 19px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: 5px;
     background: #FEF3C7;
     border: 1px solid #FDE68A;
     color: #92400E;
-    font-size: 0.65rem;
+    font-size: 0.61rem;
     font-weight: 800;
     display: inline-flex;
     align-items: center;
@@ -707,85 +746,43 @@
     font-family: 'Plus Jakarta Sans', sans-serif;
 }
 .donor-name-title {
-    font-size: 0.94rem;
+    font-size: 0.86rem;
     font-weight: 800;
-    line-height: 1.32;
+    line-height: 1.25;
     color: var(--text);
     letter-spacing: -0.01em;
     overflow-wrap: break-word;
     word-break: normal;
 }
 .donor-father-text {
-    font-size: 0.72rem;
+    font-size: 0.67rem;
     font-weight: 600;
     color: var(--text3);
-    line-height: 1.3;
+    line-height: 1.2;
 }
-.donor-line-sub {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.68rem;
-    color: var(--text3);
-    flex-wrap: wrap;
-}
-.donor-date-chip {
-    white-space: nowrap;
-    font-weight: 700;
-    color: var(--text2);
-}
-.donor-village-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    color: var(--text2);
-    font-weight: 700;
-    background: var(--surface2);
-    padding: 1px 6px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    white-space: nowrap;
-    max-width: 100%;
-}
-.donor-bottom-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    border-top: 1px dashed #e2e8f0;
-    padding-top: 6px;
-    margin-top: 1px;
-    flex-wrap: wrap;
-}
-.donor-col-side {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    width: 100%;
-    flex-wrap: wrap;
-}
-.donor-amount-tag {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    flex-wrap: wrap;
-    min-width: 0;
-    flex: 1 1 140px;
+.donor-rcpt-mini {
+    font-size: 0.59rem;
+    font-weight: 800;
+    color: #4338ca;
+    background: #eef2ff;
+    border: 1px solid #c7d2fe;
+    border-radius: 4px;
+    padding: 0 3px;
+    flex-shrink: 0;
 }
 .donor-amount-val {
-    font-size: 1rem;
+    font-size: 0.92rem;
     font-weight: 900;
     color: var(--green-dark);
     font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', sans-serif;
     letter-spacing: -0.01em;
-    line-height: 1.25;
+    line-height: 1.15;
 }
 .donor-mode-pill {
     display: inline-block;
-    font-size: 0.62rem;
+    font-size: 0.58rem;
     font-weight: 800;
-    padding: 1px 5px;
+    padding: 1px 4px;
     border-radius: var(--radius-full);
     white-space: nowrap;
 }
@@ -807,10 +804,10 @@
 .return-pill-badge {
     display: inline-flex;
     align-items: center;
-    gap: 2px;
-    font-size: 0.64rem;
+    gap: 1px;
+    font-size: 0.59rem;
     font-weight: 800;
-    padding: 1px 6px;
+    padding: 1px 5px;
     border-radius: var(--radius-full);
     cursor: pointer;
     border: 1px solid transparent;
@@ -830,13 +827,13 @@
 .donor-actions-icons {
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 2px;
 }
 .card-icon-btn {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    font-size: 0.86rem;
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    font-size: 0.72rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -2779,7 +2776,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.5.2</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.5.3</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -3025,7 +3022,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.5.2</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.5.3</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3977,8 +3974,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.5.2';
-    const BUILTIN_WEB_VERSION_CODE = 23;
+    const BUILTIN_WEB_VERSION = '3.5.3';
+    const BUILTIN_WEB_VERSION_CODE = 24;
     let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
     function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
         if (bumpFormatTs) {
@@ -6888,6 +6885,7 @@
 
                 const retBadgeClass = item.returnStatus ? 'ret-done' : 'ret-pending';
                 const retBadgeText = item.returnStatus ? `✅ ${dict.retDonePill || 'చదివించాం'}` : `⏳ ${dict.retPendingPill || 'బాకీ'}`;
+                const shortDate = (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) ? `${item.date.slice(8, 10)}-${item.date.slice(5, 7)}` : (item.date || '-');
 
                 const nameMain = item.donorType === 'business'
                     ? '🏪 ' + escapeExpHtml(item.businessName || item.name)
@@ -6896,42 +6894,47 @@
                     ? (item.ownershipType === 'partners'
                         ? (item.partnerNames ? `పార్ట్‌నర్స్: ${escapeExpHtml(item.partnerNames)}` : '')
                         : (item.name && item.name !== item.businessName ? `ప్రొప్రైటర్: ${escapeExpHtml(item.name)}` : ''))
-                    : (item.father ? `(${item.relation === 'husband' ? (currentLang === 'te' ? 'భర్త: ' : 'Husb: ') : (currentLang === 'te' ? 'తండ్రి: ' : 'Fath: ')}${escapeExpHtml(item.father)})` : '');
+                    : (item.father ? `(${item.relation === 'husband' ? 'భ' : 'త'}: ${escapeExpHtml(item.father)})` : '');
                 const typeBadge = item.donorType === 'business'
-                    ? `<span class="biz-badge">${item.ownershipType === 'partners' ? item.partnerCount + ' పార్ట్‌నర్స్' : 'ప్రొప్రైటర్'}</span>`
+                    ? `<span class="biz-badge" style="font-size:0.55rem;padding:0 4px;">${item.ownershipType === 'partners' ? item.partnerCount + ' పా.' : 'ప్రొ.'}</span>`
                     : '';
 
+                let rightRow1 = '';
+                let itemBand = '';
+                if (item.mode === 'Item') {
+                    const qTxt = item.itemQty ? ` (${escapeExpHtml(item.itemQty)})` : '';
+                    const eTxt = (Number(item.itemEstValue) > 0) ? ` <span style="color:#92400e;font-weight:700;">• అంచనా ₹${Number(item.itemEstValue).toLocaleString('en-IN')}</span>` : '';
+                    itemBand = `<div class="donor-c-item-line">
+                        <span style="color:#b45309;font-weight:800;">🍛 ${escapeExpHtml(item.itemDetails)}${qTxt}${eTxt}</span>
+                        <span class="donor-mode-pill pill-item">${modeText}</span>
+                    </div>`;
+                    rightRow1 = typeBadge ? `<div class="donor-c-amt">${typeBadge}</div>` : '';
+                } else {
+                    const purpInline = item.annadanamPurpose ? `<span style="font-size:0.58rem;color:#92400e;font-weight:800;">🍛 ${escapeExpHtml(item.annadanamPurpose)}</span>` : '';
+                    rightRow1 = `<div class="donor-c-amt">${typeBadge}<span class="donor-amount-val">₹${item.amount.toLocaleString('en-IN')}</span><span class="donor-mode-pill ${pillClass}">${modeText}</span>${purpInline}</div>`;
+                }
+
                 card.innerHTML = `
-                    <div class="donor-top-row">
-                        <div class="donor-top-left">
+                    <div class="donor-c-row1">
+                        <div class="donor-c-identity">
                             <span class="donor-sno-tag">${item.sno}</span>
-                            ${item.receiptNo ? `<span class="rcpt-tag">${escapeExpHtml(item.receiptNo)}</span>` : ''}
-                            ${typeBadge}
+                            <span class="donor-name-title">${nameMain}</span>
+                            ${subRel ? `<span class="donor-father-text">${subRel}</span>` : ''}
                         </div>
-                        <div class="donor-top-right">
-                            ${item.customAnnouncement ? `<button class="return-pill-badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="clearSingleDonorCustomScript(${item.id})" title="నొక్కితే ఆటో ఫార్మాట్‌కి మారుతుంది">🔒 కస్టమ్ ↩️</button>` : ''}
-                            <button class="return-pill-badge ${retBadgeClass}" onclick="toggleReturnStatus(${item.id})" title="${dict.returnStatusLabel || 'రిటర్న్ కానుక మార్పు'}">
-                                ${retBadgeText}
-                            </button>
-                        </div>
+                        ${rightRow1}
                     </div>
-                    <div class="donor-col-details">
-                        <div class="donor-name-title">${nameMain}</div>
-                        ${subRel ? `<div class="donor-father-text">${subRel}</div>` : ''}
-                        <div class="donor-line-sub">
-                            <span class="donor-village-badge">📍 <b>${escapeExpHtml(item.village || '-')}</b></span>
-                            <span class="donor-date-chip">📅 ${escapeExpHtml(item.date || '-')}</span>
+                    ${itemBand}
+                    <div class="donor-c-row2">
+                        <div class="donor-c-meta">
+                            ${item.receiptNo ? `<span class="donor-rcpt-mini">${escapeExpHtml(item.receiptNo)}</span>` : ''}
+                            <span class="donor-c-meta-txt">📍 ${escapeExpHtml(item.village || '-')} • ${escapeExpHtml(shortDate)}</span>
                         </div>
-                    </div>
-                    <div class="donor-bottom-row">
-                        <div class="donor-col-side">
-                            <div class="donor-amount-tag">
-                                <span class="donor-amount-val">${valHtml}</span>
-                                <span class="donor-mode-pill ${pillClass}">${modeText}</span>
-                            </div>
+                        <div class="donor-c-right">
+                            ${item.customAnnouncement ? `<button class="return-pill-badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;" onclick="clearSingleDonorCustomScript(${item.id})" title="ఆటో ఫార్మాట్‌కి మార్చు">🔒</button>` : ''}
+                            <button class="return-pill-badge ${retBadgeClass}" onclick="toggleReturnStatus(${item.id})" title="${dict.returnStatusLabel || 'రిటర్న్ కానుక మార్పు'}">${retBadgeText}</button>
                             <div class="donor-actions-icons">
-                                <button class="card-icon-btn card-icon-speak" title="స్పీకర్ లో చదవండి" onclick="speakSingleDonor(${item.id})">📢</button>
-                                <button class="card-icon-btn card-icon-thanks" title="ధన్యవాద మెసేజ్" onclick="sendThankYouMessage(${item.id})">💬</button>
+                                <button class="card-icon-btn card-icon-speak" title="స్పీకర్" onclick="speakSingleDonor(${item.id})">📢</button>
+                                <button class="card-icon-btn card-icon-thanks" title="WhatsApp" onclick="sendThankYouMessage(${item.id})">💬</button>
                                 <button class="card-icon-btn card-icon-edit" title="సవరణ" onclick="openEditModal(${item.id})">✏️</button>
                                 <button class="card-icon-btn card-icon-del" title="డిలీట్" onclick="deleteEntry(${item.id})">🗑️</button>
                             </div>

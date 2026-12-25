@@ -1233,6 +1233,169 @@
             grid-template-columns: 1.32fr 1fr;
             gap: 6px;
         }
+        /* v2.9.0: Executive Collapsible Settings Hub & Unified Screen Polish */
+        .st-profile-bar {
+            background: linear-gradient(135deg, #2c1008 0%, #5c1d0c 60%, #7c2d12 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            border-radius: 16px;
+            padding: 11px 12px;
+            margin-bottom: 9px;
+            color: #fff7ed;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            box-shadow: 0 8px 20px rgba(78, 23, 10, 0.22);
+        }
+        .st-profile-info { min-width: 0; flex: 1; }
+        .st-profile-name {
+            font-size: 0.88rem;
+            font-weight: 900;
+            color: #fef3c7;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .st-profile-sub {
+            font-size: 0.66rem;
+            color: #fde68a;
+            opacity: 0.9;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .st-lang-pills {
+            display: inline-flex;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(251, 191, 36, 0.45);
+            border-radius: 999px;
+            padding: 2px;
+            gap: 2px;
+            flex-shrink: 0;
+        }
+        .st-lang-pill {
+            border: none;
+            background: transparent;
+            color: #fde68a;
+            font-size: 0.66rem;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .st-lang-pill.active {
+            background: linear-gradient(135deg, #fde047, #d97706);
+            color: #2c1008;
+        }
+        details.st-acc {
+            background: #ffffff;
+            border: 1px solid rgba(217, 119, 6, 0.22);
+            border-radius: 15px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 14px -4px rgba(120, 53, 15, 0.08);
+            overflow: hidden;
+        }
+        details.st-acc[open] {
+            border-color: rgba(217, 119, 6, 0.48);
+            box-shadow: 0 8px 22px -6px rgba(120, 53, 15, 0.14);
+        }
+        details.st-acc > summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 11px 12px;
+            background: linear-gradient(180deg, #ffffff 0%, #fffbf2 100%);
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        details.st-acc > summary::-webkit-details-marker { display: none; }
+        .st-acc-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.96rem;
+            flex-shrink: 0;
+            background: #fef3c7;
+            border: 1px solid #fde68a;
+        }
+        .st-acc-icon.blue { background: #e0f2fe; border-color: #bae6fd; }
+        .st-acc-icon.green { background: #dcfce7; border-color: #bbf7d0; }
+        .st-acc-icon.purple { background: #f3e8ff; border-color: #e9d5ff; }
+        .st-acc-icon.red { background: #fee2e2; border-color: #fecaca; }
+        .st-acc-meta { min-width: 0; flex: 1; }
+        .st-acc-title {
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: #1f2937;
+            line-height: 1.2;
+        }
+        .st-acc-sub {
+            font-size: 0.65rem;
+            color: #78350f;
+            margin-top: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .st-acc-chev {
+            font-size: 0.72rem;
+            color: #b45309;
+            font-weight: 900;
+            transition: transform 0.2s ease;
+            flex-shrink: 0;
+        }
+        details.st-acc[open] > summary .st-acc-chev {
+            transform: rotate(90deg);
+        }
+        .st-acc-body {
+            padding: 10px 12px 12px;
+            border-top: 1px solid rgba(217, 119, 6, 0.14);
+            background: #ffffff;
+        }
+        .st-sub-details {
+            margin-top: 8px;
+            border: 1px dashed rgba(148, 163, 184, 0.55);
+            border-radius: 10px;
+            padding: 6px 8px;
+            background: #f8fafc;
+        }
+        .st-sub-details > summary {
+            list-style: none;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #475569;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .st-sub-details > summary::-webkit-details-marker { display: none; }
+        .st-sub-details[open] > summary { margin-bottom: 6px; }
+        .st-divider {
+            height: 1px;
+            background: rgba(217, 119, 6, 0.14);
+            margin: 10px 0;
+        }
+        .report-hero-banner {
+            background: linear-gradient(135deg, #2c1008 0%, #5c1d0c 58%, #7c2d12 100%);
+            border: 1.5px solid rgba(251, 191, 36, 0.55);
+            border-radius: 18px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            color: #fff7ed;
+            box-shadow: 0 8px 20px rgba(78, 23, 10, 0.22);
+        }
+        .exp-balance-grid { gap: 6px !important; margin-bottom: 7px !important; }
+        .exp-bal-box { padding: 8px 6px !important; border-radius: 12px !important; }
+        .event-main-name { font-size: 0.88rem !important; }
+        .donor-card { padding: 8px 10px !important; margin-bottom: 6px !important; }
         .fmt-mgr-group-label {
             font-size: 0.68rem;
             font-weight: 900;
@@ -1972,33 +2135,32 @@
          TAB 3: REPORTS & A4 PDF & VILLAGE SUMMARY
          ══════════════════════════════════════════════════ -->
     <div id="tabContentReports" class="tab-pane">
-        <div class="report-feature-card">
-            <div style="font-size:2.2rem;margin-bottom:6px;">📑</div>
-            <div style="font-size:1.15rem;font-weight:800;color:var(--text);" data-i18n="reportsTitle">📊 అధికారిక A4 చందాల పుస్తకం (Official Filing Book)</div>
-            <p style="font-size:0.78rem;color:var(--text3);margin-top:4px;" data-i18n="reportsSub">
-                శుభకార్య చందాల రికార్డులను శాశ్వతంగా భద్రపరచుకోవడానికి అన్ని పేజీల సబ్‌టోటల్స్, క్యారీ ఫార్వర్డ్ మరియు గ్రాండ్ టోటల్స్‌తో కూడిన పూర్తి A4 PDF ఫైలింగ్ పుస్తకం.
-            </p>
-
-            <div style="margin-top:14px;">
-                <button class="report-big-btn report-btn-gold" onclick="printOfficialReport()" style="width:100%;padding:14px 18px;font-size:0.95rem;justify-content:center;box-shadow:0 6px 18px rgba(180,83,9,0.22);border-radius:14px;">
-                    <span style="font-weight:900;">🖨️ అధికారిక A4 PDF పుస్తకం ప్రింట్ / సేవ్ చేసుకోండి</span>
-                </button>
+        <div class="report-hero-banner">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:9px;">
+                <div style="width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#fde047,#d97706);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;">📑</div>
+                <div style="min-width:0;flex:1;">
+                    <div style="font-size:0.9rem;font-weight:900;color:#fef3c7;" data-i18n="reportsTitle">అధికారిక A4 చందాల పుస్తకం</div>
+                    <div style="font-size:0.65rem;color:#fde68a;opacity:0.9;" data-i18n="reportsSub">సబ్‌టోటల్స్, క్యారీ ఫార్వర్డ్ & గ్రాండ్ టోటల్స్‌తో పూర్తి PDF నివేదిక</div>
+                </div>
             </div>
+            <button class="report-big-btn report-btn-gold" onclick="printOfficialReport()" style="width:100%;padding:10px 14px;font-size:0.84rem;justify-content:center;border-radius:12px;margin:0;box-shadow:0 4px 14px rgba(245,158,11,0.35);">
+                <span style="font-weight:900;">🖨️ A4 PDF పుస్తకం ప్రింట్ / సేవ్ చేయి</span>
+            </button>
         </div>
 
-        <!-- Feature 3: Village-wise Summary Section in Reports -->
-        <div class="card" id="reportsBalanceCard" style="margin-bottom:12px;">
+        <!-- Balance & Parity Summary -->
+        <div class="card" id="reportsBalanceCard" style="margin-bottom:9px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <div class="settings-section-title" style="margin:0;">💰 వసూళ్లు vs ఖర్చులు & నగదు/బ్యాంక్ సరిపోలిక</div>
-                <span id="repParityBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">✅ Δ ₹0</span>
+                <div class="settings-section-title" style="margin:0;font-size:0.8rem;">💰 వసూళ్లు vs ఖర్చులు & నిల్వ</div>
+                <span id="repParityBadge" style="font-size:0.62rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#ecfdf5;color:#047857;border:1px solid #a7f3d0;">✅ Δ ₹0</span>
             </div>
-            <div class="exp-balance-grid" id="reportsBalanceGrid" style="margin-top:8px;">
+            <div class="exp-balance-grid" id="reportsBalanceGrid" style="margin-top:6px;">
                 <div class="exp-bal-box">
-                    <div class="exp-bal-label">మొత్తం వసూళ్లు</div>
+                    <div class="exp-bal-label">వసూళ్లు</div>
                     <div class="exp-bal-val" id="repTotalColl" style="color:#047857;">₹0</div>
                 </div>
                 <div class="exp-bal-box">
-                    <div class="exp-bal-label">మొత్తం ఖర్చులు</div>
+                    <div class="exp-bal-label">ఖర్చులు</div>
                     <div class="exp-bal-val" id="repTotalExp" style="color:#dc2626;">₹0</div>
                 </div>
                 <div class="exp-bal-box">
@@ -2006,35 +2168,38 @@
                     <div class="exp-bal-val" id="repNetBal" style="color:#1e3a8a;">₹0</div>
                 </div>
             </div>
-            <div id="repDrawerBreakdown" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px;">
+            <div id="repDrawerBreakdown" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:5px;">
                 <div class="exp-bal-box" style="background:#f0fdf4;border-color:#bbf7d0;">
-                    <div class="exp-bal-label">💵 చేతిలో నగదు (Cash)</div>
+                    <div class="exp-bal-label">💵 చేతిలో నగదు</div>
                     <div class="exp-bal-val" id="repCashInHand" style="color:#166534;">₹0</div>
                 </div>
                 <div class="exp-bal-box" style="background:#eff6ff;border-color:#bfdbfe;">
-                    <div class="exp-bal-label">📱 UPI / బ్యాంక్ నిల్వ</div>
+                    <div class="exp-bal-label">📱 UPI / బ్యాంక్</div>
                     <div class="exp-bal-val" id="repBankInHand" style="color:#1d4ed8;">₹0</div>
                 </div>
             </div>
-            <div id="reportsOpeningNote" style="font-size:0.71rem;color:#475569;text-align:center;margin-bottom:6px;"></div>
-            <div id="reportsExpenseCatBox" style="margin-top:6px;"></div>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;">
-                <button class="action-tool-btn" onclick="exportExpensesCSV()" style="justify-content:center;font-size:0.74rem;">
-                    📥 ఖర్చుల CSV
-                </button>
-                <button class="action-tool-btn" onclick="exportAuditLogCSV()" style="justify-content:center;font-size:0.74rem;">
-                    🧾 ఆడిట్ లాగ్ CSV
-                </button>
+            <div id="reportsOpeningNote" style="font-size:0.66rem;color:#475569;text-align:center;margin-bottom:4px;"></div>
+            <div id="reportsExpenseCatBox" style="margin-top:4px;"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px;">
+                <button class="action-tool-btn" onclick="exportExpensesCSV()" style="justify-content:center;font-size:0.71rem;padding:6px 8px;">📥 ఖర్చుల CSV</button>
+                <button class="action-tool-btn" onclick="exportAuditLogCSV()" style="justify-content:center;font-size:0.71rem;padding:6px 8px;">🧾 ఆడిట్ CSV</button>
             </div>
         </div>
 
-        <div class="card" id="reportsAuditTrailCard" style="margin-bottom:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-                <div class="settings-section-title" style="margin:0;">🛡️ ఆడిట్ ట్రెయిల్ (ఇటీవలి మార్పులు)</div>
-                <span id="auditCountBadge" style="font-size:0.7rem;color:#64748b;font-weight:700;">0</span>
+        <details class="st-acc" id="reportsAuditTrailCard" style="margin-bottom:9px;">
+            <summary>
+                <div class="st-acc-icon green">🛡️</div>
+                <div class="st-acc-meta">
+                    <div class="st-acc-title">ఆడిట్ ట్రెయిల్ (ఇటీవలి మార్పులు)</div>
+                    <div class="st-acc-sub">ప్రతి యాడ్ / ఎడిట్ / డిలీట్ చరిత్ర — ట్యాప్ చేసి చూడండి</div>
+                </div>
+                <span id="auditCountBadge" style="font-size:0.66rem;color:#166534;background:#dcfce7;padding:2px 7px;border-radius:999px;font-weight:800;">0</span>
+                <span class="st-acc-chev">›</span>
+            </summary>
+            <div class="st-acc-body">
+                <div id="auditLogPreviewBox" style="max-height:170px;overflow-y:auto;"></div>
             </div>
-            <div id="auditLogPreviewBox" style="margin-top:6px;max-height:170px;overflow-y:auto;"></div>
-        </div>
+        </details>
 
         <div class="card" id="annadanamSummaryCard" style="margin-bottom:12px;background:linear-gradient(180deg,#FFFDF7 0%,#FFF7E6 100%);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -2137,142 +2302,179 @@
          TAB 4: SETTINGS (సెట్టింగ్స్ & టూల్స్)
          ══════════════════════════════════════════════════ -->
     <div id="tabContentSettings" class="tab-pane">
-        <div class="card">
-            <!-- 1. Language Selector -->
-            <div class="settings-section">
-                <div class="settings-section-title" data-i18n="langSectionTitle">🌐 భాష / App Language</div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <button class="amount-chip" id="optLangTe" onclick="setAppLanguage('te')" style="justify-content:center;display:flex;padding:10px;">
-                        🇮🇳 తెలుగు (Telugu)
-                    </button>
-                    <button class="amount-chip" id="optLangEn" onclick="setAppLanguage('en')" style="justify-content:center;display:flex;padding:10px;">
-                        🇬🇧 English
-                    </button>
-                </div>
+        <!-- Compact Profile & Language Header Bar -->
+        <div class="st-profile-bar">
+            <div class="st-profile-info">
+                <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v2.9.0</div>
             </div>
-
-            <!-- 2. Feature 4: UPI QR Code Configuration -->
-            <div class="settings-section">
-                <div class="settings-section-title" data-i18n="upiSettingsTitle">📱 కానుకల UPI QR కోడ్ సెట్టింగ్స్</div>
-                <p style="font-size:0.74rem;color:var(--text3);margin-bottom:8px;" data-i18n="upiSettingsSub">
-                    మీ UPI ID నమోదు చేస్తే అతిథులు నేరుగా స్కాన్ చేసి కానుకలు పంపడానికి QR కోడ్ సిద్ధమవుతుంది.
-                </p>
-                <div class="input-group">
-                    <label data-i18n="upiIdLabel">UPI ID (PhonePe/GPay/Paytm):</label>
-                    <input type="text" id="setUpiIdInput" placeholder="e.g. 9876543210@ybl / name@okaxis">
-                </div>
-                <div class="input-group">
-                    <label data-i18n="upiNameLabel">పేరు (Payee Name):</label>
-                    <input type="text" id="setUpiNameInput" placeholder="e.g. శ్రీను పెళ్లి కానుకలు">
-                </div>
-                <button class="action-tool-btn gold" style="margin-top:6px;width:100%;justify-content:center;" onclick="saveUpiSettings()">
-                    💾 <span data-i18n="btnSaveUpi">UPI వివరాలు సేవ్ చేయండి</span>
-                </button>
+            <div class="st-lang-pills" role="group" aria-label="Language">
+                <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
+                <button type="button" class="st-lang-pill" id="optLangEn" onclick="setAppLanguage('en')">EN</button>
             </div>
+        </div>
 
-            <!-- 3. Event Customizer -->
-            <div class="settings-section">
-                <div class="settings-section-title" data-i18n="eventSectionTitle">📋 ఈవెంట్ వివరాలు (Event Customization)</div>
-                <div style="font-size:0.74rem;color:var(--text3);margin-bottom:6px;" data-i18n="eventPresets">ఈవెంట్ ప్రిసెట్లు:</div>
-                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <!-- 1. VOICE & READING STYLE (Daily Priority #1 — Open by default) -->
+        <details class="st-acc" id="accVoiceSettings" open>
+            <summary>
+                <div class="st-acc-icon">🎙️</div>
+                <div class="st-acc-meta">
+                    <div class="st-acc-title" data-i18n="voiceEngineTitle">వాయిస్ & చదివే శైలి</div>
+                    <div class="st-acc-sub" id="stVoiceSummary">Mohan Male • యూట్యూబ్ నేచురల్ • 0.95x</div>
+                </div>
+                <span style="font-size:0.6rem;font-weight:900;background:#dcfce7;color:#166534;padding:2px 6px;border-radius:999px;">₹0 Free</span>
+                <span class="st-acc-chev">›</span>
+            </summary>
+            <div class="st-acc-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <div class="input-group">
+                        <label>వాయిస్ ప్రొఫైల్:</label>
+                        <select id="voiceGenderSelect" onchange="saveVoiceGenderPref()">
+                            <option value="male">👨 Mohan (Male)</option>
+                            <option value="female">👩 Shruti (Female)</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>చదివే శైలి:</label>
+                        <select id="voiceStyleSelect" onchange="saveReadingStylePref()">
+                            <option value="reels">🔥 YouTube/Reels</option>
+                            <option value="story">📖 కథా / శుభకార్య</option>
+                            <option value="temple">🛕 ఆలయ ప్రకటన</option>
+                            <option value="crisp">⚡ ఫాస్ట్ లిస్ట్</option>
+                        </select>
+                    </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;">
+                    <button type="button" class="action-tool-btn gold" style="justify-content:center;font-size:0.74rem;padding:7px;" onclick="previewSelectedVoice()">🔊 వాయిస్ వినండి</button>
+                    <button type="button" class="action-tool-btn" style="justify-content:center;font-size:0.74rem;padding:7px;" onclick="stopSpeech()">⏹️ ఆపు</button>
+                </div>
+                <div class="speed-panel" style="margin-top:8px;padding:6px 8px;">
+                    <span style="font-size:0.76rem;font-weight:800;color:var(--text);">
+                        ⚡ <span data-i18n="speedLabel">స్పీడ్</span>: <span id="currentSpeedVal">0.95x</span>
+                    </span>
+                    <div style="display:flex;gap:4px;">
+                        <button type="button" class="action-tool-btn" style="padding:3px 8px;font-size:0.72rem;" onclick="adjustSpeechSpeed(-0.05)">−</button>
+                        <button type="button" class="action-tool-btn" style="padding:3px 8px;font-size:0.7rem;" onclick="setSpeechSpeed(0.95)">0.95x</button>
+                        <button type="button" class="action-tool-btn" style="padding:3px 8px;font-size:0.72rem;" onclick="adjustSpeechSpeed(+0.05)">+</button>
+                    </div>
+                </div>
+                <div id="voiceActiveSourceLabel" style="font-size:0.66rem;color:#0369a1;font-weight:700;margin-top:4px;"></div>
+
+                <!-- Low-frequency technical server & cache tucked cleanly inside! -->
+                <details class="st-sub-details">
+                    <summary><span>⚙️ సర్వర్ & క్యాష్ (అడ్వాన్స్‌డ్)</span><span id="voiceCacheStatus">📦 0</span></summary>
+                    <div class="input-group" style="margin-bottom:6px;">
+                        <label style="font-size:0.68rem;">Neural TTS సర్వర్ URL:</label>
+                        <div style="display:flex;gap:5px;">
+                            <input type="text" id="setNeuralTtsUrlInput" placeholder="http://100.104.131.79:8092/tts" style="flex:1;font-size:0.7rem;padding:5px 7px;border-radius:8px;border:1px solid var(--border);">
+                            <button type="button" class="action-tool-btn" style="padding:4px 9px;font-size:0.69rem;" onclick="saveNeuralTtsUrl()">సేవ్</button>
+                        </div>
+                    </div>
+                    <button type="button" class="action-tool-btn" style="width:100%;justify-content:center;font-size:0.69rem;padding:5px;" onclick="clearNaturalVoiceCache()">🧹 వాయిస్ క్యాష్ క్లియర్ చేయండి</button>
+                </details>
+            </div>
+        </details>
+
+        <!-- 2. ALL 11 ANNOUNCEMENT & MESSAGE FORMATS (Collapsed cleanly!) -->
+        <details class="st-acc" id="allFormatsSettingsCard">
+            <summary>
+                <div class="st-acc-icon">✏️</div>
+                <div class="st-acc-meta">
+                    <div class="st-acc-title">అన్ని ఫార్మాట్లు (చిన్నవి & పెద్దవి)</div>
+                    <div class="st-acc-sub">11 ఫార్మాట్లు • గ్రూప్ ప్లే, ఆశీర్వాదం, అన్నదానం, WhatsApp</div>
+                </div>
+                <span style="font-size:0.64rem;font-weight:900;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;">11</span>
+                <span class="st-acc-chev">›</span>
+            </summary>
+            <div class="st-acc-body">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+                    <span style="font-size:0.67rem;color:#78350f;">ఏదైనా ఫార్మాట్ నొక్కి లైవ్‌గా మార్చుకోండి:</span>
+                    <button type="button" class="action-tool-btn" style="padding:3px 7px;font-size:0.64rem;color:#dc2626;" onclick="resetAllFormatTemplates()">↩️ అన్నీ డిఫాల్ట్</button>
+                </div>
+                <div id="settingsAllFormatsList"></div>
+            </div>
+        </details>
+
+        <!-- 3. EVENT, HOME VILLAGE & UPI QR (Unified Temple Identity!) -->
+        <details class="st-acc" id="accEventUpi">
+            <summary>
+                <div class="st-acc-icon purple">🛕</div>
+                <div class="st-acc-meta">
+                    <div class="st-acc-title">ఈవెంట్, స్వగ్రామం & UPI QR</div>
+                    <div class="st-acc-sub" id="stEventUpiSummary">లింగారాయుడు గూడెం • శ్రీ ఆంజనేయస్వామి</div>
+                </div>
+                <span class="st-acc-chev">›</span>
+            </summary>
+            <div class="st-acc-body">
+                <div style="font-size:0.68rem;color:var(--text3);margin-bottom:5px;" data-i18n="eventPresets">త్వరిత ప్రిసెట్లు:</div>
+                <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;">
                     <button type="button" class="amount-chip" id="presetMarriage" onclick="setEventPreset('వివాహ కానుకలు', 'శ్రీ రస్తు - శుభమస్తు', 'Marriage Gifts Registry', 'Sri Asthu - Shubhamasthu')" data-i18n="presetMarriage">💍 వివాహం</button>
                     <button type="button" class="amount-chip" id="presetVinayaka" onclick="setEventPreset('వినాయక చవితి చందాల పట్టిక', 'శ్రీ వినాయక ఉత్సవ కమిటీ', 'Vinayaka Chavithi Donations', 'Sri Vinayaka Festival Committee')" data-i18n="presetVinayaka">🐘 వినాయక చవితి</button>
                     <button type="button" class="amount-chip" id="presetRama" onclick="setEventPreset('శ్రీరామనవమి ఉత్సవ చందాలు', 'శ్రీ సీతారామచంద్రస్వామి ఆలయం', 'Sri Rama Navami Donations', 'Sri Sita Ramachandra Swamy Temple')" data-i18n="presetRama">🏹 శ్రీరామ నవమి</button>
                     <button type="button" class="amount-chip" id="presetHouse" onclick="setEventPreset('గృహప్రవేశ కానుకలు', 'గృహలక్ష్మి అనుగ్రహం', 'Housewarming Ceremony Gifts', 'Grihalakshmi Blessings')" data-i18n="presetHouse">🏡 గృహప్రవేశం</button>
                     <button type="button" class="amount-chip" id="presetTemple" onclick="setEventPreset('ఆలయ వార్షికోత్సవ చందాలు', 'శ్రీ గ్రామదేవత ఆలయం', 'Temple Annual Festival Fund', 'Village Deity Temple Committee')" data-i18n="presetTemple">🛕 గుడి ఉత్సవాలు</button>
                 </div>
-                <div class="input-group">
+                <div class="input-group" style="margin-bottom:6px;">
                     <label data-i18n="eventTitleLabel">ఈవెంట్ పేరు:</label>
                     <input type="text" id="setEventTitleInput">
                 </div>
-                <div class="input-group">
+                <div class="input-group" style="margin-bottom:6px;">
                     <label data-i18n="eventSubLabel">శుభ సంకల్పం / ఆలయం / ఊరు:</label>
                     <input type="text" id="setEventSubInput">
                 </div>
-                <div class="input-group">
-                    <label>🙏 మైక్ ఆశీర్వాద దేవత పేరు (Blessing Deity):</label>
-                    <input type="text" id="setBlessingDeityInput" placeholder="శ్రీ ఆంజనేయస్వామి">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px;">
+                    <div class="input-group">
+                        <label>🙏 ఆశీర్వాద దేవత:</label>
+                        <input type="text" id="setBlessingDeityInput" placeholder="శ్రీ ఆంజనేయస్వామి">
+                    </div>
+                    <div class="input-group">
+                        <label>🏠 మన స్వగ్రామం:</label>
+                        <input type="text" id="setHomeVillageInput" placeholder="లింగారాయుడు గూడెం">
+                    </div>
                 </div>
-                <div class="input-group">
-                    <label>🏠 మన స్వగ్రామం (Home Village — చదివేటప్పుడు ఈ ఊరి పేరు వదిలేస్తుంది):</label>
-                    <input type="text" id="setHomeVillageInput" placeholder="లింగారాయుడు గూడెం">
-                </div>
-                <button class="add-entry-btn" style="background:var(--gold-grad);margin-top:6px;" onclick="saveEventFromSettings()">
+                <button type="button" class="add-entry-btn" style="background:var(--gold-grad);padding:9px;font-size:0.8rem;" onclick="saveEventFromSettings()">
                     <span data-i18n="saveEventBtn">💾 ఈవెంట్ వివరాలు సేవ్ చేయండి</span>
                 </button>
-            </div>
-
-            <!-- 4. Natural Telugu Neural Voice (Male & Female, ₹0 Free) -->
-            <div class="settings-section">
-                <div class="settings-section-title" data-i18n="voiceEngineTitle">🎙️ సహజ తెలుగు వాయిస్ (Studio Neural Voice)</div>
-                <div style="font-size:0.72rem;color:#166534;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:7px 9px;margin-bottom:8px;line-height:1.4;">
-                    ✅ అసలైన Microsoft Neural తెలుగు వాయిస్‌లు (<b>Mohan Male</b> &amp; <b>Shruti Female</b>) యాడ్ చేయబడ్డాయి. ఒకసారి ప్లే అయిన ఆడియో ఆఫ్‌లైన్‌లో కూడా పనిచేస్తుంది. రోబోటిక్ Android TTS పూర్తిగా తొలగించబడింది.
-                </div>
-                <div class="input-group">
-                    <label>వాయిస్ ఎంచుకోండి (Voice Profile):</label>
-                    <select id="voiceGenderSelect" onchange="saveVoiceGenderPref()">
-                        <option value="male">👨 మోహన్ (Mohan Neural — సహజ పురుష వాయిస్)</option>
-                        <option value="female">👩 శ్రుతి (Shruti Neural — యూట్యూబ్/రీల్స్ స్త్రీ వాయిస్)</option>
-                    </select>
-                </div>
-                <div class="input-group" style="margin-top:6px;">
-                    <label>🎬 చదివే శైలి (Voice Style — Zero Heavy Bass):</label>
-                    <select id="voiceStyleSelect" onchange="saveReadingStylePref()">
-                        <option value="reels">🔥 యూట్యూబ్ / ఇన్‌స్టాగ్రామ్ నేచురల్ శైలి (Default)</option>
-                        <option value="story">📖 కథా / శుభకార్య ఆప్యాయ శైలి</option>
-                        <option value="temple">🛕 ఆలయ ప్రకటన శైలి (స్పష్టమైన స్వరం)</option>
-                        <option value="crisp">⚡ ఫాస్ట్ / క్లియర్ లిస్ట్ శైలి</option>
-                    </select>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
-                    <button type="button" class="action-tool-btn gold" style="justify-content:center;font-size:0.75rem;" onclick="previewSelectedVoice()">🔊 వాయిస్ వినండి</button>
-                    <button type="button" class="action-tool-btn" style="justify-content:center;font-size:0.75rem;" onclick="stopSpeech()">⏹️ ఆపు</button>
-                </div>
-                <button type="button" class="action-tool-btn" style="margin-top:6px;width:100%;justify-content:center;font-size:0.76rem;background:#fffbeb;border-color:#f59e0b;color:#92400e;" onclick="openFormatEditorModal()">✏️ అన్ని చదివే ఫార్మాట్లు మార్చు (All Formats)</button>
-                <div id="voiceActiveSourceLabel" style="font-size:0.69rem;color:#0369a1;font-weight:700;margin-top:5px;"></div>
-                <div class="input-group" style="margin-top:8px;">
-                    <label style="font-size:0.72rem;">Neural TTS సర్వర్ URL (Tailscale / HTTPS):</label>
-                    <div style="display:flex;gap:6px;">
-                        <input type="text" id="setNeuralTtsUrlInput" placeholder="http://100.104.131.79:8092/tts" style="flex:1;font-size:0.74rem;">
-                        <button type="button" class="action-tool-btn" style="padding:5px 10px;font-size:0.72rem;" onclick="saveNeuralTtsUrl()">సేవ్</button>
+                <div class="st-divider"></div>
+                <div style="font-size:0.74rem;font-weight:900;color:#451a03;margin-bottom:5px;" data-i18n="upiSettingsTitle">📱 UPI QR కోడ్ వివరాలు</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <div class="input-group">
+                        <label data-i18n="upiIdLabel">UPI ID:</label>
+                        <input type="text" id="setUpiIdInput" placeholder="name@ybl">
+                    </div>
+                    <div class="input-group">
+                        <label data-i18n="upiNameLabel">Payee పేరు:</label>
+                        <input type="text" id="setUpiNameInput" placeholder="ఆలయ కమిటీ">
                     </div>
                 </div>
-                <!-- Speed & Cadence Control -->
-                <div class="speed-panel" style="margin-top:8px;">
-                    <span style="font-size:0.82rem;font-weight:800;color:var(--text);">
-                        🔊 <span data-i18n="speedLabel">స్పీడ్</span>: <span id="currentSpeedVal">0.90x</span>
-                    </span>
-                    <div style="display:flex;gap:4px;">
-                        <button class="action-tool-btn" style="padding:4px 8px;" onclick="adjustSpeechSpeed(-0.05)">➖</button>
-                        <button class="action-tool-btn" style="padding:4px 8px;" onclick="setSpeechSpeed(0.90)">0.9x</button>
-                        <button class="action-tool-btn" style="padding:4px 8px;" onclick="adjustSpeechSpeed(+0.05)">➕</button>
-                    </div>
-                </div>
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:0.74rem;color:var(--text3);">
-                    <span id="voiceCacheStatus">📦 క్యాష్ ఆడియో: 0</span>
-                    <button class="action-tool-btn" style="padding:4px 8px;font-size:0.72rem;" onclick="clearNaturalVoiceCache()">🧹 క్యాష్ క్లియర్</button>
-                </div>
+                <button type="button" class="action-tool-btn gold" style="margin-top:6px;width:100%;justify-content:center;padding:7px;font-size:0.75rem;" onclick="saveUpiSettings()">
+                    💾 <span data-i18n="btnSaveUpi">UPI వివరాలు సేవ్ చేయండి</span>
+                </button>
             </div>
+        </details>
 
-            <!-- 4a. ALL Customizable Formats (Short & Long) -->
-            <div class="settings-section" id="allFormatsSettingsCard" style="background:linear-gradient(180deg,#fffdf8 0%,#fff8eb 100%);border-color:#fcd34d;">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;">
-                    <div class="settings-section-title" style="color:#92400e;margin:0;">✏️ అన్ని ఫార్మాట్లు (చిన్నవి &amp; పెద్దవి)</div>
-                    <button type="button" class="action-tool-btn" style="padding:3px 8px;font-size:0.66rem;color:#dc2626;" onclick="resetAllFormatTemplates()">↩️ అన్నీ డిఫాల్ట్</button>
+        <!-- 4. DATA BACKUP, OPENING BALANCES, PIN & RECYCLE BIN -->
+        <details class="st-acc" id="accDataSecurity">
+            <summary>
+                <div class="st-acc-icon green">💾</div>
+                <div class="st-acc-meta">
+                    <div class="st-acc-title">బ్యాకప్, ప్రారంభ నిల్వలు & భద్రత</div>
+                    <div class="st-acc-sub">JSON బ్యాకప్ • CSV • పిన్ • రీసైకిల్ బిన్</div>
                 </div>
-                <p style="font-size:0.69rem;color:#78350f;margin-bottom:4px;line-height:1.35;">
-                    చిన్న గ్రూప్ ప్లే పేర్ల నుండి పెద్ద ఆశీర్వాదాలు, కొత్త ఎంట్రీ కన్ఫర్మేషన్, అన్నదాన సామగ్రి మరియు WhatsApp మెసేజ్ వరకు <b>అన్ని 11 ఫార్మాట్లను</b> మీ ఇష్టప్రకారం మార్చుకోవచ్చు!
-                </p>
-                <div id="settingsAllFormatsList"></div>
-            </div>
-
-            <!-- 4b. Opening Balances (Accounting Reconciliation) -->
-            <div class="settings-section">
-                <div class="settings-section-title">📒 ప్రారంభ నిల్వలు (Opening Balances)</div>
-                <p style="font-size:0.72rem;color:var(--text3);margin-bottom:8px;">
-                    ఉత్సవం ప్రారంభంలో కమిటీ వద్ద ఉన్న మునుపటి నగదు మరియు బ్యాంక్ నిల్వ (ఇవి విరాళాలలో కలవవు, నిల్వ సరిపోలికకు మాత్రమే).
-                </p>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <span id="trashCountBadge" style="font-size:0.64rem;color:#475569;background:#f1f5f9;padding:2px 7px;border-radius:999px;font-weight:800;">0</span>
+                <span class="st-acc-chev">›</span>
+            </summary>
+            <div class="st-acc-body">
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <button type="button" class="action-tool-btn" onclick="backupData()" style="justify-content:center;font-size:0.73rem;" data-i18n="backupBtn">💾 JSON బ్యాకప్</button>
+                    <input type="file" id="importFile" style="display:none;" accept=".json" onchange="restoreData(event)">
+                    <button type="button" class="action-tool-btn" onclick="document.getElementById('importFile').click()" style="justify-content:center;font-size:0.73rem;" data-i18n="restoreBtn">📂 రీస్టోర్ చేయండి</button>
+                    <button type="button" class="action-tool-btn" onclick="changePassword()" style="justify-content:center;font-size:0.73rem;" data-i18n="changePinBtn">🔑 పిన్ మార్చు</button>
+                    <button type="button" class="action-tool-btn" onclick="exportCSV()" style="justify-content:center;font-size:0.73rem;" data-i18n="btnExportCsv">📥 Excel CSV</button>
+                </div>
+                <div class="st-divider"></div>
+                <div style="font-size:0.74rem;font-weight:900;color:#451a03;margin-bottom:5px;">📒 ప్రారంభ నిల్వలు (Opening Balances)</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                     <div class="input-group">
                         <label>ప్రారంభ నగదు (₹):</label>
                         <input type="number" id="setOpeningCashInput" min="0" placeholder="0">
@@ -2282,62 +2484,43 @@
                         <input type="number" id="setOpeningBankInput" min="0" placeholder="0">
                     </div>
                 </div>
-                <button class="action-tool-btn gold" style="margin-top:6px;width:100%;justify-content:center;" onclick="saveOpeningBalances()">
-                    💾 ప్రారంభ నిల్వలు సేవ్ చేయండి
-                </button>
+                <button type="button" class="action-tool-btn gold" style="margin-top:6px;width:100%;justify-content:center;padding:7px;font-size:0.74rem;" onclick="saveOpeningBalances()">💾 ప్రారంభ నిల్వలు సేవ్ చేయండి</button>
+                <div class="st-divider"></div>
+                <div style="font-size:0.74rem;font-weight:900;color:#451a03;margin-bottom:5px;">🗑️ రీసైకిల్ బిన్ (తొలగించినవి రీస్టోర్)</div>
+                <div id="trashListBox" style="max-height:160px;overflow-y:auto;"></div>
             </div>
+        </details>
 
-            <!-- 4c. OTA Auto-Update Panel (Seamless In-App Live Update) -->
-            <div class="settings-section" style="background:#f0f9ff;border-color:#bae6fd;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <div class="settings-section-title" style="color:#0369a1;margin:0;">🚀 ఆటోమేటిక్ లైవ్ అప్‌డేట్ (In-App OTA)</div>
-                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.8.2</span>
+        <!-- 5. OTA LIVE UPDATE & DANGER ZONE -->
+        <details class="st-acc" id="accOtaSystem">
+            <summary>
+                <div class="st-acc-icon blue">🚀</div>
+                <div class="st-acc-meta">
+                    <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
+                    <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <div id="otaVersionMeta" style="font-size:0.72rem;color:#334155;margin-bottom:6px;line-height:1.4;">
-                    వెర్షన్ వివరాలు లోడ్ అవుతున్నాయి...
-                </div>
-                <div style="font-size:0.69rem;color:#0c4a6e;margin-bottom:8px;line-height:1.35;">
-                    ✨ Premium Purse / Premium Chits లాగే — APK మళ్లీ ఇన్‌స్టాల్ చేయాల్సిన అవసరం లేకుండానే కొత్త మార్పులు ఆటోమేటిక్‌గా బ్యాక్‌గ్రౌండ్‌లో డౌన్‌లోడ్ అయ్యి యాప్‌లోనే అప్‌డేట్ అవుతాయి!
-                </div>
-                <div id="otaReleaseNotesBox" style="display:none;font-size:0.72rem;background:white;border:1px solid #bae6fd;border-radius:8px;padding:7px 9px;margin-bottom:8px;color:#0f172a;"></div>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v2.9.0</span>
+                <span class="st-acc-chev">›</span>
+            </summary>
+            <div class="st-acc-body">
+                <div id="otaVersionMeta" style="font-size:0.7rem;color:#334155;margin-bottom:6px;line-height:1.4;">వెర్షన్ వివరాలు లోడ్ అవుతున్నాయి...</div>
+                <div id="otaReleaseNotesBox" style="display:none;font-size:0.7rem;background:#f0f9ff;border:1px solid #bae6fd;border-radius:8px;padding:6px 8px;margin-bottom:7px;color:#0f172a;"></div>
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                    <button type="button" class="action-tool-btn" style="background:#0284c7;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="manualCheckOta()">🔄 ఇప్పుడే అప్‌డేట్ తనిఖీ</button>
-                    <button type="button" id="btnApplyOta" class="action-tool-btn" style="display:none;background:#047857;color:white;border:none;justify-content:center;font-size:0.75rem;" onclick="triggerApplyOta()">✨ రీలోడ్ చేయి</button>
-                    <button type="button" id="btnInstallNativeApk" class="action-tool-btn" style="display:none;background:#7c2d12;color:#fef3c7;border:1px solid #f59e0b;justify-content:center;font-size:0.72rem;grid-column:1 / -1;" onclick="triggerInstallNativeApk()">🔔 మీడియా నోటిఫికేషన్ APK ఇన్‌స్టాల్ (v2.8.1)</button>
-                    <button type="button" id="btnRollbackOta" class="action-tool-btn" style="display:none;justify-content:center;font-size:0.75rem;" onclick="triggerRollbackOta()">↩️ రోల్‌బ్యాక్</button>
+                    <button type="button" class="action-tool-btn" style="background:#0284c7;color:white;border:none;justify-content:center;font-size:0.73rem;padding:7px;" onclick="manualCheckOta()">🔄 అప్‌డేట్ తనిఖీ</button>
+                    <button type="button" id="btnApplyOta" class="action-tool-btn" style="display:none;background:#047857;color:white;border:none;justify-content:center;font-size:0.73rem;padding:7px;" onclick="triggerApplyOta()">✨ రీలోడ్ చేయి</button>
+                    <button type="button" id="btnInstallNativeApk" class="action-tool-btn" style="display:none;background:#7c2d12;color:#fef3c7;border:1px solid #f59e0b;justify-content:center;font-size:0.71rem;grid-column:1 / -1;padding:7px;" onclick="triggerInstallNativeApk()">🔔 మీడియా నోటిఫికేషన్ APK ఇన్‌స్టాల్</button>
+                    <button type="button" id="btnRollbackOta" class="action-tool-btn" style="display:none;justify-content:center;font-size:0.72rem;padding:7px;" onclick="triggerRollbackOta()">↩️ రోల్‌బ్యాక్</button>
                 </div>
+                <div class="st-divider"></div>
+                <details class="st-sub-details" style="background:#fef2f2;border-color:#fca5a5;">
+                    <summary style="color:#b91c1c;"><span>⚠️ డేంజర్ జోన్ (మొత్తం డేటా తొలగింపు)</span><span>›</span></summary>
+                    <p style="font-size:0.68rem;color:#991b1b;margin-bottom:6px;" data-i18n="dangerSub">మొత్తం చందాల లిస్ట్ ను క్లియర్ చేయాలనుకుంటే పిన్ ఎంటర్ చేయాలి.</p>
+                    <button type="button" class="add-entry-btn" style="background:#dc2626;color:white;box-shadow:none;padding:8px;font-size:0.76rem;" onclick="clearAllData()">
+                        <span data-i18n="clearAllBtn">🗑️ మొత్తం డేటా క్లియర్ చేయండి</span>
+                    </button>
+                </details>
             </div>
-
-            <!-- 4d. Recycle Bin (Soft-Delete Recovery) -->
-            <div class="settings-section">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                    <div class="settings-section-title" style="margin:0;">🗑️ రీసైకిల్ బిన్ (తొలగించినవి రీస్టోర్)</div>
-                    <span id="trashCountBadge" style="font-size:0.7rem;color:#64748b;font-weight:700;">0</span>
-                </div>
-                <div id="trashListBox" style="max-height:180px;overflow-y:auto;"></div>
-            </div>
-
-            <!-- 5. Backup & Export -->
-            <div class="settings-section">
-                <div class="settings-section-title" data-i18n="backupTitle">💾 డేటా బ్యాకప్ & రీస్టోర్</div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                    <button class="action-tool-btn" onclick="backupData()" style="justify-content:center;" data-i18n="backupBtn">💾 JSON బ్యాకప్</button>
-                    <input type="file" id="importFile" style="display:none;" accept=".json" onchange="restoreData(event)">
-                    <button class="action-tool-btn" onclick="document.getElementById('importFile').click()" style="justify-content:center;" data-i18n="restoreBtn">📂 రీస్టోర్ చేయండి</button>
-                    <button class="action-tool-btn" onclick="changePassword()" style="justify-content:center;" data-i18n="changePinBtn">🔑 పిన్ మార్చు</button>
-                    <button class="action-tool-btn" onclick="exportCSV()" style="justify-content:center;" data-i18n="btnExportCsv">📥 Excel CSV</button>
-                </div>
-            </div>
-
-            <!-- 6. Danger Zone -->
-            <div class="settings-section" style="background:#fef2f2;border-color:#fecaca;">
-                <div class="settings-section-title" style="color:#dc2626;" data-i18n="dangerTitle">⚠️ జాగ్రత్త (Danger Zone)</div>
-                <p style="font-size:0.75rem;color:#991b1b;margin-bottom:8px;" data-i18n="dangerSub">మొత్తం చందాల లిస్ట్ ను క్లియర్ చేయాలనుకుంటే పిన్ ఎంటర్ చేయాలి.</p>
-                <button class="add-entry-btn" style="background:#dc2626;color:white;box-shadow:none;" onclick="clearAllData()">
-                    <span data-i18n="clearAllBtn">🗑️ మొత్తం డేటా క్లియర్ చేయండి</span>
-                </button>
-            </div>
-        </div>
+        </details>
     </div>
 </div>
 
@@ -3062,8 +3245,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.8.2';
-    const BUILTIN_WEB_VERSION_CODE = 13;
+    const BUILTIN_WEB_VERSION = '2.9.0';
+    const BUILTIN_WEB_VERSION_CODE = 14;
     let batchBlessingSize = parseInt(localStorage.getItem('chandalu_batch_blessing_size') || '5', 10);
     if (![1, 5, 6].includes(batchBlessingSize)) batchBlessingSize = 5;
     let repeatPlaylist = localStorage.getItem('chandalu_repeat_mode') !== '0';
@@ -3470,7 +3653,7 @@
             searchPlaceholder: "🔍 పేరు లేదా ఊరు వెతకండి...",
             noEntries: "ఎలాంటి చందాల ఎంట్రీలు లేవు",
             noEntriesSub: "నమోదు ట్యాబ్ ద్వారా చందాలను నమోదు చేయండి.",
-            reportsTitle: "📊 అధికారిక నివేదిక & A4 PDF పుస్తకం",
+            reportsTitle: "అధికారిక నివేదిక & A4 PDF పుస్తకం",
             reportsSub: "అన్ని పేజీల సబ్‌టోటల్స్, క్యారీ ఫార్వర్డ్ మరియు గ్రాండ్ టోటల్స్‌తో కూడిన పూర్తి ఫైలింగ్ నివేదిక.",
             btnShareFullPdfWa: "📲 WhatsApp కి పూర్తి A4 PDF పంపండి",
             btnPrintA4: "🖨️ A4 ప్రింట్ తీసుకోండి (Print)",
@@ -3501,7 +3684,7 @@
             eventTitleLabel: "ఈవెంట్ పేరు:",
             eventSubLabel: "శుభ సంకల్పం / ఆలయం / ఊరు:",
             saveEventBtn: "💾 ఈవెంట్ వివరాలు సేవ్ చేయండి",
-            voiceEngineTitle: "🎙️ వాయిస్ ఇంజిన్ & శైలి",
+            voiceEngineTitle: "వాయిస్ ఇంజిన్ & శైలి",
             voiceEngineLabel: "వాయిస్ రకం:",
             voiceHumanOpt: "🎙️ సహజమైన మనిషి వాయిస్ (Studio Neural Voice)",
             voiceDeviceOpt: "📱 ఫోన్ నేటివ్ వాయిస్ (Offline System TTS)",
@@ -3713,10 +3896,8 @@
         const optTe = document.getElementById('optLangTe');
         const optEn = document.getElementById('optLangEn');
         if (optTe && optEn) {
-            optTe.style.borderColor = currentLang === 'te' ? 'var(--gold)' : 'var(--border)';
-            optTe.style.background = currentLang === 'te' ? 'var(--gold-bg)' : 'var(--surface)';
-            optEn.style.borderColor = currentLang === 'en' ? 'var(--gold)' : 'var(--border)';
-            optEn.style.background = currentLang === 'en' ? 'var(--gold-bg)' : 'var(--surface)';
+            optTe.classList.toggle('active', currentLang === 'te');
+            optEn.classList.toggle('active', currentLang === 'en');
         }
 
         // Document Title
@@ -7049,6 +7230,15 @@
         updateVoiceCacheLabel();
         renderTrashBin();
         refreshOtaUi();
+        const stProf = document.getElementById('stProfileEventName');
+        if (stProf) stProf.innerText = eventTitle || 'శుభకార్య చందాలు';
+        const stProfSub = document.getElementById('stProfileSub');
+        if (stProfSub) stProfSub.innerText = `${homeVillage || 'లింగారాయుడు గూడెం'} • v${BUILTIN_WEB_VERSION}`;
+        const styleNames = { reels: 'YouTube/Reels', story: 'కథా శైలి', temple: 'ఆలయ ప్రకటన', crisp: 'ఫాస్ట్' };
+        const stVS = document.getElementById('stVoiceSummary');
+        if (stVS) stVS.innerText = `${preferredVoiceGender === 'male' ? 'Mohan Male' : 'Shruti Female'} • ${styleNames[readingStyle] || 'YouTube/Reels'} • ${speechSpeed.toFixed(2)}x`;
+        const stEU = document.getElementById('stEventUpiSummary');
+        if (stEU) stEU.innerText = `${homeVillage || 'లింగారాయుడు గూడెం'} • ${blessingDeity || 'శ్రీ ఆంజనేయస్వామి'} • ${upiId || '-'}`;
     }
 
     function saveNeuralTtsUrl() {
@@ -7180,6 +7370,8 @@
         const notesEl = document.getElementById('otaReleaseNotesBox');
         const applyBtn = document.getElementById('btnApplyOta');
         if (payload.status === 'WEB_UPDATE_READY') {
+            const otaAcc = document.getElementById('accOtaSystem');
+            if (otaAcc) otaAcc.open = true;
             _pendingOtaInfo = payload;
             if (badgeEl) {
                 badgeEl.innerText = 'READY!';
@@ -7238,7 +7430,7 @@
         if (window.AndroidBridge && typeof window.AndroidBridge.getVoiceCacheCount === 'function') {
             try { count = window.AndroidBridge.getVoiceCacheCount(); } catch (_) {}
         }
-        el.innerText = `📦 క్యాష్ ఆడియో: ${count}`;
+        el.innerText = `📦 ${count}`;
     }
 
     function clearNaturalVoiceCache() {

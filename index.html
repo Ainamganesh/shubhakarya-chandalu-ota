@@ -3113,7 +3113,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.8.0</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.8.1</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -3370,7 +3370,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.8.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.8.1</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -4352,8 +4352,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.8.0';
-    const BUILTIN_WEB_VERSION_CODE = 27;
+    const BUILTIN_WEB_VERSION = '3.8.1';
+    const BUILTIN_WEB_VERSION_CODE = 28;
     let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
     function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
         if (bumpFormatTs) {
@@ -4916,7 +4916,7 @@
     const DEFAULT_ANNOUNCEMENT_TEMPLATES = {
         SHORT_ITEM: '{VILLAGE}{PERSON}, {AMOUNT}.',
         ANNADANAM_SHORT: 'అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} దాతలు, {VILLAGE}{PERSON}.',
-        GROUP_BLESSING: 'పై {COUNT} మంది భక్తులను మరియు వారి కుటుంబ సభ్యులను ఈ {DEITY} ఎల్లప్పుడూ చల్లగా కాపాడి, ఆయురారోగ్య ఐశ్వర్యాలను ప్రసాదించాలని కోరుకుంటున్నాము.',
+        GROUP_BLESSING: 'పై {COUNT} భక్తులను మరియు వారి కుటుంబ సభ్యులను ఈ {DEITY} ఎల్లప్పుడూ చల్లగా కాపాడి, ఆయురారోగ్య ఐశ్వర్యాలను ప్రసాదించాలని కోరుకుంటున్నాము.',
         SINGLE_BLESSING: 'ఈ {DEITY} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాన్ని చల్లగా చూడాలని కోరుకుంటున్నాము.',
         FAST: '{VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
         ANNADANAM_ITEM: '{QTY} {ITEM}',
@@ -4928,8 +4928,8 @@
         ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
         CUSTOM: 'భక్తులు {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
         BUSINESS_DONOR: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{BIZ_NAME} {OWNERSHIP}, {AMOUNT} సమర్పించారు. {BLESSING}',
-        GROUP_ANNADANAM_ITEM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}',
-        GROUP_ANNADANAM_CASH: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}',
+        GROUP_ANNADANAM_ITEM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}',
+        GROUP_ANNADANAM_CASH: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}',
         WHATSAPP_THANKS: 'నమస్కారం {NAME} గారు, "{EVENT}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక {AMOUNT} నమోదు చేయబడింది. {BLESSING} - {SUBTITLE}'
     };
     const FORMAT_CATALOG = [
@@ -4973,13 +4973,44 @@
         const nm = String(item.name || '').trim();
         return nm.startsWith('శ్రీమతి') || ['దేవి', 'కుమారి', 'బాయి', 'వతి', 'లత', 'లక్ష్మి', 'అమ్మ'].some(f => nm.endsWith(f));
     }
+    function peopleCountToTeluguWords(n) {
+        const c = Math.max(0, Math.round(Number(n) || 0));
+        const words = {
+            1: 'ఒక',
+            2: 'ఇద్దరు',
+            3: 'ముగ్గురు',
+            4: 'నలుగురు',
+            5: 'ఐదుగురు',
+            6: 'ఆరుగురు',
+            7: 'ఏడుగురు',
+            8: 'ఎనిమిది మంది',
+            9: 'తొమ్మిది మంది',
+            10: 'పది మంది'
+        };
+        if (words[c]) return words[c];
+        return c > 0 ? `${c} మంది` : '';
+    }
+    function normalizeSpokenPeopleCountsTe(text) {
+        return String(text || '')
+            .replace(/(^|[\s(])(?:2|రెండు)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1ఇద్దరు')
+            .replace(/(^|[\s(])(?:3|మూడు)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1ముగ్గురు')
+            .replace(/(^|[\s(])(?:4|నాలుగు)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1నలుగురు')
+            .replace(/(^|[\s(])(?:5|ఐదు)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1ఐదుగురు')
+            .replace(/(^|[\s(])(?:6|ఆరు)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1ఆరుగురు')
+            .replace(/(^|[\s(])(?:7|ఏడు)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1ఏడుగురు')
+            .replace(/(^|[\s(])(ఇద్దరు|ముగ్గురు|నలుగురు|ఐదుగురు|ఆరుగురు|ఏడుగురు)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1$2')
+            .replace(/(^|[\s(])(మంది)\s+మంది(?=\s|[.,!?:)]|$)/g, '$1$2')
+            .replace(/\s{2,}/g, ' ')
+            .trim();
+    }
     function getBusinessOwnershipTe(item) {
         if (!item || item.donorType !== 'business') return '';
         const stripSri = (t) => String(t || '').trim().replace(/^(శ్రీమతి|శ్రీ)\s+/, '');
         if (item.ownershipType === 'partners') {
             const cnt = Math.max(2, Number(item.partnerCount) || 2);
+            const cntWord = peopleCountToTeluguWords(cnt);
             const names = stripSri(item.partnerNames || item.name);
-            return names ? `భాగస్వాములు (${cnt} మంది: ${names} గార్లు)` : `భాగస్వాములు (${cnt} మంది)`;
+            return names ? `భాగస్వాములు (${cntWord}: ${names} గార్లు)` : `భాగస్వాములు (${cntWord})`;
         }
         const owner = stripSri(item.name);
         return owner ? `ప్రొప్రైటర్ ${owner} గారు` : 'ప్రొప్రైటర్ గారు';
@@ -5140,12 +5171,12 @@
         const deityName = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
         const isGrpItem = safeItem.donorType === 'group';
         const grpMembersArr = isGrpItem ? getGroupMembersList(safeItem) : [];
-        const grpCountVal = String(grpMembersArr.length || 0);
+        const grpCountVal = peopleCountToTeluguWords(grpMembersArr.length || 0);
         const grpListVal = isGrpItem ? getGroupMembersSpokenTe(safeItem) : personDescr;
         const grpBlessing = options.skipBlessingToken ? '' : getGroupPluralBlessingTe();
         const blessing = options.skipBlessingToken ? '' : (isGrpItem ? grpBlessing : getBlessingSentenceTe());
-        const countVal = String(options.count || (typeof batchBlessingSize !== 'undefined' ? batchBlessingSize : 5));
-        return String(templateStr || DEFAULT_ANNOUNCEMENT_TEMPLATES.PRIEST)
+        const countVal = peopleCountToTeluguWords(options.count || (typeof batchBlessingSize !== 'undefined' ? batchBlessingSize : 5));
+        const outStr = String(templateStr || DEFAULT_ANNOUNCEMENT_TEMPLATES.PRIEST)
             .replaceAll('{VILLAGE}', villageText)
             .replaceAll('{PERSON}', personDescr)
             .replaceAll('{NAME}', String(safeItem.name || ''))
@@ -5155,9 +5186,11 @@
             .replaceAll('{BLESSING}', blessing)
             .replaceAll('{GROUP_BLESSING_PLURAL}', grpBlessing)
             .replaceAll('{MEMBERS_LIST}', grpListVal)
+            .replaceAll('{MEMBER_COUNT} మంది', grpCountVal)
             .replaceAll('{MEMBER_COUNT}', grpCountVal)
             .replaceAll('{EVENT}', String(eventTitle || ''))
             .replaceAll('{SUBTITLE}', String(eventSubtitle || ''))
+            .replaceAll('{COUNT} మంది', countVal)
             .replaceAll('{COUNT}', countVal)
             .replaceAll('{QTY_ITEM}', qtyItemVal)
             .replaceAll('{QTY}', qtyVal)
@@ -5169,6 +5202,7 @@
             .replace(/\s+([.,])/g, '$1')
             .replace(/\s{2,}/g, ' ')
             .trim();
+        return normalizeSpokenPeopleCountsTe(outStr);
     }
 
     function renderSettingsAllFormatsList() {
@@ -6298,6 +6332,20 @@
                 invalidateVoiceCacheAndRefreshPlayer(true);
             }
         }
+        // One-time v3.8.1 upgrade: natural Telugu people counts (ఇద్దరు/ముగ్గురు/నలుగురు/ఐదుగురు/ఆరుగురు/ఏడుగురు)
+        if (!localStorage.getItem('chandalu_people_words_v381')) {
+            localStorage.setItem('chandalu_people_words_v381', '1');
+            let pUpg = false;
+            ['GROUP_BLESSING', 'GROUP_ANNADANAM_ITEM', 'GROUP_ANNADANAM_CASH'].forEach(k => {
+                if (announcementTemplates[k] && (announcementTemplates[k].includes('{COUNT} మంది') || announcementTemplates[k].includes('{MEMBER_COUNT} మంది'))) {
+                    announcementTemplates[k] = announcementTemplates[k].replaceAll('{COUNT} మంది', '{COUNT}').replaceAll('{MEMBER_COUNT} మంది', '{MEMBER_COUNT}');
+                    pUpg = true;
+                }
+            });
+            if (pUpg) {
+                try { localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates)); } catch (_) {}
+            }
+        }
         // Strictly ensure Male (Mohan) default across boots unless user explicitly selected Female
         if (localStorage.getItem('chandalu_voice_gender_user_set') !== '1' || localStorage.getItem('chandalu_voice_gender') !== 'female') {
             preferredVoiceGender = 'male';
@@ -7160,7 +7208,7 @@
                 } else if (newEntry.annadanamPurpose) {
                     confTmpl = (announcementTemplates && announcementTemplates.GROUP_ANNADANAM_CASH) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_CASH;
                 } else {
-                    confTmpl = 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}';
+                    confTmpl = 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}';
                 }
             } else if (newEntry.mode === 'Item') {
                 confTmpl = (announcementTemplates && announcementTemplates.ANNADANAM_FULL) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_FULL;
@@ -7583,7 +7631,7 @@
         } else if (purp) {
             tmpl = (announcementTemplates && announcementTemplates.GROUP_ANNADANAM_CASH) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_CASH;
         } else {
-            tmpl = 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}';
+            tmpl = 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}';
         }
         pv.style.display = 'block';
         pv.innerText = '🔊 ఇలా చదువుతుంది: "' + renderAnnouncementFromTemplate(tmpl, sample, { skipBlessingToken: true }).replace(/\.$/, '') + '"';
@@ -9238,7 +9286,7 @@
                 const gCashTmpl = announcementTemplates.GROUP_ANNADANAM_CASH || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_CASH;
                 return renderAnnouncementFromTemplate(gCashTmpl, item);
             }
-            return renderAnnouncementFromTemplate('ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}', item);
+            return renderAnnouncementFromTemplate('ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}', item);
         }
         if (item.mode === 'Item') {
             const aTmpl = announcementTemplates.ANNADANAM_FULL || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_FULL;
@@ -9895,14 +9943,17 @@
 
     function getGroupBlessingSentenceTe(count) {
         const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
+        const cntWord = peopleCountToTeluguWords(count || 1);
         const tmpl = (announcementTemplates && announcementTemplates.GROUP_BLESSING) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_BLESSING;
-        return String(tmpl)
-            .replaceAll('{COUNT}', String(count || 1))
+        const raw = String(tmpl)
+            .replaceAll('{COUNT} మంది', cntWord)
+            .replaceAll('{COUNT}', cntWord)
             .replaceAll('{DEITY}', d)
             .replaceAll('{EVENT}', String(eventTitle || ''))
             .replaceAll('{SUBTITLE}', String(eventSubtitle || ''))
             .replace(/\s{2,}/g, ' ')
             .trim();
+        return normalizeSpokenPeopleCountsTe(raw);
     }
 
     function buildDonorOnlyAnnouncementText(item) {
@@ -9912,12 +9963,12 @@
         }
         if (item.donorType === 'group') {
             if (item.mode === 'Item') {
-                return renderAnnouncementFromTemplate('అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
+                return renderAnnouncementFromTemplate('అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
             }
             if (item.annadanamPurpose && String(item.annadanamPurpose).trim()) {
-                return renderAnnouncementFromTemplate('అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
+                return renderAnnouncementFromTemplate('అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
             }
-            return renderAnnouncementFromTemplate('{AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
+            return renderAnnouncementFromTemplate('{AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
         }
         if (item.mode === 'Item') {
             const aShort = (announcementTemplates && announcementTemplates.ANNADANAM_SHORT) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_SHORT;

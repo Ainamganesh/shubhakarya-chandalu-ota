@@ -1619,9 +1619,9 @@
             border: none;
             background: transparent;
             color: #475569;
-            font-size: 0.65rem;
+            font-size: 0.61rem;
             font-weight: 800;
-            padding: 2px 7px;
+            padding: 2px 6px;
             border-radius: 999px;
             cursor: pointer;
             white-space: nowrap;
@@ -1629,6 +1629,146 @@
         .donor-type-btn.active {
             background: linear-gradient(135deg, #5c1d0c 0%, #991b1b 100%);
             color: #fef3c7;
+        }
+        .grp-block {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+            border: 1px solid #10b981;
+            border-radius: 11px;
+            padding: 7px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .grp-notice {
+            font-size: 0.64rem;
+            color: #065f46;
+            background: #d1fae5;
+            border-radius: 7px;
+            padding: 3px 7px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        .grp-member-row {
+            background: #ffffff;
+            border: 1px solid #a7f3d0;
+            border-radius: 9px;
+            padding: 5px 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .grp-m-line1 {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .grp-m-idx {
+            width: 18px;
+            height: 18px;
+            border-radius: 999px;
+            background: #047857;
+            color: #ecfdf5;
+            font-size: 0.62rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .grp-m-input {
+            flex: 1;
+            min-width: 0;
+            height: 30px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 0 7px;
+            font-size: 0.76rem;
+            font-family: inherit;
+            background: #fff;
+            color: #0f172a;
+        }
+        .grp-m-line2 {
+            display: grid;
+            grid-template-columns: 1.35fr 0.85fr 0.78fr;
+            gap: 4px;
+        }
+        .grp-m-line2.no-share {
+            grid-template-columns: 1.45fr 0.9fr;
+        }
+        .grp-m-select {
+            height: 29px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 0 3px;
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #0f172a;
+            background: #f8fafc;
+        }
+        .grp-m-del {
+            width: 24px;
+            height: 24px;
+            border-radius: 7px;
+            border: 1px solid #fecaca;
+            background: #fef2f2;
+            color: #b91c1c;
+            font-size: 0.78rem;
+            font-weight: 900;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+            padding: 0;
+        }
+        .grp-actions-row {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .grp-action-btn {
+            flex: 1;
+            min-width: 112px;
+            border: 1px solid #059669;
+            background: #ecfdf5;
+            color: #065f46;
+            border-radius: 8px;
+            padding: 5px 7px;
+            font-size: 0.69rem;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+        }
+        .grp-action-btn.split {
+            background: #fffbeb;
+            border-color: #d97706;
+            color: #92400e;
+        }
+        .grp-summary-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.67rem;
+            font-weight: 800;
+            color: #065f46;
+            background: #dcfce7;
+            border-radius: 7px;
+            padding: 4px 7px;
+        }
+        .grp-summary-strip.warn {
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .grp-badge {
+            font-size: 0.56rem;
+            font-weight: 900;
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #34d399;
+            border-radius: 6px;
+            padding: 0 4px;
+            white-space: nowrap;
         }
         .biz-block {
             background: linear-gradient(135deg, #fffdf5 0%, #fef9e7 100%);
@@ -2268,12 +2408,13 @@
                     </div>
                 </div>
 
-                <!-- 2. Donor Name + Individual/Business Switch & Male/Female Toggle -->
+                <!-- 2. Donor Name + Individual/Business/Group Switch & Male/Female Toggle -->
                 <div class="input-group" id="individualNameGroup">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:2px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:3px; margin-bottom:2px; flex-wrap:wrap;">
                         <div class="donor-type-pill-group" role="group" aria-label="Donor Type">
                             <button type="button" id="dtIndividualBtn" class="donor-type-btn active" onclick="setDonorType('individual')">👤 వ్యక్తి</button>
                             <button type="button" id="dtBusinessBtn" class="donor-type-btn" onclick="setDonorType('business')">🏪 వ్యాపారం</button>
+                            <button type="button" id="dtGroupBtn" class="donor-type-btn" onclick="setDonorType('group')">👥 గ్రూప్</button>
                         </div>
                         <div class="gender-toggle-group" id="homeGenderWrap" role="group" aria-label="Gender">
                             <button type="button" id="donorGenderMaleBtn" class="gender-btn active" onclick="setDonorGender('male')">👨 మగ</button>
@@ -2290,10 +2431,11 @@
 
                 <!-- 2B. Business Donor Details (Only shown when 🏪 వ్యాపారం selected — zero clutter for normal donors!) -->
                 <div class="biz-block" id="businessDonorGroup" style="display:none;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
                         <div class="donor-type-pill-group">
                             <button type="button" id="bizBackIndBtn" class="donor-type-btn" onclick="setDonorType('individual')">👤 వ్యక్తి</button>
                             <button type="button" class="donor-type-btn active">🏪 వ్యాపారం</button>
+                            <button type="button" class="donor-type-btn" onclick="setDonorType('group')">👥 గ్రూప్</button>
                         </div>
                         <div class="gender-toggle-group">
                             <button type="button" id="ownPropBtn" class="gender-btn active" onclick="setOwnershipType('proprietor')">ప్రొప్రైటర్</button>
@@ -2327,6 +2469,28 @@
                     </div>
                 </div>
 
+                <!-- 2C. Group / Multi-Member Annadanam Sponsorship (1 Receipt, Unlimited Members, Cash/UPI/Item) -->
+                <div class="grp-block" id="groupDonorGroup" style="display:none;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;flex-wrap:wrap;">
+                        <div class="donor-type-pill-group">
+                            <button type="button" id="grpBackIndBtn" class="donor-type-btn" onclick="setDonorType('individual')">👤 వ్యక్తి</button>
+                            <button type="button" id="grpBackBizBtn" class="donor-type-btn" onclick="setDonorType('business')">🏪 వ్యాపారం</button>
+                            <button type="button" class="donor-type-btn active">👥 గ్రూప్</button>
+                        </div>
+                        <span id="grpMemberCountBadge" class="grp-badge" style="font-size:0.64rem;padding:2px 7px;">2 మంది</span>
+                    </div>
+                    <div class="grp-notice">
+                        ఒకే రసీదు (R-XXXX) కింద అందరి పేర్లు &amp; తండ్రి/భర్త పేర్లు నమోదు చేయండి (బియ్యం, సాంబార్, పెరుగు — ఏ ఐటమ్‌కైనా). డబుల్ కౌంట్ ఉండదు.
+                    </div>
+                    <div id="groupMembersEditor" style="display:flex;flex-direction:column;gap:5px;"></div>
+                    <div class="grp-actions-row">
+                        <button type="button" class="grp-action-btn" onclick="addGroupMemberRow('home')">➕ సభ్యుడిని చేర్చు</button>
+                        <button type="button" class="grp-action-btn split" id="btnGrpSplitEqual" onclick="splitGroupAmountEqually('home')">÷ సమానంగా పంచు</button>
+                    </div>
+                    <div id="groupTotalSummary" class="grp-summary-strip" style="display:none;"></div>
+                    <div id="homeGroupVoicePreview" class="anna-live-preview" style="display:none;"></div>
+                </div>
+
                 <!-- 3. Father / Husband / Details -->
                 <div class="input-group" id="individualFatherGroup">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
@@ -2348,7 +2512,7 @@
                     <div class="input-group">
                         <label data-i18n="villageLabel">📍 ఊరు (Village)</label>
                         <div class="input-wrapper">
-                            <input type="text" id="villageInput" placeholder="లింగారాయుడు గూడెం" value="లింగారాయుడు గూడెం">
+                            <input type="text" id="villageInput" placeholder="లింగారాయుడు గూడెం" value="లింగారాయుడు గూడెం" oninput="if(typeof updateHomeGroupPreview==='function') updateHomeGroupPreview()">
                             <button class="mic-field-btn" type="button" onclick="triggerFieldVoice('villageInput', this)">🎤</button>
                         </div>
                     </div>
@@ -2365,7 +2529,7 @@
                 <div class="input-group" id="amountGroup">
                     <label data-i18n="amountLabel">💰 చందా మొత్తం (₹) *</label>
                     <div class="input-wrapper">
-                        <input type="number" id="amountInput" placeholder="₹ 500" onkeydown="if(event.key==='Enter') addEntry()">
+                        <input type="number" id="amountInput" placeholder="₹ 500" oninput="if(typeof updateHomeGroupSummary==='function') updateHomeGroupSummary()" onkeydown="if(event.key==='Enter') addEntry()">
                         <button class="mic-field-btn" type="button" onclick="triggerFieldVoice('amountInput', this)">🎤</button>
                     </div>
                 </div>
@@ -2671,6 +2835,14 @@
             <div id="businessSummaryBox" style="margin-top:5px;"></div>
         </div>
 
+        <div class="card" id="groupSummaryCard" style="margin-bottom:9px;background:linear-gradient(180deg,#f0fdfa 0%,#ecfdf5 100%);border-color:#6ee7b7;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <div class="settings-section-title" style="margin:0;color:#065f46;font-size:0.8rem;">👥 గ్రూప్ & అన్నసమారాధన సభ్యులు</div>
+                <span id="groupCountBadge" style="font-size:0.64rem;font-weight:800;padding:2px 8px;border-radius:10px;background:#d1fae5;color:#065f46;border:1px solid #34d399;">0 గ్రూపులు</span>
+            </div>
+            <div id="groupSummaryBox" style="margin-top:5px;"></div>
+        </div>
+
         <div class="card" id="annadanamSummaryCard" style="margin-bottom:9px;background:linear-gradient(180deg,#FFFDF7 0%,#FFF7E6 100%);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <div class="settings-section-title" style="margin:0;color:#92400E;">🍛 అన్నదాన సామగ్రి & వస్తువుల లెక్క</div>
@@ -2776,7 +2948,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.5.3</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.6.0</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -2851,9 +3023,9 @@
                 <div class="st-acc-icon">✏️</div>
                 <div class="st-acc-meta">
                     <div class="st-acc-title">అన్ని ఫార్మాట్లు (చిన్నవి & పెద్దవి)</div>
-                    <div class="st-acc-sub">15 ఫార్మాట్లు • అన్నదానం, వ్యాపారం, గ్రూప్ ప్లే, WhatsApp</div>
+                    <div class="st-acc-sub">17 ఫార్మాట్లు • గ్రూప్, అన్నదానం, వ్యాపారం, WhatsApp</div>
                 </div>
-                <span style="font-size:0.64rem;font-weight:900;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;">15</span>
+                <span style="font-size:0.64rem;font-weight:900;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;">17</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3022,7 +3194,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.5.3</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.6.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3250,7 +3422,7 @@
             <label data-i18n="villageLabel">📍 ఊరు (Village)</label>
             <input type="text" id="editVillage">
         </div>
-        <div class="input-group">
+        <div class="input-group" id="editSingleNameGroup">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
                 <label data-i18n="nameLabel" style="margin-bottom:0;">👤 దాత పేరు *</label>
                 <div class="gender-toggle-group">
@@ -3261,7 +3433,7 @@
             <input type="text" id="editName" required>
             <input type="hidden" id="editGenderInput" value="male">
         </div>
-        <div class="input-group">
+        <div class="input-group" id="editSingleFatherGroup">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
                 <label id="editFatherLabel" data-i18n="fatherLabel" style="margin-bottom:0;">👨 తండ్రి పేరు (Father Name)</label>
                 <div style="display:flex; gap:4px;">
@@ -3271,6 +3443,18 @@
             </div>
             <input type="text" id="editFather">
             <input type="hidden" id="editRelationType" value="father">
+        </div>
+        <div class="grp-block" id="editGroupMembersWrap" style="display:none;margin-bottom:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span style="font-size:0.74rem;font-weight:900;color:#065f46;">👥 గ్రూప్ సభ్యుల సవరణ</span>
+                <span id="editGrpCountBadge" class="grp-badge">0 మంది</span>
+            </div>
+            <div id="editGroupMembersEditor" style="display:flex;flex-direction:column;gap:5px;"></div>
+            <div class="grp-actions-row">
+                <button type="button" class="grp-action-btn" onclick="addGroupMemberRow('edit')">➕ సభ్యుడిని చేర్చు</button>
+                <button type="button" class="grp-action-btn split" id="btnEditGrpSplitEqual" onclick="splitGroupAmountEqually('edit')">÷ సమానంగా పంచు</button>
+            </div>
+            <div id="editGroupTotalSummary" class="grp-summary-strip" style="display:none;"></div>
         </div>
         <div class="input-group">
             <label data-i18n="phoneLabel">📱 ఫోన్ నంబర్</label>
@@ -3424,6 +3608,8 @@
                     <option value="ENTRY_CONFIRM">✅ కొత్త ఎంట్రీ సేవ్ కన్ఫర్మేషన్</option>
                     <option value="CUSTOM">✏️ కస్టమ్ టెంప్లేట్ (Custom)</option>
                     <option value="BUSINESS_DONOR">🏪 వ్యాపారస్తుడు / పార్ట్‌నర్స్</option>
+                    <option value="GROUP_ANNADANAM_ITEM">👥 గ్రూప్ అన్నదాన సామగ్రి (Item)</option>
+                    <option value="GROUP_ANNADANAM_CASH">👥 గ్రూప్ అన్నదానం నగదు/UPI</option>
                     <option value="WHATSAPP_THANKS">💬 WhatsApp ధన్యవాద మెసేజ్</option>
                 </optgroup>
             </select>
@@ -3448,6 +3634,9 @@
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{ACTION_PART}')">{ACTION_PART}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{BIZ_NAME}')">{BIZ_NAME}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{OWNERSHIP}')">{OWNERSHIP}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{MEMBERS_LIST}')">{MEMBERS_LIST}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{MEMBER_COUNT}')">{MEMBER_COUNT}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{GROUP_BLESSING_PLURAL}')">{GROUP_BLESSING_PLURAL}</button>
             </div>
         </div>
         <div class="input-group">
@@ -3577,7 +3766,19 @@
             phone: String(item.phone || '').trim(),
             mode: mode,
             receiptNo: item.receiptNo ? String(item.receiptNo).trim() : '',
-            donorType: item.donorType === 'business' ? 'business' : 'individual',
+            donorType: item.donorType === 'business' ? 'business' : (item.donorType === 'group' ? 'group' : 'individual'),
+            groupMembers: (item.donorType === 'group' && Array.isArray(item.groupMembers))
+                ? item.groupMembers
+                    .map(m => {
+                        if (!m || typeof m !== 'object') return null;
+                        const mn = String(m.name || '').trim();
+                        if (!mn) return null;
+                        const mr = m.rel === 'daughter' ? 'daughter' : (m.rel === 'wife' ? 'wife' : 'son');
+                        const ms = (mode === 'Item') ? 0 : Math.max(0, Math.round(Number(m.share) || 0));
+                        return { name: mn, father: String(m.father || '').trim(), rel: mr, share: ms };
+                    })
+                    .filter(Boolean)
+                : [],
             businessName: String(item.businessName || '').trim(),
             ownershipType: item.ownershipType === 'partners' ? 'partners' : 'proprietor',
             partnerCount: item.ownershipType === 'partners' ? Math.max(2, Math.round(Number(item.partnerCount) || 2)) : 1,
@@ -3974,8 +4175,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.5.3';
-    const BUILTIN_WEB_VERSION_CODE = 24;
+    const BUILTIN_WEB_VERSION = '3.6.0';
+    const BUILTIN_WEB_VERSION_CODE = 25;
     let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
     function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
         if (bumpFormatTs) {
@@ -4549,6 +4750,8 @@
         ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
         CUSTOM: 'భక్తులు {VILLAGE}{PERSON}, {AMOUNT} సమర్పించారు. {BLESSING}',
         BUSINESS_DONOR: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{BIZ_NAME} {OWNERSHIP}, {AMOUNT} సమర్పించారు. {BLESSING}',
+        GROUP_ANNADANAM_ITEM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}',
+        GROUP_ANNADANAM_CASH: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}',
         WHATSAPP_THANKS: 'నమస్కారం {NAME} గారు, "{EVENT}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక {AMOUNT} నమోదు చేయబడింది. {BLESSING} - {SUBTITLE}'
     };
     const FORMAT_CATALOG = [
@@ -4566,6 +4769,8 @@
         { key: 'ENTRY_CONFIRM', group: 'long', title: '✅ కొత్త ఎంట్రీ కన్ఫర్మేషన్' },
         { key: 'CUSTOM', group: 'long', title: '✏️ కస్టమ్ టెంప్లేట్' },
         { key: 'BUSINESS_DONOR', group: 'long', title: '🏪 వ్యాపారస్తుడు / పార్ట్‌నర్స్' },
+        { key: 'GROUP_ANNADANAM_ITEM', group: 'long', title: '👥 గ్రూప్ అన్నదాన సామగ్రి (Item)' },
+        { key: 'GROUP_ANNADANAM_CASH', group: 'long', title: '👥 గ్రూప్ అన్నదానం నగదు/UPI' },
         { key: 'WHATSAPP_THANKS', group: 'long', title: '💬 WhatsApp ధన్యవాదాలు' }
     ];
 
@@ -4601,8 +4806,50 @@
         const owner = stripSri(item.name);
         return owner ? `ప్రొప్రైటర్ ${owner} గారు` : 'ప్రొప్రైటర్ గారు';
     }
+    function getGroupPluralBlessingTe() {
+        const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
+        return `ఈ ${d} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాలను చల్లగా చూడాలని కోరుకుంటున్నాము.`;
+    }
+    function getGroupMembersList(item) {
+        if (!item || !Array.isArray(item.groupMembers)) return [];
+        return item.groupMembers.filter(m => m && String(m.name || '').trim());
+    }
+    function formatGroupShortDisplayName(members, fallbackName) {
+        const valid = (Array.isArray(members) ? members : []).filter(m => m && String(m.name || '').trim()).map(m => String(m.name).trim().replace(/^(శ్రీమతి|శ్రీ)\s+/, ''));
+        if (valid.length === 0) return String(fallbackName || 'గ్రూప్ దాతలు');
+        if (valid.length === 1) return valid[0];
+        if (valid.length === 2) return `${valid[0]}, ${valid[1]}`;
+        return `${valid[0]}, ${valid[1]} +${valid.length - 2}`;
+    }
+    function getGroupRelWordTe(rel) {
+        if (rel === 'wife') return 'సతీమణి';
+        if (rel === 'daughter') return 'కుమార్తె';
+        return 'కుమారుడు';
+    }
+    function getGroupMembersSpokenTe(item) {
+        const list = getGroupMembersList(item);
+        const stripSri = (t) => String(t || '').trim().replace(/^(శ్రీమతి|శ్రీ)\s+/, '');
+        if (list.length === 0) {
+            return stripSri(item && item.name) ? `${stripSri(item.name)} గారు` : 'దాతలు';
+        }
+        const villageRaw = (item && item.village && item.village !== '-') ? String(item.village).trim() : '';
+        const isOutsideVillage = Boolean(villageRaw && !isHomeVillageName(villageRaw));
+        const formatted = list.map(m => {
+            const mn = stripSri(m.name);
+            const mf = stripSri(m.father);
+            if (!isOutsideVillage && mf) {
+                return `${mn} గారు, ${mf} గారి ${getGroupRelWordTe(m.rel)}`;
+            }
+            return `${mn} గారు`;
+        });
+        if (formatted.length === 1) return formatted[0];
+        return formatted.slice(0, -1).join(', ') + ' మరియు ' + formatted[formatted.length - 1];
+    }
     function getDonorPersonDescriptionTe(item) {
         if (!item) return '';
+        if (item.donorType === 'group') {
+            return getGroupMembersSpokenTe(item);
+        }
         if (item.donorType === 'business') {
             const bName = String(item.businessName || item.name || '').trim();
             return `${bName} ${getBusinessOwnershipTe(item)}`.replace(/\s{2,}/g, ' ').trim();
@@ -4713,7 +4960,12 @@
             ? formatItemSpokenTe(safeItem)
             : (options.rawAmount ? `రూ. ${Number(safeItem.amount || 0).toLocaleString('en-IN')}` : numberToTeluguWords(safeItem.amount));
         const deityName = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
-        const blessing = options.skipBlessingToken ? '' : getBlessingSentenceTe();
+        const isGrpItem = safeItem.donorType === 'group';
+        const grpMembersArr = isGrpItem ? getGroupMembersList(safeItem) : [];
+        const grpCountVal = String(grpMembersArr.length || 0);
+        const grpListVal = isGrpItem ? getGroupMembersSpokenTe(safeItem) : personDescr;
+        const grpBlessing = options.skipBlessingToken ? '' : getGroupPluralBlessingTe();
+        const blessing = options.skipBlessingToken ? '' : (isGrpItem ? grpBlessing : getBlessingSentenceTe());
         const countVal = String(options.count || (typeof batchBlessingSize !== 'undefined' ? batchBlessingSize : 5));
         return String(templateStr || DEFAULT_ANNOUNCEMENT_TEMPLATES.PRIEST)
             .replaceAll('{VILLAGE}', villageText)
@@ -4723,6 +4975,9 @@
             .replaceAll('{AMOUNT}', amtWords)
             .replaceAll('{DEITY}', deityName)
             .replaceAll('{BLESSING}', blessing)
+            .replaceAll('{GROUP_BLESSING_PLURAL}', grpBlessing)
+            .replaceAll('{MEMBERS_LIST}', grpListVal)
+            .replaceAll('{MEMBER_COUNT}', grpCountVal)
             .replaceAll('{EVENT}', String(eventTitle || ''))
             .replaceAll('{SUBTITLE}', String(eventSubtitle || ''))
             .replaceAll('{COUNT}', countVal)
@@ -4762,7 +5017,7 @@
             longItems.map(makeRow).join('');
     }
     function resetAllFormatTemplates() {
-        if (!confirm('అన్ని 15 ఫార్మాట్లను తిరిగి డిఫాల్ట్‌కి మార్చాలా? పాత దాతలందరికీ కొత్త డిఫాల్ట్ AI వాయిస్ వర్తిస్తుంది.')) return;
+        if (!confirm('అన్ని 17 ఫార్మాట్లను తిరిగి డిఫాల్ట్‌కి మార్చాలా? పాత దాతలందరికీ కొత్త డిఫాల్ట్ AI వాయిస్ వర్తిస్తుంది.')) return;
         announcementTemplates = { ...DEFAULT_ANNOUNCEMENT_TEMPLATES };
         localStorage.setItem('chandalu_announcement_templates', JSON.stringify(announcementTemplates));
         let clearedCustom = 0;
@@ -4771,7 +5026,7 @@
         markKvUpdated('announcementTemplates');
         invalidateVoiceCacheAndRefreshPlayer(true);
         renderSettingsAllFormatsList();
-        appendAuditLog('FMT_RESET_ALL', `Reset all 15 formats (cleared ${clearedCustom} overrides, Option B AI auto)`);
+        appendAuditLog('FMT_RESET_ALL', `Reset all 17 formats (cleared ${clearedCustom} overrides, Option B AI auto)`);
         showToast('↩️ అన్ని ఫార్మాట్లు డిఫాల్ట్‌కి మారాయి — కొత్త AI వాయిస్ సిద్ధం!', 'info');
     }
     function openFormatEditorModal(optKey) {
@@ -4819,6 +5074,30 @@
         if (key === 'ANNADANAM_CASH') {
             if (base.mode !== 'Item' && base.annadanamPurpose) return base;
             return { ...base, mode: 'Cash', amount: base.amount > 0 ? base.amount : 2000, annadanamPurpose: 'సాంబార్' };
+        }
+        if (key === 'GROUP_ANNADANAM_ITEM') {
+            if (base.donorType === 'group' && base.mode === 'Item') return base;
+            return {
+                donorType: 'group', mode: 'Item', village: homeVillage || 'లింగారాయుడు గూడెం',
+                itemDetails: 'సాంబార్', itemQty: '', itemGiveVerb: 'vesukuntunnaru',
+                groupMembers: [
+                    { name: 'రామారావు', father: 'వెంకట్రావు', rel: 'son', share: 0 },
+                    { name: 'సురేష్', father: 'నరసయ్య', rel: 'son', share: 0 },
+                    { name: 'లక్ష్మి', father: 'శ్రీను', rel: 'wife', share: 0 }
+                ]
+            };
+        }
+        if (key === 'GROUP_ANNADANAM_CASH') {
+            if (base.donorType === 'group' && base.mode !== 'Item') return base;
+            return {
+                donorType: 'group', mode: 'Cash', amount: 6000, village: homeVillage || 'లింగారాయుడు గూడెం',
+                annadanamPurpose: 'బియ్యం',
+                groupMembers: [
+                    { name: 'రామారావు', father: 'వెంకట్రావు', rel: 'son', share: 2000 },
+                    { name: 'సురేష్', father: 'నరసయ్య', rel: 'son', share: 2000 },
+                    { name: 'ప్రసాద్', father: 'కృష్ణారావు', rel: 'son', share: 2000 }
+                ]
+            };
         }
         return base;
     }
@@ -5289,6 +5568,7 @@
             document.getElementById('navBtnReports').classList.add('active');
             renderReportsBalanceCard();
             renderBusinessSummary();
+            renderGroupSummary();
             renderAnnadanamItemsSummary();
             renderVillageSummary();
         } else if (tab === 'settings') {
@@ -5325,6 +5605,8 @@
             itemGroup.style.display = 'none';
         }
         if (typeof updateHomeAnnadanamPreview === 'function') updateHomeAnnadanamPreview();
+        if (typeof renderGroupMembersEditor === 'function') renderGroupMembersEditor('home');
+        if (typeof updateHomeGroupSummary === 'function') updateHomeGroupSummary();
     }
 
     function onEditModeChange() {
@@ -5341,6 +5623,10 @@
             amountGroup.style.display = 'flex';
             itemGroup.style.display = 'none';
             if (annaPurposeGrp) annaPurposeGrp.style.display = 'block';
+        }
+        if (typeof _editingGroupActive !== 'undefined' && _editingGroupActive && typeof renderGroupMembersEditor === 'function') {
+            renderGroupMembersEditor('edit');
+            updateGroupSummaryFor('edit');
         }
     }
 
@@ -5457,6 +5743,7 @@
         renderExpenseBook();
         renderReportsBalanceCard();
         renderBusinessSummary();
+        renderGroupSummary();
         renderAnnadanamItemsSummary();
         renderVillageSummary();
         renderTrashBin();
@@ -5495,6 +5782,7 @@
         renderExpenseBook();
         renderReportsBalanceCard();
         renderBusinessSummary();
+        renderGroupSummary();
         renderAnnadanamItemsSummary();
         renderVillageSummary();
         updateNavBadge();
@@ -6075,7 +6363,8 @@
     function addEntry() {
         const date = document.getElementById('dateInput').value;
         const village = document.getElementById('villageInput').value.trim();
-        const donorType = (document.getElementById('donorTypeInput') && document.getElementById('donorTypeInput').value === 'business') ? 'business' : 'individual';
+        const rawDonorType = document.getElementById('donorTypeInput') ? document.getElementById('donorTypeInput').value : 'individual';
+        const donorType = rawDonorType === 'business' ? 'business' : (rawDonorType === 'group' ? 'group' : 'individual');
         const businessName = (document.getElementById('bizNameInput') ? document.getElementById('bizNameInput').value.trim() : '');
         const ownershipType = (document.getElementById('ownershipTypeInput') && document.getElementById('ownershipTypeInput').value === 'partners') ? 'partners' : 'proprietor';
         const partnerCount = ownershipType === 'partners' ? Math.max(2, Math.round(Number(document.getElementById('bizPartnerCountInput').value) || 2)) : 1;
@@ -6083,10 +6372,6 @@
         const partnerShare = (ownershipType === 'partners' && partnerShareRaw > 0) ? Math.round(partnerShareRaw) : 0;
         const partnerNames = (document.getElementById('bizPartnersInput') ? document.getElementById('bizPartnersInput').value.trim() : '');
         const ownerName = (document.getElementById('bizOwnerInput') ? document.getElementById('bizOwnerInput').value.trim() : '');
-        const name = donorType === 'business'
-            ? (ownershipType === 'partners' ? (partnerNames || businessName) : (ownerName || businessName))
-            : document.getElementById('nameInput').value.trim();
-        const father = donorType === 'business' ? '' : document.getElementById('fatherInput').value.trim();
         const phone = document.getElementById('phoneInput').value.trim();
         const mode = document.getElementById('modeInput').value;
         let amount = Math.round(Number(document.getElementById('amountInput').value) || 0);
@@ -6097,6 +6382,38 @@
         const itemGiveVerb = (document.getElementById('itemGiveVerbInput') && document.getElementById('itemGiveVerbInput').value === 'pettistunnaru') ? 'pettistunnaru' : 'vesukuntunnaru';
         const annadanamPurpose = (mode !== 'Item' && document.getElementById('annadanamPurposeInput')) ? document.getElementById('annadanamPurposeInput').value.trim() : '';
         const gender = (document.getElementById('donorGenderInput') ? document.getElementById('donorGenderInput').value : 'male') === 'female' ? 'female' : 'male';
+
+        const cleanedGroupMembers = donorType === 'group'
+            ? _homeGroupDraft
+                .map(m => ({
+                    name: String(m.name || '').trim(),
+                    father: String(m.father || '').trim(),
+                    rel: m.rel === 'daughter' ? 'daughter' : (m.rel === 'wife' ? 'wife' : 'son'),
+                    share: mode === 'Item' ? 0 : Math.max(0, Math.round(Number(m.share) || 0))
+                }))
+                .filter(m => m.name)
+            : [];
+        if (donorType === 'group' && cleanedGroupMembers.length < 2) {
+            showToast('గ్రూప్ విరాళంలో కనీసం ఇద్దరి (2) పేర్లు నమోదు చేయండి.', 'warning');
+            return;
+        }
+        if (donorType === 'group' && mode !== 'Item') {
+            const shareSum = cleanedGroupMembers.reduce((s, m) => s + m.share, 0);
+            if (shareSum > 0) {
+                if (!amount || amount <= 0) {
+                    amount = shareSum;
+                } else if (shareSum !== amount) {
+                    showToast(`సభ్యుల వాటాల మొత్తం (₹${shareSum.toLocaleString('en-IN')}) మరియు చందా మొత్తం (₹${amount.toLocaleString('en-IN')}) సరిపోలట్లేదు!`, 'warning', 3600);
+                    return;
+                }
+            }
+        }
+        const name = donorType === 'group'
+            ? formatGroupShortDisplayName(cleanedGroupMembers, 'గ్రూప్ దాతలు')
+            : (donorType === 'business'
+                ? (ownershipType === 'partners' ? (partnerNames || businessName) : (ownerName || businessName))
+                : document.getElementById('nameInput').value.trim());
+        const father = (donorType === 'business' || donorType === 'group') ? '' : document.getElementById('fatherInput').value.trim();
 
         if (!date) {
             showToast(currentLang === 'te' ? "దయచేసి తేదీని ఎంచుకోండి." : "Please select a date.", 'warning');
@@ -6136,6 +6453,7 @@
             updatedBy: syncDeviceId,
             receiptNo: receiptNo,
             donorType: donorType,
+            groupMembers: donorType === 'group' ? cleanedGroupMembers : [],
             businessName: donorType === 'business' ? businessName : '',
             ownershipType: donorType === 'business' ? ownershipType : 'proprietor',
             partnerCount: donorType === 'business' ? partnerCount : 1,
@@ -6178,7 +6496,7 @@
         }
 
         entries.push(newEntry);
-        appendAuditLog('DONOR_ADD', `${newEntry.receiptNo} ${donorType === 'business' ? '[BIZ] ' + businessName : newEntry.name}: ${mode === 'Item' ? newEntry.itemDetails : '₹' + newEntry.amount} (${mode})`);
+        appendAuditLog('DONOR_ADD', `${newEntry.receiptNo} ${donorType === 'business' ? '[BIZ] ' + businessName : (donorType === 'group' ? '[GRP:' + cleanedGroupMembers.length + '] ' + newEntry.name : newEntry.name)}: ${mode === 'Item' ? newEntry.itemDetails : '₹' + newEntry.amount} (${mode})`);
         saveToStorage();
 
         // Show recently added snippet preview on Entry tab
@@ -6213,6 +6531,7 @@
         if (document.getElementById('bizPartnersInput')) document.getElementById('bizPartnersInput').value = '';
         if (document.getElementById('bizPartnerCountInput')) document.getElementById('bizPartnerCountInput').value = '2';
         if (document.getElementById('bizPartnerShareInput')) document.getElementById('bizPartnerShareInput').value = '';
+        resetHomeGroupDraft();
         setDonorType('individual');
         setOwnershipType('proprietor');
         setRelationType('father');
@@ -6253,7 +6572,15 @@
         let confirmationSpeech = '';
         if (currentLang === 'te') {
             let confTmpl = '';
-            if (newEntry.mode === 'Item') {
+            if (newEntry.donorType === 'group') {
+                if (newEntry.mode === 'Item') {
+                    confTmpl = (announcementTemplates && announcementTemplates.GROUP_ANNADANAM_ITEM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_ITEM;
+                } else if (newEntry.annadanamPurpose) {
+                    confTmpl = (announcementTemplates && announcementTemplates.GROUP_ANNADANAM_CASH) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_CASH;
+                } else {
+                    confTmpl = 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}';
+                }
+            } else if (newEntry.mode === 'Item') {
                 confTmpl = (announcementTemplates && announcementTemplates.ANNADANAM_FULL) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_FULL;
             } else if (newEntry.annadanamPurpose) {
                 confTmpl = (announcementTemplates && announcementTemplates.ANNADANAM_CASH) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_CASH;
@@ -6407,18 +6734,20 @@
                 itemPv.style.display = 'block';
                 itemPv.innerText = '🔊 ఇలా చదువుతుంది: "' + renderAnnouncementFromTemplate(tmpl, sample, { skipBlessingToken: true }) + '"';
             }
+            if (typeof updateHomeGroupPreview === 'function') updateHomeGroupPreview();
             return;
         }
         if (itemPv) itemPv.style.display = 'none';
         const purp = (document.getElementById('annadanamPurposeInput') && document.getElementById('annadanamPurposeInput').value.trim()) || '';
         const amt = Math.round(Number((document.getElementById('amountInput') && document.getElementById('amountInput').value) || 0)) || 500;
         if (cashPv) {
-            if (!purp) { cashPv.style.display = 'none'; return; }
+            if (!purp) { cashPv.style.display = 'none'; if (typeof updateHomeGroupPreview === 'function') updateHomeGroupPreview(); return; }
             const sample = { name: nm, village: vl, mode: mode, amount: amt, annadanamPurpose: purp };
             const tmpl = (announcementTemplates && announcementTemplates.ANNADANAM_CASH) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_CASH;
             cashPv.style.display = 'block';
             cashPv.innerText = '🔊 ఇలా చదువుతుంది: "' + renderAnnouncementFromTemplate(tmpl, sample, { skipBlessingToken: true }).replace(/\.$/, '') + '"';
         }
+        if (typeof updateHomeGroupPreview === 'function') updateHomeGroupPreview();
     }
     function setQuickSevaItem(itemName, defaultQty) {
         const dEl = document.getElementById('itemDetailsInput');
@@ -6479,20 +6808,228 @@
         updateHomeVoiceUI();
         showToast('🗑️ రికార్డ్ చేసిన వాయిస్ తొలగించబడింది.', 'info');
     }
+    let _homeGroupDraft = [
+        { name: '', father: '', rel: 'son', share: '' },
+        { name: '', father: '', rel: 'son', share: '' }
+    ];
+    let _editGroupDraft = [];
+    let _editingGroupActive = false;
+
+    function getGroupDraftArray(scope) {
+        return scope === 'edit' ? _editGroupDraft : _homeGroupDraft;
+    }
+    function getGroupModeFor(scope) {
+        const el = document.getElementById(scope === 'edit' ? 'editMode' : 'modeInput');
+        return el ? el.value : 'Cash';
+    }
+    function resetHomeGroupDraft() {
+        _homeGroupDraft = [
+            { name: '', father: '', rel: 'son', share: '' },
+            { name: '', father: '', rel: 'son', share: '' }
+        ];
+        renderGroupMembersEditor('home');
+        updateGroupSummaryFor('home');
+        updateHomeGroupPreview();
+    }
+    function addGroupMemberRow(scope) {
+        const arr = getGroupDraftArray(scope);
+        arr.push({ name: '', father: '', rel: 'son', share: '' });
+        renderGroupMembersEditor(scope);
+        updateGroupSummaryFor(scope);
+        if (scope !== 'edit') updateHomeGroupPreview();
+    }
+    function removeGroupMemberRow(scope, idx) {
+        const arr = getGroupDraftArray(scope);
+        if (arr.length <= 2) {
+            showToast('గ్రూప్‌లో కనీసం ఇద్దరు సభ్యులు ఉండాలి.', 'warning', 1800);
+            return;
+        }
+        arr.splice(idx, 1);
+        renderGroupMembersEditor(scope);
+        updateGroupSummaryFor(scope);
+        if (scope !== 'edit') updateHomeGroupPreview();
+    }
+    function updateGroupMemberField(scope, idx, field, val) {
+        const arr = getGroupDraftArray(scope);
+        if (!arr[idx]) return;
+        arr[idx][field] = val;
+        if (field === 'share' && scope === 'home' && getGroupModeFor('home') !== 'Item') {
+            const sumShares = arr.reduce((s, m) => s + Math.max(0, Math.round(Number(m.share) || 0)), 0);
+            if (sumShares > 0) {
+                const amtEl = document.getElementById('amountInput');
+                if (amtEl) amtEl.value = sumShares;
+            }
+        }
+        if (field === 'share' && scope === 'edit' && getGroupModeFor('edit') !== 'Item') {
+            const sumShares = arr.reduce((s, m) => s + Math.max(0, Math.round(Number(m.share) || 0)), 0);
+            if (sumShares > 0) {
+                const amtEl = document.getElementById('editAmount');
+                if (amtEl) amtEl.value = sumShares;
+            }
+        }
+        updateGroupSummaryFor(scope);
+        if (scope !== 'edit') updateHomeGroupPreview();
+    }
+    function splitGroupAmountEqually(scope) {
+        const mode = getGroupModeFor(scope);
+        if (mode === 'Item') return;
+        const arr = getGroupDraftArray(scope);
+        const amtEl = document.getElementById(scope === 'edit' ? 'editAmount' : 'amountInput');
+        const total = Math.round(Number(amtEl ? amtEl.value : 0) || 0);
+        if (total <= 0) {
+            showToast('ముందుగా మొత్తం చందా (₹) నమోదు చేయండి.', 'warning', 2000);
+            return;
+        }
+        const activeIdxs = arr.map((m, i) => String(m.name || '').trim() ? i : -1).filter(i => i >= 0);
+        const targetIdxs = activeIdxs.length >= 2 ? activeIdxs : arr.map((_, i) => i);
+        const base = Math.floor(total / targetIdxs.length);
+        let rem = total - (base * targetIdxs.length);
+        arr.forEach(m => { m.share = ''; });
+        targetIdxs.forEach(i => {
+            arr[i].share = base + (rem > 0 ? 1 : 0);
+            if (rem > 0) rem--;
+        });
+        renderGroupMembersEditor(scope);
+        updateGroupSummaryFor(scope);
+        showToast(`÷ ₹${total.toLocaleString('en-IN')} ను ${targetIdxs.length} మందికి సమానంగా పంచాము (Δ ₹0).`, 'success', 2000);
+    }
+    function renderGroupMembersEditor(scope) {
+        const containerId = scope === 'edit' ? 'editGroupMembersEditor' : 'groupMembersEditor';
+        const box = document.getElementById(containerId);
+        if (!box) return;
+        const arr = getGroupDraftArray(scope);
+        const isItem = getGroupModeFor(scope) === 'Item';
+        const splitBtn = document.getElementById(scope === 'edit' ? 'btnEditGrpSplitEqual' : 'btnGrpSplitEqual');
+        if (splitBtn) splitBtn.style.display = isItem ? 'none' : 'inline-flex';
+        const badge = document.getElementById(scope === 'edit' ? 'editGrpCountBadge' : 'grpMemberCountBadge');
+        const filledCount = arr.filter(m => String(m.name || '').trim()).length;
+        if (badge) badge.innerText = `${filledCount || arr.length} మంది`;
+        box.innerHTML = arr.map((m, i) => `
+            <div class="grp-member-row">
+                <div class="grp-m-line1">
+                    <span class="grp-m-idx">${i + 1}</span>
+                    <input type="text" class="grp-m-input" value="${escapeExpHtml(m.name || '')}" placeholder="సభ్యుడి పేరు *" oninput="updateGroupMemberField('${scope}', ${i}, 'name', this.value)">
+                    ${arr.length > 2 ? `<button type="button" class="grp-m-del" title="తొలగించు" onclick="removeGroupMemberRow('${scope}', ${i})">×</button>` : ''}
+                </div>
+                <div class="grp-m-line2${isItem ? ' no-share' : ''}">
+                    <input type="text" class="grp-m-input" value="${escapeExpHtml(m.father || '')}" placeholder="తండ్రి / భర్త పేరు" oninput="updateGroupMemberField('${scope}', ${i}, 'father', this.value)">
+                    <select class="grp-m-select" onchange="updateGroupMemberField('${scope}', ${i}, 'rel', this.value)">
+                        <option value="son"${m.rel === 'son' || !m.rel ? ' selected' : ''}>కుమారుడు</option>
+                        <option value="daughter"${m.rel === 'daughter' ? ' selected' : ''}>కుమార్తె</option>
+                        <option value="wife"${m.rel === 'wife' ? ' selected' : ''}>సతీమణి</option>
+                    </select>
+                    ${isItem ? '' : `<input type="number" min="0" class="grp-m-input" value="${m.share !== '' && Number(m.share) > 0 ? Number(m.share) : ''}" placeholder="₹ వాటా" oninput="updateGroupMemberField('${scope}', ${i}, 'share', this.value)">`}
+                </div>
+            </div>`).join('');
+    }
+    function updateGroupSummaryFor(scope) {
+        const sumEl = document.getElementById(scope === 'edit' ? 'editGroupTotalSummary' : 'groupTotalSummary');
+        const badge = document.getElementById(scope === 'edit' ? 'editGrpCountBadge' : 'grpMemberCountBadge');
+        const arr = getGroupDraftArray(scope);
+        const filled = arr.filter(m => String(m.name || '').trim());
+        if (badge) badge.innerText = `${filled.length || arr.length} మంది`;
+        if (!sumEl) return;
+        const isItem = getGroupModeFor(scope) === 'Item';
+        if (isItem) {
+            sumEl.style.display = 'flex';
+            sumEl.classList.remove('warn');
+            sumEl.innerHTML = `<span>👥 ${filled.length} మంది సభ్యులు</span><span>సామగ్రి (Memo Only • Δ ₹0)</span>`;
+            return;
+        }
+        const shareSum = filled.reduce((s, m) => s + Math.max(0, Math.round(Number(m.share) || 0)), 0);
+        const amtEl = document.getElementById(scope === 'edit' ? 'editAmount' : 'amountInput');
+        const total = Math.round(Number(amtEl ? amtEl.value : 0) || 0);
+        if (filled.length === 0 && shareSum === 0 && total === 0) {
+            sumEl.style.display = 'none';
+            return;
+        }
+        sumEl.style.display = 'flex';
+        if (shareSum > 0 && total > 0 && shareSum !== total) {
+            sumEl.classList.add('warn');
+            sumEl.innerHTML = `<span>⚠️ వాటాలు: ₹${shareSum.toLocaleString('en-IN')}</span><span>మొత్తం: ₹${total.toLocaleString('en-IN')} (Δ ₹${Math.abs(shareSum - total)})</span>`;
+        } else {
+            sumEl.classList.remove('warn');
+            const dispAmt = shareSum > 0 ? shareSum : total;
+            sumEl.innerHTML = `<span>👥 ${filled.length} మంది సభ్యులు</span><span>${dispAmt > 0 ? 'మొత్తం: ₹' + dispAmt.toLocaleString('en-IN') + ' (Δ ₹0)' : 'వాటా ఐచ్ఛికం'}</span>`;
+        }
+    }
+    function updateHomeGroupSummary() {
+        const dt = document.getElementById('donorTypeInput');
+        if (!dt || dt.value !== 'group') return;
+        updateGroupSummaryFor('home');
+        updateHomeGroupPreview();
+    }
+    function updateHomeGroupPreview() {
+        const pv = document.getElementById('homeGroupVoicePreview');
+        const dt = document.getElementById('donorTypeInput');
+        if (!pv || !dt || dt.value !== 'group') {
+            if (pv) pv.style.display = 'none';
+            return;
+        }
+        const filled = _homeGroupDraft.filter(m => String(m.name || '').trim()).map(m => ({
+            name: String(m.name).trim(),
+            father: String(m.father || '').trim(),
+            rel: m.rel === 'daughter' ? 'daughter' : (m.rel === 'wife' ? 'wife' : 'son'),
+            share: 0
+        }));
+        if (filled.length === 0) {
+            pv.style.display = 'none';
+            return;
+        }
+        const mode = getGroupModeFor('home');
+        const vl = (document.getElementById('villageInput') && document.getElementById('villageInput').value.trim()) || homeVillage;
+        const det = (document.getElementById('itemDetailsInput') && document.getElementById('itemDetailsInput').value.trim()) || 'బియ్యం';
+        const qty = (document.getElementById('itemQtyInput') && document.getElementById('itemQtyInput').value.trim()) || '';
+        const verb = (document.getElementById('itemGiveVerbInput') && document.getElementById('itemGiveVerbInput').value) || 'vesukuntunnaru';
+        const purp = (document.getElementById('annadanamPurposeInput') && document.getElementById('annadanamPurposeInput').value.trim()) || '';
+        const amt = Math.round(Number((document.getElementById('amountInput') && document.getElementById('amountInput').value) || 0)) || 0;
+        const sample = {
+            donorType: 'group',
+            groupMembers: filled,
+            village: vl,
+            mode: mode,
+            amount: amt,
+            itemDetails: det,
+            itemQty: qty,
+            itemGiveVerb: verb,
+            annadanamPurpose: mode === 'Item' ? '' : purp
+        };
+        let tmpl = '';
+        if (mode === 'Item') {
+            tmpl = (announcementTemplates && announcementTemplates.GROUP_ANNADANAM_ITEM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_ITEM;
+        } else if (purp) {
+            tmpl = (announcementTemplates && announcementTemplates.GROUP_ANNADANAM_CASH) || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_CASH;
+        } else {
+            tmpl = 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}';
+        }
+        pv.style.display = 'block';
+        pv.innerText = '🔊 ఇలా చదువుతుంది: "' + renderAnnouncementFromTemplate(tmpl, sample, { skipBlessingToken: true }).replace(/\.$/, '') + '"';
+    }
     function setDonorType(t) {
-        const isBiz = t === 'business';
+        const mode = t === 'business' ? 'business' : (t === 'group' ? 'group' : 'individual');
+        const isBiz = mode === 'business';
+        const isGrp = mode === 'group';
         const inp = document.getElementById('donorTypeInput');
-        if (inp) inp.value = isBiz ? 'business' : 'individual';
+        if (inp) inp.value = mode;
         const indGrp = document.getElementById('individualNameGroup');
         const fatGrp = document.getElementById('individualFatherGroup');
         const bizGrp = document.getElementById('businessDonorGroup');
-        if (indGrp) indGrp.style.display = isBiz ? 'none' : 'flex';
-        if (fatGrp) fatGrp.style.display = isBiz ? 'none' : 'flex';
+        const grpGrp = document.getElementById('groupDonorGroup');
+        if (indGrp) indGrp.style.display = (isBiz || isGrp) ? 'none' : 'flex';
+        if (fatGrp) fatGrp.style.display = (isBiz || isGrp) ? 'none' : 'flex';
         if (bizGrp) bizGrp.style.display = isBiz ? 'flex' : 'none';
+        if (grpGrp) grpGrp.style.display = isGrp ? 'flex' : 'none';
         const bi = document.getElementById('dtIndividualBtn');
         const bb = document.getElementById('dtBusinessBtn');
-        if (bi) bi.classList.toggle('active', !isBiz);
+        const bg = document.getElementById('dtGroupBtn');
+        if (bi) bi.classList.toggle('active', mode === 'individual');
         if (bb) bb.classList.toggle('active', isBiz);
+        if (bg) bg.classList.toggle('active', isGrp);
+        if (isGrp) {
+            renderGroupMembersEditor('home');
+            updateGroupSummaryFor('home');
+            updateHomeGroupPreview();
+        }
     }
     function setOwnershipType(t) {
         const isPart = t === 'partners';
@@ -6545,6 +7082,45 @@
         }).join('');
         box.innerHTML = rows + `<div style="margin-top:5px;padding:4px 7px;background:#fef3c7;border-radius:7px;font-size:0.68rem;font-weight:800;color:#92400e;display:flex;justify-content:space-between;"><span>మొత్తం (లెడ్జర్‌లో కలిసి ఉంది):</span><span>₹${(cashSum + upiSum).toLocaleString('en-IN')}${itemCnt ? ' + ' + itemCnt + ' ఐటమ్స్' : ''}</span></div>`;
     }
+    function renderGroupSummary() {
+        const box = document.getElementById('groupSummaryBox');
+        const badge = document.getElementById('groupCountBadge');
+        if (!box) return;
+        const grps = entries.filter(e => e.donorType === 'group');
+        if (badge) badge.innerText = `${grps.length} గ్రూపులు`;
+        if (grps.length === 0) {
+            box.innerHTML = '<div style="font-size:0.72rem;color:#065f46;text-align:center;padding:6px;">గ్రూప్ విరాళాలు ఇంకా నమోదు కాలేదు (నమోదు ట్యాబ్ → 👥 గ్రూప్).</div>';
+            return;
+        }
+        let cashSum = 0, upiSum = 0, itemCnt = 0;
+        const rows = grps.slice().reverse().map(e => {
+            if (e.mode === 'Cash') cashSum += Math.round(Number(e.amount) || 0);
+            else if (e.mode === 'UPI') upiSum += Math.round(Number(e.amount) || 0);
+            else if (e.mode === 'Item') itemCnt += 1;
+            const mems = getGroupMembersList(e);
+            const itemTitle = e.mode === 'Item'
+                ? `🍛 ${escapeExpHtml(e.itemDetails)}${e.itemQty ? ' (' + escapeExpHtml(e.itemQty) + ')' : ''}`
+                : (e.annadanamPurpose ? `🍛 ${escapeExpHtml(e.annadanamPurpose)} కోసం` : '💰 గ్రూప్ చందా');
+            const valTxt = e.mode === 'Item'
+                ? `<span style="color:#b45309;">Memo</span>`
+                : `₹${Math.round(Number(e.amount) || 0).toLocaleString('en-IN')} (${escapeExpHtml(e.mode)})`;
+            const memLines = mems.map((m, mi) => {
+                const relShort = m.rel === 'wife' ? 'భ' : (m.rel === 'daughter' ? 'త' : 'త');
+                const fTxt = m.father ? ` (${relShort}: ${escapeExpHtml(m.father)})` : '';
+                const sTxt = (e.mode !== 'Item' && Number(m.share) > 0) ? ` — <b>₹${Math.round(Number(m.share)).toLocaleString('en-IN')}</b>` : '';
+                return `<span style="display:inline-block;margin:1px 4px 1px 0;background:#fff;border:1px solid #a7f3d0;border-radius:6px;padding:1px 5px;font-size:0.63rem;color:#065f46;">${mi + 1}. ${escapeExpHtml(m.name)}${fTxt}${sTxt}</span>`;
+            }).join('');
+            return `<div style="padding:6px;border-bottom:1px solid #a7f3d0;font-size:0.72rem;">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                    <div style="font-weight:900;color:#064e3b;">${e.receiptNo ? '<span class="rcpt-tag">' + escapeExpHtml(e.receiptNo) + '</span> ' : ''}👥 ${itemTitle} <span class="grp-badge">${mems.length} మంది</span></div>
+                    <div style="font-weight:900;color:#047857;white-space:nowrap;">${valTxt}</div>
+                </div>
+                <div style="font-size:0.62rem;color:#047857;margin:2px 0;">📍 ${escapeExpHtml(e.village || '-')} • ${escapeExpHtml(e.date || '')}</div>
+                <div>${memLines}</div>
+            </div>`;
+        }).join('');
+        box.innerHTML = rows + `<div style="margin-top:5px;padding:4px 7px;background:#d1fae5;border-radius:7px;font-size:0.68rem;font-weight:800;color:#065f46;display:flex;justify-content:space-between;"><span>మొత్తం (లెడ్జర్‌లో కలిసి ఉంది):</span><span>₹${(cashSum + upiSum).toLocaleString('en-IN')}${itemCnt ? ' + ' + itemCnt + ' ఐటమ్స్' : ''}</span></div>`;
+    }
     function renderAnnadanamItemsSummary() {
         const box = document.getElementById('annadanamSummaryBox');
         const badge = document.getElementById('annadanamCountBadge');
@@ -6567,7 +7143,7 @@
                 <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 8px;border-bottom:1px solid #FDE68A;gap:8px;font-size:0.78rem;">
                     <div>
                         <div style="font-weight:800;color:#451A03;">🍛 ${escapeExpHtml(e.itemDetails || 'సామగ్రి')} ${qtyTag} <span style="font-size:0.63rem;color:#92400E;font-weight:700;">(${verbTag})</span></div>
-                        <div style="font-size:0.7rem;color:#78350F;">${escapeExpHtml(e.name)} • ${escapeExpHtml(e.village || '-')}</div>
+                        <div style="font-size:0.7rem;color:#78350F;">${e.donorType === 'group' ? '👥 ' + getGroupMembersList(e).length + ' మంది: ' : ''}${escapeExpHtml(e.name)} • ${escapeExpHtml(e.village || '-')}</div>
                     </div>
                     <div style="text-align:right;white-space:nowrap;">
                         <div style="font-size:0.68rem;color:#B45309;font-weight:800;">${escapeExpHtml(e.date || '')}</div>
@@ -6581,7 +7157,7 @@
             const cRows = cashItems.slice().reverse().map(e => {
                 cashSum += Math.round(Number(e.amount) || 0);
                 return `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-bottom:1px dashed #FCD34D;font-size:0.74rem;">
-                    <div><b>${escapeExpHtml(e.annadanamPurpose)} కోసం</b> • ${escapeExpHtml(e.name)}</div>
+                    <div><b>${escapeExpHtml(e.annadanamPurpose)} కోసం</b> • ${e.donorType === 'group' ? '👥 ' + getGroupMembersList(e).length + ' మంది: ' : ''}${escapeExpHtml(e.name)}</div>
                     <div style="font-weight:900;color:#047857;">₹${Math.round(Number(e.amount) || 0).toLocaleString('en-IN')} (${escapeExpHtml(e.mode)})</div>
                 </div>`;
             }).join('');
@@ -6753,7 +7329,16 @@
         let msg = '';
         if (currentLang === 'te') {
             let waTmpl = (announcementTemplates && announcementTemplates.WHATSAPP_THANKS) || DEFAULT_ANNOUNCEMENT_TEMPLATES.WHATSAPP_THANKS;
-            if (item.mode === 'Item') {
+            if (item.donorType === 'group') {
+                const mems = getGroupMembersList(item);
+                const mNames = mems.map(m => m.name).join(', ') || item.name;
+                if (item.mode === 'Item') {
+                    msg = `నమస్కారం ${mNames} గార్లు (${mems.length} మంది), "${eventTitle}" లో అన్నదానం కోసం మీరు కలిసి ${buildCleanQtyItemTe(item)} ${getItemActionVerbTe(item)} అని నమోదు చేయబడింది. ${getGroupPluralBlessingTe()} - ${eventSubtitle}`;
+                } else {
+                    const forTxt = item.annadanamPurpose ? `అన్నదానంలో ${item.annadanamPurpose} కోసం ` : '';
+                    msg = `నమస్కారం ${mNames} గార్లు (${mems.length} మంది), "${eventTitle}" లో ${forTxt}మీరు కలిసి సమర్పించిన రూ. ${Math.round(Number(item.amount) || 0).toLocaleString('en-IN')} నమోదు చేయబడింది. ${getGroupPluralBlessingTe()} - ${eventSubtitle}`;
+                }
+            } else if (item.mode === 'Item') {
                 msg = `నమస్కారం ${item.name} గారు, "${eventTitle}" లో అన్నదానం కోసం మీరు ${buildCleanQtyItemTe(item)} ${getItemActionVerbTe(item)} అని నమోదు చేయబడింది. ${getBlessingSentenceTe()} - ${eventSubtitle}`;
             } else if (item.annadanamPurpose) {
                 msg = `నమస్కారం ${item.name} గారు, "${eventTitle}" లో అన్నదానంలో ${item.annadanamPurpose} కోసం మీరు ఇచ్చిన రూ. ${Math.round(Number(item.amount) || 0).toLocaleString('en-IN')} నమోదు చేయబడింది. ${getBlessingSentenceTe()} - ${eventSubtitle}`;
@@ -6831,11 +7416,20 @@
         });
 
         let filtered = entries.filter(item => {
+            const grpHit = item.donorType === 'group' && getGroupMembersList(item).some(m =>
+                (m.name && m.name.toLowerCase().includes(search)) ||
+                (m.father && m.father.toLowerCase().includes(search))
+            );
             const matchesSearch = item.name.toLowerCase().includes(search) || 
                                   (item.village && item.village.toLowerCase().includes(search)) || 
                                   (item.father && item.father.toLowerCase().includes(search)) ||
                                   (item.itemDetails && item.itemDetails.toLowerCase().includes(search)) ||
-                                  (item.phone && item.phone.includes(search));
+                                  (item.annadanamPurpose && item.annadanamPurpose.toLowerCase().includes(search)) ||
+                                  (item.businessName && item.businessName.toLowerCase().includes(search)) ||
+                                  (item.partnerNames && item.partnerNames.toLowerCase().includes(search)) ||
+                                  (item.receiptNo && item.receiptNo.toLowerCase().includes(search)) ||
+                                  (item.phone && item.phone.includes(search)) ||
+                                  grpHit;
             if (!matchesSearch) return false;
 
             if (activeVillageFilter !== 'ALL') {
@@ -6887,17 +7481,24 @@
                 const retBadgeText = item.returnStatus ? `✅ ${dict.retDonePill || 'చదివించాం'}` : `⏳ ${dict.retPendingPill || 'బాకీ'}`;
                 const shortDate = (item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date)) ? `${item.date.slice(8, 10)}-${item.date.slice(5, 7)}` : (item.date || '-');
 
-                const nameMain = item.donorType === 'business'
-                    ? '🏪 ' + escapeExpHtml(item.businessName || item.name)
-                    : escapeExpHtml(item.name);
-                const subRel = item.donorType === 'business'
-                    ? (item.ownershipType === 'partners'
-                        ? (item.partnerNames ? `పార్ట్‌నర్స్: ${escapeExpHtml(item.partnerNames)}` : '')
-                        : (item.name && item.name !== item.businessName ? `ప్రొప్రైటర్: ${escapeExpHtml(item.name)}` : ''))
-                    : (item.father ? `(${item.relation === 'husband' ? 'భ' : 'త'}: ${escapeExpHtml(item.father)})` : '');
-                const typeBadge = item.donorType === 'business'
-                    ? `<span class="biz-badge" style="font-size:0.55rem;padding:0 4px;">${item.ownershipType === 'partners' ? item.partnerCount + ' పా.' : 'ప్రొ.'}</span>`
-                    : '';
+                const grpMemsCard = item.donorType === 'group' ? getGroupMembersList(item) : [];
+                const nameMain = item.donorType === 'group'
+                    ? '👥 ' + escapeExpHtml(item.mode === 'Item' ? (item.itemDetails || formatGroupShortDisplayName(grpMemsCard, item.name)) : formatGroupShortDisplayName(grpMemsCard, item.name))
+                    : (item.donorType === 'business'
+                        ? '🏪 ' + escapeExpHtml(item.businessName || item.name)
+                        : escapeExpHtml(item.name));
+                const subRel = item.donorType === 'group'
+                    ? grpMemsCard.slice(0, 3).map(m => `${escapeExpHtml(m.name)}${m.father ? ' (' + (m.rel === 'wife' ? 'భ' : 'త') + ': ' + escapeExpHtml(m.father) + ')' : ''}`).join(', ') + (grpMemsCard.length > 3 ? ` +${grpMemsCard.length - 3}` : '')
+                    : (item.donorType === 'business'
+                        ? (item.ownershipType === 'partners'
+                            ? (item.partnerNames ? `పార్ట్‌నర్స్: ${escapeExpHtml(item.partnerNames)}` : '')
+                            : (item.name && item.name !== item.businessName ? `ప్రొప్రైటర్: ${escapeExpHtml(item.name)}` : ''))
+                        : (item.father ? `(${item.relation === 'husband' ? 'భ' : 'త'}: ${escapeExpHtml(item.father)})` : ''));
+                const typeBadge = item.donorType === 'group'
+                    ? `<span class="grp-badge">${grpMemsCard.length} మంది</span>`
+                    : (item.donorType === 'business'
+                        ? `<span class="biz-badge" style="font-size:0.55rem;padding:0 4px;">${item.ownershipType === 'partners' ? item.partnerCount + ' పా.' : 'ప్రొ.'}</span>`
+                        : '');
 
                 let rightRow1 = '';
                 let itemBand = '';
@@ -7060,7 +7661,9 @@
                     : `₹${Math.round(Number(item.amount) || 0).toLocaleString('en-IN')}${item.annadanamPurpose ? '<div style="font-size:8px;color:#92400E;font-weight:700;">🍛 ' + escapeExpHtml(item.annadanamPurpose) + ' కోసం</div>' : ''}`;
                 const retMark = item.returnStatus ? '<span style="color:#065F46;font-weight:700;">[ఇచ్చాం]</span>' : '<span style="color:#92400E;">[బాకీ]</span>';
                 const rowBg = i % 2 === 1 ? 'background:#F8FAFC;' : '';
-                const nameDisp = item.donorType === 'business' ? `🏪 ${escapeExpHtml(item.businessName || item.name)} (${escapeExpHtml(item.ownershipType === 'partners' ? item.partnerCount + ' పార్ట్‌నర్స్' : 'ప్రొప్రైటర్')})` : escapeExpHtml(item.name);
+                const nameDisp = item.donorType === 'group'
+                    ? `👥 ${escapeExpHtml(item.name)} (${getGroupMembersList(item).length} మంది)`
+                    : (item.donorType === 'business' ? `🏪 ${escapeExpHtml(item.businessName || item.name)} (${escapeExpHtml(item.ownershipType === 'partners' ? item.partnerCount + ' పార్ట్‌నర్స్' : 'ప్రొప్రైటర్')})` : escapeExpHtml(item.name));
 
                 rowsHtml += `
                     <tr style="${rowBg}">
@@ -7068,7 +7671,7 @@
                         <td style="text-align:center;">${escapeExpHtml(item.date || '-')}</td>
                         <td><b>${escapeExpHtml(item.village || '-')}</b></td>
                         <td><b>${nameDisp}</b></td>
-                        <td>${escapeExpHtml(item.donorType === 'business' ? (item.partnerNames || item.name || '-') : (item.father || '-'))}</td>
+                        <td>${escapeExpHtml(item.donorType === 'group' ? getGroupMembersList(item).map(m => m.name + (m.father ? ' (' + m.father + ')' : '')).join(', ') : (item.donorType === 'business' ? (item.partnerNames || item.name || '-') : (item.father || '-')))}</td>
                         <td style="text-align:center;">${escapeExpHtml(item.mode)}</td>
                         <td style="text-align:right;font-weight:800;color:#0F172A;">${amtDisplay}</td>
                         <td style="text-align:center;font-size:9px;">${retMark}</td>
@@ -7203,6 +7806,36 @@
                 <table style="width:100%;border-collapse:collapse;font-size:10px;border:1.5px solid #475569;">
                     <thead><tr style="background:#fef3c7;"><th style="padding:5px;border:1px solid #cbd5e1;">రసీదు #</th><th style="padding:5px;border:1px solid #cbd5e1;">వ్యాపారం పేరు</th><th style="padding:5px;border:1px solid #cbd5e1;">రకం</th><th style="padding:5px;border:1px solid #cbd5e1;">పేర్లు</th><th style="padding:5px;border:1px solid #cbd5e1;">ఊరు</th><th style="padding:5px;border:1px solid #cbd5e1;text-align:right;">విరాళం / సామగ్రి</th></tr></thead>
                     <tbody>${bRows}</tbody>
+                </table>
+            </div>`;
+        }
+        const groupListPdf = entries.filter(e => e.donorType === 'group');
+        if (groupListPdf.length > 0) {
+            let gRows = '';
+            groupListPdf.forEach(g => {
+                const mems = getGroupMembersList(g);
+                const gItemLabel = g.mode === 'Item'
+                    ? `🍛 ${escapeExpHtml(g.itemDetails)}${g.itemQty ? ' (' + escapeExpHtml(g.itemQty) + ')' : ''} [Memo]`
+                    : `${g.annadanamPurpose ? '🍛 ' + escapeExpHtml(g.annadanamPurpose) + ' • ' : ''}₹${Math.round(Number(g.amount) || 0).toLocaleString('en-IN')} (${escapeExpHtml(g.mode)})`;
+                mems.forEach((m, mi) => {
+                    gRows += `<tr>
+                        <td style="padding:4px;border:1px solid #cbd5e1;text-align:center;">${mi === 0 ? escapeExpHtml(g.receiptNo || g.sno) : ''}</td>
+                        <td style="padding:4px;border:1px solid #cbd5e1;">${mi === 0 ? gItemLabel : ''}</td>
+                        <td style="padding:4px;border:1px solid #cbd5e1;font-weight:700;">${mi + 1}. ${escapeExpHtml(m.name)}</td>
+                        <td style="padding:4px;border:1px solid #cbd5e1;">${escapeExpHtml(m.father || '-')} (${getGroupRelWordTe(m.rel)})</td>
+                        <td style="padding:4px;border:1px solid #cbd5e1;">${escapeExpHtml(g.village || '-')}</td>
+                        <td style="padding:4px;border:1px solid #cbd5e1;text-align:right;font-weight:700;">${g.mode === 'Item' ? '-' : (Number(m.share) > 0 ? '₹' + Math.round(Number(m.share)).toLocaleString('en-IN') : '-')}</td>
+                    </tr>`;
+                });
+            });
+            pagesHtml += `<div class="a4-page-sheet" style="width:210mm;min-height:140mm;padding:12mm 14mm;background:white;margin:10px auto;box-sizing:border-box;page-break-before:always;border:1px solid #cbd5e1;">
+                <div style="text-align:center;border-bottom:2px solid #047857;padding-bottom:6px;margin-bottom:8px;">
+                    <div style="font-size:15px;font-weight:900;color:#065f46;">👥 గ్రూప్ &amp; అన్నసమారాధన సభ్యుల పట్టిక</div>
+                    <div style="font-size:10px;color:#047857;">ఈ మొత్తాలు ఇప్పటికే ప్రధాన చందాల లెడ్జర్‌లో ఒకే రసీదు కింద కలిసి ఉన్నాయి (Double-Count లేదు, DR-CR Delta: ₹0.00)</div>
+                </div>
+                <table style="width:100%;border-collapse:collapse;font-size:10px;border:1.5px solid #475569;">
+                    <thead><tr style="background:#d1fae5;"><th style="padding:5px;border:1px solid #cbd5e1;">రసీదు #</th><th style="padding:5px;border:1px solid #cbd5e1;">ఐటమ్ / మొత్తం</th><th style="padding:5px;border:1px solid #cbd5e1;">సభ్యుడి పేరు</th><th style="padding:5px;border:1px solid #cbd5e1;">తండ్రి / భర్త (సంబంధం)</th><th style="padding:5px;border:1px solid #cbd5e1;">ఊరు</th><th style="padding:5px;border:1px solid #cbd5e1;text-align:right;">వాటా (₹)</th></tr></thead>
+                    <tbody>${gRows}</tbody>
                 </table>
             </div>`;
         }
@@ -7412,17 +8045,19 @@
             return;
         }
 
-        let csvContent = "\uFEFFక్రమ సంఖ్య,రసీదు #,తేదీ,సమయం,దాత రకం,వ్యాపారం పేరు,యజమాని రకం,పార్ట్‌నర్ల సంఖ్య,పార్ట్‌నర్ పేర్లు,తలా వాటా (₹),ఊరు,దాత పేరు,తండ్రి/భర్త,ఫోన్ నంబర్,విధానం,చందా మొత్తం (₹),వస్తువు/సామగ్రి,పరిమాణం,అంచనా విలువ Memo (₹),రిటర్న్ స్టేటస్,అన్నదానం ఉద్దేశ్యం / క్రియ\n";
+        let csvContent = "\uFEFFక్రమ సంఖ్య,రసీదు #,తేదీ,సమయం,దాత రకం,వ్యాపారం పేరు,యజమాని రకం,పార్ట్‌నర్ల సంఖ్య,పార్ట్‌నర్ పేర్లు,తలా వాటా (₹),ఊరు,దాత పేరు,తండ్రి/భర్త,ఫోన్ నంబర్,విధానం,చందా మొత్తం (₹),వస్తువు/సామగ్రి,పరిమాణం,అంచనా విలువ Memo (₹),రిటర్న్ స్టేటస్,అన్నదానం ఉద్దేశ్యం / క్రియ,గ్రూప్ సభ్యుల సంఖ్య,గ్రూప్ సభ్యులు (పేరు / తండ్రి-భర్త / వాటా)\n";
         entries.forEach(item => {
             const annaMeta = item.mode === 'Item'
                 ? getItemActionVerbTe(item)
                 : (item.annadanamPurpose ? `${item.annadanamPurpose} కోసం` : '');
+            const grpMemsCsv = item.donorType === 'group' ? getGroupMembersList(item) : [];
+            const grpMembersText = grpMemsCsv.map(m => `${m.name}${m.father ? ' (' + getGroupRelWordTe(m.rel) + ': ' + m.father + ')' : ''}${item.mode !== 'Item' && Number(m.share) > 0 ? ' ₹' + Math.round(Number(m.share)) : ''}`).join(' | ');
             const row = [
                 item.sno,
                 csvEscape(item.receiptNo || ''),
                 csvEscape(item.date),
                 csvEscape(item.time),
-                csvEscape(item.donorType === 'business' ? 'వ్యాపారం' : 'వ్యక్తి'),
+                csvEscape(item.donorType === 'group' ? 'గ్రూప్' : (item.donorType === 'business' ? 'వ్యాపారం' : 'వ్యక్తి')),
                 csvEscape(item.businessName || ''),
                 csvEscape(item.donorType === 'business' ? (item.ownershipType === 'partners' ? 'పార్ట్‌నర్స్' : 'ప్రొప్రైటర్') : ''),
                 item.donorType === 'business' ? (item.partnerCount || 1) : '',
@@ -7438,7 +8073,9 @@
                 csvEscape(item.itemQty || ''),
                 Math.round(Number(item.itemEstValue) || 0),
                 csvEscape(item.returnStatus ? 'చదివించాం' : 'బాకీ'),
-                csvEscape(annaMeta)
+                csvEscape(annaMeta),
+                grpMemsCsv.length || '',
+                csvEscape(grpMembersText)
             ];
             csvContent += row.join(",") + "\n";
         });
@@ -7875,6 +8512,17 @@
         if (userPickedNonDefault) {
             const pickedStr = announcementTemplates[selVal] || DEFAULT_ANNOUNCEMENT_TEMPLATES[selVal] || DEFAULT_ANNOUNCEMENT_TEMPLATES.PRIEST;
             return renderAnnouncementFromTemplate(pickedStr, item);
+        }
+        if (item.donorType === 'group') {
+            if (item.mode === 'Item') {
+                const gItemTmpl = announcementTemplates.GROUP_ANNADANAM_ITEM || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_ITEM;
+                return renderAnnouncementFromTemplate(gItemTmpl, item);
+            }
+            if (item.annadanamPurpose && String(item.annadanamPurpose).trim()) {
+                const gCashTmpl = announcementTemplates.GROUP_ANNADANAM_CASH || DEFAULT_ANNOUNCEMENT_TEMPLATES.GROUP_ANNADANAM_CASH;
+                return renderAnnouncementFromTemplate(gCashTmpl, item);
+            }
+            return renderAnnouncementFromTemplate('ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}. {GROUP_BLESSING_PLURAL}', item);
         }
         if (item.mode === 'Item') {
             const aTmpl = announcementTemplates.ANNADANAM_FULL || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_FULL;
@@ -8536,6 +9184,15 @@
         if (!item) return '';
         if (item.customAnnouncement && String(item.customAnnouncement).trim()) {
             return String(item.customAnnouncement).trim();
+        }
+        if (item.donorType === 'group') {
+            if (item.mode === 'Item') {
+                return renderAnnouncementFromTemplate('అన్నసమారాధనలో {QTY_ITEM} {ACTION_PART} {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
+            }
+            if (item.annadanamPurpose && String(item.annadanamPurpose).trim()) {
+                return renderAnnouncementFromTemplate('అన్నసమారాధనలో {ITEM} కోసం {AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
+            }
+            return renderAnnouncementFromTemplate('{AMOUNT} కలిసి సమర్పించిన {MEMBER_COUNT} మంది దాతలు, {VILLAGE}{MEMBERS_LIST}.', item, { skipBlessingToken: true });
         }
         if (item.mode === 'Item') {
             const aShort = (announcementTemplates && announcementTemplates.ANNADANAM_SHORT) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ANNADANAM_SHORT;
@@ -9291,11 +9948,31 @@
         if (document.getElementById('editAnnadanamPurpose')) document.getElementById('editAnnadanamPurpose').value = item.annadanamPurpose || '';
         document.getElementById('editReturnStatus').checked = !!item.returnStatus;
 
+        _editingGroupActive = (item.donorType === 'group');
+        const singleN = document.getElementById('editSingleNameGroup');
+        const singleF = document.getElementById('editSingleFatherGroup');
+        const grpWrap = document.getElementById('editGroupMembersWrap');
+        if (singleN) singleN.style.display = _editingGroupActive ? 'none' : 'flex';
+        if (singleF) singleF.style.display = _editingGroupActive ? 'none' : 'flex';
+        if (grpWrap) grpWrap.style.display = _editingGroupActive ? 'flex' : 'none';
+        if (_editingGroupActive) {
+            _editGroupDraft = getGroupMembersList(item).map(m => ({
+                name: m.name || '',
+                father: m.father || '',
+                rel: m.rel || 'son',
+                share: (item.mode === 'Item' || !Number(m.share)) ? '' : Math.round(Number(m.share))
+            }));
+            while (_editGroupDraft.length < 2) _editGroupDraft.push({ name: '', father: '', rel: 'son', share: '' });
+            renderGroupMembersEditor('edit');
+            updateGroupSummaryFor('edit');
+        }
+
         onEditModeChange();
         document.getElementById('editModal').classList.add('active');
     }
 
     function closeEditModal() {
+        _editingGroupActive = false;
         document.getElementById('editModal').classList.remove('active');
     }
 
@@ -9305,12 +9982,35 @@
         if (!item) return;
 
         const newDate = document.getElementById('editDate').value;
-        const newName = document.getElementById('editName').value.trim();
+        let newName = document.getElementById('editName').value.trim();
         const newMode = document.getElementById('editMode').value;
-        const newAmt = newMode === 'Item' ? 0 : Math.round(Number(document.getElementById('editAmount').value) || 0);
+        let newAmt = newMode === 'Item' ? 0 : Math.round(Number(document.getElementById('editAmount').value) || 0);
         const newItemDetails = document.getElementById('editItemDetails').value.trim();
 
         if (!newDate) { showToast('దయచేసి సరైన తేదీని ఎంచుకోండి.', 'warning'); return; }
+        let cleanedEditMembers = [];
+        if (item.donorType === 'group') {
+            cleanedEditMembers = _editGroupDraft
+                .map(m => ({
+                    name: String(m.name || '').trim(),
+                    father: String(m.father || '').trim(),
+                    rel: m.rel === 'daughter' ? 'daughter' : (m.rel === 'wife' ? 'wife' : 'son'),
+                    share: newMode === 'Item' ? 0 : Math.max(0, Math.round(Number(m.share) || 0))
+                }))
+                .filter(m => m.name);
+            if (cleanedEditMembers.length < 2) { showToast('గ్రూప్‌లో కనీసం ఇద్దరు సభ్యుల పేర్లు ఉండాలి!', 'warning'); return; }
+            if (newMode !== 'Item') {
+                const editShareSum = cleanedEditMembers.reduce((s, m) => s + m.share, 0);
+                if (editShareSum > 0) {
+                    if (!newAmt || newAmt <= 0) newAmt = editShareSum;
+                    else if (editShareSum !== newAmt) {
+                        showToast(`సభ్యుల వాటాల మొత్తం (₹${editShareSum.toLocaleString('en-IN')}) మరియు చందా మొత్తం (₹${newAmt.toLocaleString('en-IN')}) సరిపోలట్లేదు!`, 'warning', 3600);
+                        return;
+                    }
+                }
+            }
+            newName = formatGroupShortDisplayName(cleanedEditMembers, newName || 'గ్రూప్ దాతలు');
+        }
         if (!newName) { showToast('దాత పేరు ఖాళీగా ఉండకూడదు!', 'warning'); return; }
         if (newMode === 'Item' && !newItemDetails) { showToast('సామగ్రి వివరాలు నమోదు చేయండి!', 'warning'); return; }
         if (newMode !== 'Item' && newAmt <= 0) { showToast('చందా మొత్తం ₹0 కంటే ఎక్కువగా ఉండాలి (నెగెటివ్ అనుమతి లేదు)!', 'error'); return; }
@@ -9319,9 +10019,14 @@
         item.date = newDate;
         item.village = document.getElementById('editVillage').value.trim() || '-';
         item.name = newName;
-        item.gender = (document.getElementById('editGenderInput') ? document.getElementById('editGenderInput').value : 'male') === 'female' ? 'female' : 'male';
-        item.father = document.getElementById('editFather').value.trim();
-        item.relation = document.getElementById('editRelationType').value || 'father';
+        if (item.donorType === 'group') {
+            item.groupMembers = cleanedEditMembers;
+            item.father = '';
+        } else {
+            item.gender = (document.getElementById('editGenderInput') ? document.getElementById('editGenderInput').value : 'male') === 'female' ? 'female' : 'male';
+            item.father = document.getElementById('editFather').value.trim();
+            item.relation = document.getElementById('editRelationType').value || 'father';
+        }
         item.phone = document.getElementById('editPhone').value.trim();
         item.mode = newMode;
         item.amount = newAmt;

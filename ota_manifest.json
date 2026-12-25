@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.2.0",
-  "webVersionCode": 18,
-  "nativeVersionName": "2.8.1",
-  "nativeVersionCode": 6,
+  "webVersion": "3.3.0",
+  "webVersionCode": 19,
+  "nativeVersionName": "3.2.0",
+  "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/f2b8a6a95a4c7be8e20708c26c2302fa1464c164/index.html",
-  "webSha256": "26c4cff7bad377c833c4033d841525b3ed0be1b3202cfb7e7bc3e9874aade3a1",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/fa4a20bdcafd4ae429ba80d9314e0960c24e8f35/index.html",
+  "webSha256": "57db9916eb6d26d3697795441b18f844854de73c5ed14d513b8e6996394c8b37",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.2.0: Natural Telugu Annadanam templates (vesukuntunnaru / pettistunnaru & Cash-for-Annadanam item), 15 editable formats, clean Sambar preset & slash-free qty, PIN-protected Full Sample Data Reset (R-0001)",
-  "publishedAt": "2026-12-25T10:05:58.884420+00:00"
+  "releaseNotes": "v3.3.0: Multi-Phone Tailscale SQLite Sync (:8093, zero-overwrite CRDT, atomic R-0001 receipt dedup, reset_epoch), Annasamaradhana formats ('అన్నసమారాధనలో సాంబార్ / పెరుగు బకెట్లు వేసుకునే దాతలు'), strictly locked Mohan Male default voice",
+  "publishedAt": "2026-12-25T11:08:15.263064+00:00"
 }

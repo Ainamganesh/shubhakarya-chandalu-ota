@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "2.2.0",
-  "webVersionCode": 4,
+  "webVersion": "2.3.0",
+  "webVersionCode": 5,
   "nativeVersionName": "2.2.0",
   "nativeVersionCode": 4,
   "minNativeVersionCode": 2,
   "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/main/index.html",
-  "webSha256": "991e3b1a9f46955197fc5f3b6024740dd1ca1376704cbba64cbd2dc5c01778b0",
-  "apkUrl": "https://github.com/Ainamganesh/shubhakarya-chandalu-ota/releases/download/v2.2.0/Shubhakarya_Chandalu_OTA_Latest.apk",
-  "apkSha256": "f0bc719a256560cf67fa7feae8cbac1c928d7f1bb9a17ad555a09cdc31e8e6c0",
-  "releaseNotes": "v2.2.0: Seamless automatic in-app live OTA (Premium Purse / Premium Chits style) — checks silently on launch & resume, downloads + verifies SHA-256 + swaps in-place with zero APK reinstall prompts!",
-  "publishedAt": "2026-12-25T05:23:48.856422+00:00"
+  "webSha256": "62d2bf4607f21291780e081a43b55a302b1dab8f33f94264ec173cfe92a6f6c7",
+  "apkUrl": "",
+  "apkSha256": "",
+  "releaseNotes": "v2.3.0 (Auto In-App Live OTA): Replaced all thank-you closings with Sri Anjaneya Swamy blessings (customizable deity in Settings), added full dedicated Audio Player + settings + Own Voice recording inside Screen 2 (జాబితా), and added instant cache status tags!",
+  "publishedAt": "2026-12-25T05:42:58.527705+00:00"
 }

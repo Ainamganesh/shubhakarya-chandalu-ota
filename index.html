@@ -1147,6 +1147,26 @@
         .bottom-nav-bar .nav-item { padding: 6px 4px; min-width: 0; }
         .bottom-nav-bar .nav-label { font-size: 0.64rem; white-space: nowrap; }
 
+        /* Dedicated Inline Audio Player (Screen 2 - List Tab) */
+        .list-audio-player {
+            background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1.5px solid #f59e0b;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 14px rgba(180, 83, 9, 0.12);
+        }
+        .lap-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+        .lap-badge { font-size: 0.66rem; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #fff; color: #92400e; border: 1px solid #fcd34d; white-space: nowrap; }
+        .lap-now { background: #fff; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+        .lap-controls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
+        .lap-ctrl-btn { border: 1px solid #fcd34d; background: #fff; color: #78350f; border-radius: 10px; padding: 7px 4px; font-size: 0.7rem; font-weight: 800; cursor: pointer; text-align: center; line-height: 1.2; }
+        .lap-ctrl-btn.primary { background: var(--gold-grad); color: #fff; border-color: #b45309; }
+        .lap-ctrl-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
+        .lap-settings-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 5px; align-items: center; margin-bottom: 7px; }
+        .lap-select { width: 100%; padding: 5px 6px; border-radius: 8px; border: 1px solid #fcd34d; background: #fff; font-size: 0.72rem; font-weight: 700; color: #451a03; }
+        .lap-myvoice-row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; background: #fff7ed; border: 1px dashed #fb923c; border-radius: 10px; padding: 6px 8px; }
+
         /* Non-blocking Toast Notification */
         .app-toast {
             position: fixed;
@@ -1365,6 +1385,53 @@
          TAB 2: DONORS LIST (చందాల జాబితా)
          ══════════════════════════════════════════════════ -->
     <div id="tabContentList" class="tab-pane">
+        <!-- Dedicated Screen-2 Audio Player & Own-Voice Recorder -->
+        <div class="list-audio-player" id="listAudioPlayer">
+            <div class="lap-top">
+                <div style="font-size:0.86rem;font-weight:900;color:#78350f;">🔊 ఆడియో ప్లేయర్ (మైక్ అనౌన్సర్)</div>
+                <span class="lap-badge" id="lapStatusBadge">సిద్ధం</span>
+            </div>
+            <div class="lap-now">
+                <div style="display:flex;justify-content:space-between;font-size:0.71rem;color:#b45309;margin-bottom:2px;">
+                    <span id="lapCounter">దాత: 0 / 0</span>
+                    <span id="lapCacheTag">📦 ఆఫ్‌లైన్ క్యాష్</span>
+                </div>
+                <div id="lapDonorTitle" style="font-size:0.86rem;font-weight:900;color:#451a03;">చదవడానికి దాతను ఎంచుకోండి</div>
+                <div id="lapScriptPreview" style="font-size:0.74rem;color:#78350f;margin-top:3px;font-weight:600;"></div>
+            </div>
+            <div class="lap-controls">
+                <button type="button" class="lap-ctrl-btn" onclick="prevDonor()">⏮️<br>మునుపు</button>
+                <button type="button" class="lap-ctrl-btn primary" id="lapPlayBtn" onclick="togglePlayCurrent()">▶️<br>ప్లే</button>
+                <button type="button" class="lap-ctrl-btn" onclick="stopSpeech()">⏹️<br>ఆపు</button>
+                <button type="button" class="lap-ctrl-btn" onclick="nextDonor()">⏭️<br>తర్వాతి</button>
+                <button type="button" class="lap-ctrl-btn" id="lapAutoBtn" onclick="toggleAutoPlay()">🔁<br>ఆటో</button>
+            </div>
+            <div class="lap-settings-row">
+                <select id="lapTemplateSelect" class="lap-select" onchange="syncPlayerTemplate(this.value)">
+                    <option value="TEMPLE">🛕 ఆలయ ఆశీర్వాదం</option>
+                    <option value="WEDDING">🎉 శుభకార్య ఆశీర్వాదం</option>
+                    <option value="FAST">⚡ క్లుప్త శైలి</option>
+                    <option value="CUSTOM">✏️ కస్టమ్</option>
+                </select>
+                <select id="lapVoiceSelect" class="lap-select" onchange="syncPlayerVoice(this.value)">
+                    <option value="male">👨 Mohan (Male)</option>
+                    <option value="female">👩 Shruti (Female)</option>
+                </select>
+                <div style="display:flex;align-items:center;gap:2px;background:#fff;border:1px solid #fcd34d;border-radius:8px;padding:2px 4px;">
+                    <button type="button" style="border:none;background:none;font-weight:900;padding:2px 4px;cursor:pointer;" onclick="adjustSpeechSpeed(-0.05)">−</button>
+                    <span id="lapSpeedVal" style="font-size:0.68rem;font-weight:800;color:#78350f;">0.90x</span>
+                    <button type="button" style="border:none;background:none;font-weight:900;padding:2px 4px;cursor:pointer;" onclick="adjustSpeechSpeed(0.05)">+</button>
+                </div>
+            </div>
+            <div class="lap-myvoice-row">
+                <span style="font-size:0.7rem;font-weight:800;color:#9a3412;">🎙️ నా వాయిస్:</span>
+                <button type="button" class="lap-ctrl-btn" id="lapBtnRecord" style="background:#dc2626;color:#fff;border:none;padding:5px 8px;" onclick="toggleCustomVoiceRecord()">🔴 రికార్డ్ చేయి</button>
+                <button type="button" class="lap-ctrl-btn" id="lapBtnPlayOwn" style="display:none;background:#047857;color:#fff;border:none;padding:5px 8px;" onclick="playCustomVoiceForCurrent()">▶️ వినండి</button>
+                <button type="button" class="lap-ctrl-btn" id="lapBtnDeleteOwn" style="display:none;color:#dc2626;padding:5px 8px;" onclick="deleteCustomVoiceForCurrent()">🗑️</button>
+                <button type="button" class="lap-ctrl-btn" style="margin-left:auto;padding:5px 8px;" onclick="openMicModal()">⚙️ పూర్తి</button>
+            </div>
+        </div>
+
         <div class="card">
             <!-- Search & Village Filter -->
             <div class="list-toolbar">
@@ -1606,6 +1673,10 @@
                     <label data-i18n="eventSubLabel">శుభ సంకల్పం / ఆలయం / ఊరు:</label>
                     <input type="text" id="setEventSubInput">
                 </div>
+                <div class="input-group">
+                    <label>🙏 మైక్ ఆశీర్వాద దేవత పేరు (Blessing Deity):</label>
+                    <input type="text" id="setBlessingDeityInput" placeholder="శ్రీ ఆంజనేయస్వామి">
+                </div>
                 <button class="add-entry-btn" style="background:var(--gold-grad);margin-top:6px;" onclick="saveEventFromSettings()">
                     <span data-i18n="saveEventBtn">💾 ఈవెంట్ వివరాలు సేవ్ చేయండి</span>
                 </button>
@@ -1678,7 +1749,7 @@
             <div class="settings-section" style="background:#f0f9ff;border-color:#bae6fd;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                     <div class="settings-section-title" style="color:#0369a1;margin:0;">🚀 ఆటోమేటిక్ లైవ్ అప్‌డేట్ (In-App OTA)</div>
-                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.2.0</span>
+                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.3.0</span>
                 </div>
                 <div id="otaVersionMeta" style="font-size:0.72rem;color:#334155;margin-bottom:6px;line-height:1.4;">
                     వెర్షన్ వివరాలు లోడ్ అవుతున్నాయి...
@@ -2330,6 +2401,7 @@
     let entries = loadEntriesSafely();
     let eventTitle = localStorage.getItem('chandalu_event') || 'శ్రీను గారి వివాహ కానుకలు';
     let eventSubtitle = localStorage.getItem('chandalu_sankalpam') || 'శ్రీ రస్తు - శుభమస్తు';
+    let blessingDeity = localStorage.getItem('chandalu_blessing_deity') || 'శ్రీ ఆంజనేయస్వామి';
     let upiId = localStorage.getItem('chandalu_upi_id') || 'shubhakarya@upi';
     let upiName = localStorage.getItem('chandalu_upi_name') || 'శ్రీను వివాహ కానుకలు';
     let expenses = loadExpensesSafely();
@@ -2348,7 +2420,30 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.2.0';
+    const BUILTIN_WEB_VERSION = '2.3.0';
+    let _cachedSpeechKeys = loadJsonArraySafe('chandalu_cached_speech_keys');
+
+    function getBlessingSentenceTe() {
+        const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
+        return `ఈ ${d} ఎల్లప్పుడూ వీరిని మరియు వీరి కుటుంబాన్ని చల్లగా చూడాలని కోరుకుంటున్నాము.`;
+    }
+    function getBlessingSentenceEn() {
+        const d = (blessingDeity || 'Sri Anjaneya Swamy').trim();
+        return `May ${d} always bless them and their family with health, peace, and prosperity.`;
+    }
+    function markSpeechTextCached(text) {
+        if (!text) return;
+        const key = `${preferredVoiceGender}::${text.trim()}`;
+        if (!_cachedSpeechKeys.includes(key)) {
+            _cachedSpeechKeys.unshift(key);
+            if (_cachedSpeechKeys.length > 250) _cachedSpeechKeys = _cachedSpeechKeys.slice(0, 250);
+            try { localStorage.setItem('chandalu_cached_speech_keys', JSON.stringify(_cachedSpeechKeys)); } catch (_) {}
+        }
+    }
+    function isSpeechTextLikelyCached(text) {
+        if (!text) return false;
+        return _cachedSpeechKeys.includes(`${preferredVoiceGender}::${text.trim()}`);
+    }
 
     let activeFilter = 'ALL';
     let activeVillageFilter = 'ALL';
@@ -2692,6 +2787,7 @@
             document.getElementById('tabContentList').classList.add('active');
             document.getElementById('navBtnList').classList.add('active');
             renderTable();
+            syncListAudioPlayer();
         } else if (tab === 'expenses') {
             document.getElementById('tabContentExpenses').classList.add('active');
             document.getElementById('navBtnExpenses').classList.add('active');
@@ -3448,7 +3544,7 @@
                 confirmationSpeech = `${vText}${personDescr}సమర్పించిన ${newEntry.itemDetails} కానుకగా నమోదయింది.`;
             } else {
                 const amtWords = numberToTeluguWords(newEntry.amount);
-                confirmationSpeech = `${vText}${personDescr}సమర్పించిన కానుక ${amtWords} నమోదయింది. ధన్యవాదాలు.`;
+                confirmationSpeech = `${vText}${personDescr}సమర్పించిన కానుక ${amtWords} నమోదయింది. ${getBlessingSentenceTe()}`;
             }
         } else {
             let relDescEn = newEntry.name;
@@ -3667,9 +3763,9 @@
 
         let msg = '';
         if (currentLang === 'te') {
-            msg = `నమస్కారం ${item.name} గారు, "${eventTitle}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక ${giftDesc} కు మా హృదయపూర్వక ధన్యవాదాలు! - ${eventSubtitle}`;
+            msg = `నమస్కారం ${item.name} గారు, "${eventTitle}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక ${giftDesc} నమోదు చేయబడింది. ${getBlessingSentenceTe()} - ${eventSubtitle}`;
         } else {
-            msg = `Dear ${item.name}, thank you so much for your gracious gift of ${giftDesc} on the auspicious occasion of "${eventTitle}". Warm regards - ${eventSubtitle}`;
+            msg = `Dear ${item.name}, your gracious gift of ${giftDesc} for "${eventTitle}" has been recorded. ${getBlessingSentenceEn()} - ${eventSubtitle}`;
         }
 
         const phone = item.phone ? item.phone.trim() : '';
@@ -4683,11 +4779,11 @@
         const amtWords = (item.mode === 'Item') ? item.itemDetails : numberToTeluguWords(item.amount);
 
         if (tmpl === 'TEMPLE') {
-            return `స్వామివారి భక్తులు ${villageText}${personDescr}సమర్పించిన చందా ${amtWords}. వీరికి మరియు వీరి కుటుంబ సభ్యులకు స్వామివారి ఆశీస్సులు సదా ఉండాలని కోరుకుంటున్నాము.`;
+            return `స్వామివారి భక్తులు ${villageText}${personDescr}సమర్పించిన చందా ${amtWords}. ${getBlessingSentenceTe()}`;
         } else if (tmpl === 'WEDDING') {
-            return `నవదంపతులను ఆశీర్వదిస్తూ ${villageText}${personDescr}సమర్పించిన కానుక ${amtWords}. వీరికి మా హృదయపూర్వక ధన్యవాదాలు.`;
+            return `నవదంపతులను ఆశీర్వదిస్తూ ${villageText}${personDescr}సమర్పించిన కానుక ${amtWords}. ${getBlessingSentenceTe()}`;
         } else if (tmpl === 'FAST') {
-            return `${personDescr}, ${item.village || ''}, ${amtWords}.`;
+            return `${personDescr}, ${item.village || ''}, ${amtWords}. ${getBlessingSentenceTe()}`;
         } else {
             const prefix = document.getElementById('customPrefix').value.trim();
             const suffix = document.getElementById('customSuffix').value.trim();
@@ -4695,19 +4791,82 @@
         }
     }
 
+    function syncPlayerTemplate(val) {
+        const mainSel = document.getElementById('micTemplateSelect');
+        if (mainSel) mainSel.value = val;
+        updateAnnouncementTemplate();
+    }
+
+    function syncPlayerVoice(val) {
+        preferredVoiceGender = val === 'female' ? 'female' : 'male';
+        localStorage.setItem('chandalu_voice_gender', preferredVoiceGender);
+        const setSel = document.getElementById('voiceGenderSelect');
+        if (setSel) setSel.value = preferredVoiceGender;
+        updateAnnouncementPreview();
+    }
+
+    function syncListAudioPlayer() {
+        if (!micEntries || micEntries.length === 0) {
+            micEntries = [...entries];
+            currentMicIndex = 0;
+        }
+        const lapSel = document.getElementById('lapTemplateSelect');
+        const mainSel = document.getElementById('micTemplateSelect');
+        if (lapSel && mainSel) lapSel.value = mainSel.value;
+        const lapVoice = document.getElementById('lapVoiceSelect');
+        if (lapVoice) lapVoice.value = preferredVoiceGender;
+        const lapSpeed = document.getElementById('lapSpeedVal');
+        if (lapSpeed) lapSpeed.innerText = speechSpeed.toFixed(2) + 'x';
+        updateAnnouncementPreview();
+    }
+
     function updateAnnouncementPreview() {
-        if (micEntries.length === 0) {
-            document.getElementById('teleDonorCounter').innerText = "దాతలు: 0 / 0";
-            document.getElementById('teleAnnounceText').innerText = "చదవడానికి ఎంట్రీలు ఏమీ లేవు.";
-            document.getElementById('teleDetails').innerText = "ఊరు: - | మొత్తం: ₹0";
+        const lapCounter = document.getElementById('lapCounter');
+        const lapTitle = document.getElementById('lapDonorTitle');
+        const lapPreview = document.getElementById('lapScriptPreview');
+        const lapCache = document.getElementById('lapCacheTag');
+        const lapBadge = document.getElementById('lapStatusBadge');
+
+        if (!micEntries || micEntries.length === 0) {
+            const elC = document.getElementById('teleDonorCounter');
+            const elT = document.getElementById('teleAnnounceText');
+            const elD = document.getElementById('teleDetails');
+            if (elC) elC.innerText = "దాతలు: 0 / 0";
+            if (elT) elT.innerText = "చదవడానికి ఎంట్రీలు ఏమీ లేవు.";
+            if (elD) elD.innerText = "ఊరు: - | మొత్తం: ₹0";
+            if (lapCounter) lapCounter.innerText = "దాత: 0 / 0";
+            if (lapTitle) lapTitle.innerText = "ఇంకా దాతలు లేరు";
+            if (lapPreview) lapPreview.innerText = "";
+            if (lapBadge) lapBadge.innerText = "ఖాళీ";
+            updateCustomVoiceUI();
             return;
         }
 
+        if (currentMicIndex >= micEntries.length) currentMicIndex = 0;
+        if (currentMicIndex < 0) currentMicIndex = 0;
+
         const item = micEntries[currentMicIndex];
-        document.getElementById('teleDonorCounter').innerText = `దాత: ${currentMicIndex + 1} / ${micEntries.length}`;
-        document.getElementById('teleAnnounceText').innerText = buildAnnouncementText(item);
-        const amtStr = item.mode === 'Item' ? `🎁 ${item.itemDetails}` : `₹${item.amount}`;
-        document.getElementById('teleDetails').innerText = `ఊరు: ${item.village || '-'} | మొత్తం: ${amtStr}`;
+        const script = buildAnnouncementText(item);
+        const amtStr = item.mode === 'Item' ? `🎁 ${item.itemDetails}` : `₹${Number(item.amount).toLocaleString('en-IN')}`;
+        const elC = document.getElementById('teleDonorCounter');
+        const elT = document.getElementById('teleAnnounceText');
+        const elD = document.getElementById('teleDetails');
+        if (elC) elC.innerText = `దాత: ${currentMicIndex + 1} / ${micEntries.length}`;
+        if (elT) elT.innerText = script;
+        if (elD) elD.innerText = `ఊరు: ${item.village || '-'} | మొత్తం: ${amtStr}`;
+
+        if (lapCounter) lapCounter.innerText = `దాత: ${currentMicIndex + 1} / ${micEntries.length}`;
+        if (lapTitle) lapTitle.innerText = `${item.name} • ${item.village || '-'} • ${amtStr}`;
+        if (lapPreview) lapPreview.innerText = script;
+        if (lapCache) {
+            if (hasCustomRecording(String(item.id))) {
+                lapCache.innerText = '🎙️ మీ స్వంత వాయిస్ (Offline)';
+            } else if (isSpeechTextLikelyCached(script)) {
+                lapCache.innerText = '📦 సేవ్ అయింది (Instant)';
+            } else {
+                lapCache.innerText = '☁️ మొదటిసారి ప్రాసెస్ అవుతుంది';
+            }
+        }
         updateCustomVoiceUI();
     }
 
@@ -4731,31 +4890,36 @@
         const recBtn = document.getElementById('btnCustomRecord');
         const playBtn = document.getElementById('btnCustomPlay');
         const delBtn = document.getElementById('btnCustomDelete');
-        if (!statusEl || !recBtn) return;
+        const lapRec = document.getElementById('lapBtnRecord');
+        const lapPlay = document.getElementById('lapBtnPlayOwn');
+        const lapDel = document.getElementById('lapBtnDeleteOwn');
 
         const key = getCurrentVoiceKey();
         if (_isCustomVoiceRecording) {
-            statusEl.innerText = '🔴 రికార్డ్ అవుతోంది...';
-            statusEl.style.color = '#dc2626';
-            recBtn.innerText = '⏹️ రికార్డ్ ఆపు';
-            recBtn.style.background = '#1f2937';
+            if (statusEl) { statusEl.innerText = '🔴 రికార్డ్ అవుతోంది...'; statusEl.style.color = '#dc2626'; }
+            if (recBtn) { recBtn.innerText = '⏹️ రికార్డ్ ఆపు'; recBtn.style.background = '#1f2937'; }
             if (playBtn) playBtn.style.display = 'none';
             if (delBtn) delBtn.style.display = 'none';
+            if (lapRec) { lapRec.innerText = '⏹️ ఆపు'; lapRec.style.background = '#1f2937'; }
+            if (lapPlay) lapPlay.style.display = 'none';
+            if (lapDel) lapDel.style.display = 'none';
             return;
         }
-        recBtn.innerText = '🔴 రికార్డ్ చేయి';
-        recBtn.style.background = '#dc2626';
+        if (recBtn) { recBtn.innerText = '🔴 రికార్డ్ చేయి'; recBtn.style.background = '#dc2626'; }
+        if (lapRec) { lapRec.innerText = '🔴 రికార్డ్ చేయి'; lapRec.style.background = '#dc2626'; }
         const exists = hasCustomRecording(key);
         if (exists) {
-            statusEl.innerText = '✅ మీ వాయిస్ సేవ్ చేయబడింది (ఆఫ్‌లైన్)';
-            statusEl.style.color = '#047857';
+            if (statusEl) { statusEl.innerText = '✅ మీ వాయిస్ సేవ్ చేయబడింది (ఆఫ్‌లైన్)'; statusEl.style.color = '#047857'; }
             if (playBtn) playBtn.style.display = 'inline-flex';
             if (delBtn) delBtn.style.display = 'inline-flex';
+            if (lapPlay) lapPlay.style.display = 'inline-flex';
+            if (lapDel) lapDel.style.display = 'inline-flex';
         } else {
-            statusEl.innerText = 'రికార్డింగ్ లేదు';
-            statusEl.style.color = '#64748b';
+            if (statusEl) { statusEl.innerText = 'రికార్డింగ్ లేదు'; statusEl.style.color = '#64748b'; }
             if (playBtn) playBtn.style.display = 'none';
             if (delBtn) delBtn.style.display = 'none';
+            if (lapPlay) lapPlay.style.display = 'none';
+            if (lapDel) lapDel.style.display = 'none';
         }
     }
 
@@ -4932,15 +5096,24 @@
         }
 
         if (currentLang === 'te') {
-            spokenText = `${villageText}${personDescr}సమర్పించిన కానుక ${amtWords}. వీరికి మా హృదయపూర్వక ధన్యవాదాలు.`;
+            spokenText = `${villageText}${personDescr}సమర్పించిన కానుక ${amtWords}. ${getBlessingSentenceTe()}`;
         } else {
             let relDescEn = item.name;
             if (item.father) {
                 relDescEn = item.relation === 'husband' ? `Mrs. ${item.name}, wife of ${item.father}` : `${item.name}, child of ${item.father}`;
             }
-            spokenText = `Thank you ${relDescEn} from ${item.village || 'our town'} for the generous gift of ${item.mode === 'Item' ? item.itemDetails : item.amount + ' rupees'}.`;
+            spokenText = `Generous offering by ${relDescEn} from ${item.village || 'our town'}: ${item.mode === 'Item' ? item.itemDetails : item.amount + ' rupees'}. ${getBlessingSentenceEn()}`;
         }
 
+        const mIdx = micEntries.findIndex(e => e.id === id);
+        if (mIdx !== -1) {
+            currentMicIndex = mIdx;
+            updateAnnouncementPreview();
+        }
+        if (hasCustomRecording(String(id))) {
+            window.AndroidBridge.playCustomVoiceRecording(String(id), speechSpeed);
+            return;
+        }
         speakText(spokenText);
     }
 
@@ -5048,6 +5221,8 @@
 
     function toggleAutoPlay() {
         isAutoPlaying = !isAutoPlaying;
+        const lapAuto = document.getElementById('lapAutoBtn');
+        if (lapAuto) lapAuto.classList.toggle('active', isAutoPlaying);
         const autoBtn = document.getElementById('autoPlayBtn');
         if (isAutoPlaying) {
             autoBtn.innerText = "⏹️ ఆటో ఆపు";
@@ -5073,6 +5248,8 @@
     function updateSpeechSpeedDisplay() {
         const el = document.getElementById('currentSpeedVal');
         if (el) el.innerText = speechSpeed.toFixed(2) + "x";
+        const lapSpeed = document.getElementById('lapSpeedVal');
+        if (lapSpeed) lapSpeed.innerText = speechSpeed.toFixed(2) + "x";
     }
 
     /* ══════════════════════════════════════════════════
@@ -5190,6 +5367,8 @@
     function populateSettingsFields() {
         document.getElementById('setEventTitleInput').value = eventTitle;
         document.getElementById('setEventSubInput').value = eventSubtitle;
+        const dInp = document.getElementById('setBlessingDeityInput');
+        if (dInp) dInp.value = blessingDeity;
         document.getElementById('setUpiIdInput').value = upiId;
         document.getElementById('setUpiNameInput').value = upiName;
         const oc = document.getElementById('setOpeningCashInput');
@@ -5226,14 +5405,19 @@
     }
 
     function previewSelectedVoice() {
-        const sample = "ఓం నమః శివాయ. మన ఆలయ వార్షికోత్సవ చందాల కార్యక్రమంలో భాగంగా దాతలందరికీ హృదయపూర్వక ధన్యవాదాలు.";
+        const sample = `ఓం నమః శివాయ. మన ఆలయ వార్షికోత్సవ చందాల కార్యక్రమంలో పాల్గొన్న దాతలందరికీ... ${getBlessingSentenceTe()}`;
         speakText(sample);
         showToast('🎙️ సహజ తెలుగు వాయిస్ ప్లే అవుతోంది...', 'info', 2200);
     }
 
     window.onNaturalVoicePlayed = function(source) {
+        if (_lastSpokenText) {
+            markSpeechTextCached(_lastSpokenText);
+            const lapCache = document.getElementById('lapCacheTag');
+            if (lapCache) lapCache.innerText = '📦 సేవ్ అయింది (Instant)';
+        }
+        const lapBadge = document.getElementById('lapStatusBadge');
         const el = document.getElementById('voiceActiveSourceLabel');
-        if (!el) return;
         const map = {
             neural_male: '🟢 ప్లే అవుతోంది: Mohan Neural (Studio Male)',
             neural_female: '🟢 ప్లే అవుతోంది: Shruti Neural (Studio Female)',
@@ -5242,7 +5426,16 @@
             cloud_natural: '🔵 ప్లే అవుతోంది: Cloud Natural Telugu (Direct)',
             cache_cloud: '📦 ఆఫ్‌లైన్ క్యాష్: Cloud Natural Telugu'
         };
-        el.innerText = map[source] || ('🎙️ ' + source);
+        if (el) el.innerText = map[source] || ('🎙️ ' + source);
+        const shortMap = {
+            neural_male: '🟢 Mohan Neural',
+            neural_female: '🟢 Shruti Neural',
+            cache_male: '📦 Cached Male',
+            cache_female: '📦 Cached Female',
+            cloud_natural: '🔵 Cloud Telugu',
+            cache_cloud: '📦 Cached'
+        };
+        if (lapBadge) lapBadge.innerText = shortMap[source] || 'ప్లే';
     };
 
     function saveOpeningBalances() {
@@ -5386,6 +5579,11 @@
     function saveEventFromSettings() {
         const title = document.getElementById('setEventTitleInput').value.trim();
         const sub = document.getElementById('setEventSubInput').value.trim();
+        const deityInp = document.getElementById('setBlessingDeityInput');
+        if (deityInp && deityInp.value.trim()) {
+            blessingDeity = deityInp.value.trim();
+            localStorage.setItem('chandalu_blessing_deity', blessingDeity);
+        }
 
         if (title) {
             eventTitle = title;

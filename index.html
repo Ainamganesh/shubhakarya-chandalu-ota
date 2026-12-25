@@ -8,7 +8,7 @@
     <script src="jspdf.umd.min.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <style>
         /* ══════════════════════════════════════════════════
            PREMIUM FUNDS V2 — iPHONE-INSPIRED SOFT 3D NEUMORPHIC SYSTEM
@@ -2113,7 +2113,7 @@
             <div class="settings-section" style="background:#f0f9ff;border-color:#bae6fd;">
                 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
                     <div class="settings-section-title" style="color:#0369a1;margin:0;">🚀 ఆటోమేటిక్ లైవ్ అప్‌డేట్ (In-App OTA)</div>
-                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.7.0</span>
+                    <span id="otaStatusBadge" style="font-size:0.65rem;font-weight:800;padding:2px 7px;border-radius:10px;background:#e0f2fe;color:#0369a1;">v2.7.1</span>
                 </div>
                 <div id="otaVersionMeta" style="font-size:0.72rem;color:#334155;margin-bottom:6px;line-height:1.4;">
                     వెర్షన్ వివరాలు లోడ్ అవుతున్నాయి...
@@ -2200,7 +2200,7 @@
         <div style="font-size:1.1rem;font-weight:900;color:var(--text);margin:2px 0 12px;" id="qrEventTitle">శ్రీను గారి వివాహ కానుకలు</div>
 
         <div style="background:#ffffff;padding:14px;border-radius:18px;display:inline-block;box-shadow:var(--shadow-soft-card);border:2px solid var(--gold-border);">
-            <img id="qrDisplayImg" src="" alt="UPI QR" style="width:230px;height:230px;display:block;border-radius:8px;" onerror="handleQrImageError()">
+            <img id="qrDisplayImg" alt="UPI QR" style="width:230px;height:230px;display:none;border-radius:8px;" onerror="handleQrImageError()">
             <div id="qrOfflineFallback" style="display:none;width:230px;padding:18px 12px;text-align:center;background:#fff7ed;border:1px dashed #d97706;border-radius:8px;color:#92400e;font-size:0.84rem;line-height:1.45;">
                 📴 <b>ఆఫ్‌లైన్ మోడ్</b><br>QR కోడ్ లోడ్ చేయడానికి ఇంటర్నెట్ అవసరం.<br>క్రింది UPI ID ను కాపీ చేసి చెల్లించవచ్చు.
             </div>
@@ -2861,7 +2861,7 @@
     let customClips = loadJsonArraySafe('chandalu_custom_clips');
     let preferredVoiceEngine = 'HUMAN';
     let preferredVoiceGender = localStorage.getItem('chandalu_voice_gender') || 'male';
-    let speechSpeed = parseFloat(localStorage.getItem('chandalu_speech_speed')) || 0.90;
+    let speechSpeed = parseFloat(localStorage.getItem('chandalu_speech_speed')) || 0.95;
     let currentLang = localStorage.getItem('chandalu_lang') || 'te';
     let _lastSpokenText = '';
     let _lastSpokenCallback = null;
@@ -2869,8 +2869,15 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '2.7.0';
+    const BUILTIN_WEB_VERSION = '2.7.1';
+    const BUILTIN_WEB_VERSION_CODE = 10;
     let _cachedSpeechKeys = loadJsonArraySafe('chandalu_cached_speech_keys');
+    // Confirm healthy OTA boot immediately (before external fonts/images wait for window.onload)
+    try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.confirmOtaBoot === 'function') {
+            window.AndroidBridge.confirmOtaBoot();
+        }
+    } catch (_) {}
 
     function getBlessingSentenceTe() {
         const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
@@ -6382,9 +6389,15 @@
             try {
                 const info = JSON.parse(window.AndroidBridge.getOtaInfoJson() || '{}');
                 const modeLabel = info.loadedFromOta ? 'OTA Live' : 'Built-in APK';
-                metaEl.innerText = `APK: v${info.nativeVersionName || BUILTIN_WEB_VERSION} (${info.nativeVersionCode || 2}) | Web UI: v${info.activeWebVersion || BUILTIN_WEB_VERSION} (${modeLabel})`;
-                if (badgeEl) badgeEl.innerText = 'v' + (info.activeWebVersion || BUILTIN_WEB_VERSION);
+                metaEl.innerText = `Running: v${BUILTIN_WEB_VERSION} (${modeLabel}) | APK: v${info.nativeVersionName || '2.2.0'} (${info.nativeVersionCode || 4}) | Saved: v${info.activeWebVersion || BUILTIN_WEB_VERSION}`;
+                if (badgeEl) badgeEl.innerText = 'v' + BUILTIN_WEB_VERSION;
                 if (rbBtn) rbBtn.style.display = (info.loadedFromOta || info.hasPreviousOta) ? 'inline-flex' : 'none';
+                const applyBtnEl = document.getElementById('btnApplyOta');
+                if (applyBtnEl && Number(info.activeWebVersionCode || 0) > BUILTIN_WEB_VERSION_CODE) {
+                    _pendingOtaInfo = { status: 'WEB_UPDATE_READY', remoteWebVersion: info.activeWebVersion };
+                    applyBtnEl.style.display = 'inline-flex';
+                    applyBtnEl.innerText = '✨ రీలోడ్ (v' + info.activeWebVersion + ')';
+                }
             } catch (_) {}
         } else {
             metaEl.innerText = `Web Preview: v${BUILTIN_WEB_VERSION} (OTA Android APK లో పనిచేస్తుంది)`;
@@ -6456,6 +6469,12 @@
             if (applyBtn) applyBtn.style.display = 'inline-flex';
             showToast(`🚀 కొత్త అప్‌డేట్ v${payload.remoteWebVersion} అందుబాటులో ఉంది! సెట్టింగ్స్ → OTA లో అప్‌డేట్ చేయండి.`, 'success', 5000);
         } else if (payload.status === 'UP_TO_DATE') {
+            // If newer bundle was already silently downloaded into disk but not yet reloaded on screen, reload now!
+            if (Number(payload.activeWebVersionCode || 0) > BUILTIN_WEB_VERSION_CODE && window.AndroidBridge && typeof window.AndroidBridge.reloadOtaNow === 'function') {
+                showToast(`✨ కొత్త అప్‌డేట్ v${payload.activeWebVersion} రీలోడ్ అవుతోంది...`, 'success', 2500);
+                setTimeout(() => { try { window.AndroidBridge.reloadOtaNow(); } catch (_) {} }, 350);
+                return;
+            }
             _pendingOtaInfo = null;
             if (applyBtn) applyBtn.style.display = 'none';
             if (notesEl) notesEl.style.display = 'none';

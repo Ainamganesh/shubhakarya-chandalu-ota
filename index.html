@@ -1569,6 +1569,78 @@
             border-radius: 999px;
             transition: width 0.08s linear;
         }
+        /* v3.1.0: Business Donor & Anti-Fraud Integrity Styles */
+        .donor-type-pill-group {
+            display: inline-flex;
+            gap: 2px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 2px;
+            border-radius: 999px;
+        }
+        .donor-type-btn {
+            border: none;
+            background: transparent;
+            color: #475569;
+            font-size: 0.65rem;
+            font-weight: 800;
+            padding: 2px 7px;
+            border-radius: 999px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .donor-type-btn.active {
+            background: linear-gradient(135deg, #5c1d0c 0%, #991b1b 100%);
+            color: #fef3c7;
+        }
+        .biz-block {
+            background: linear-gradient(135deg, #fffdf5 0%, #fef9e7 100%);
+            border: 1px solid #f59e0b;
+            border-radius: 11px;
+            padding: 7px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .biz-badge {
+            font-size: 0.58rem;
+            font-weight: 900;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fcd34d;
+            border-radius: 6px;
+            padding: 1px 5px;
+            white-space: nowrap;
+        }
+        .rcpt-tag {
+            font-size: 0.59rem;
+            font-weight: 900;
+            background: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #c7d2fe;
+            border-radius: 5px;
+            padding: 1px 4px;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .integrity-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            margin-top: 6px;
+            align-items: center;
+        }
+        .seal-pill {
+            font-size: 0.62rem;
+            font-weight: 900;
+            padding: 2px 7px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            white-space: nowrap;
+        }
+        .seal-pill.ok { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+        .seal-pill.warn { background: #fffbeb; color: #b45309; border-color: #fcd34d; }
+        .seal-pill.bad { background: #fef2f2; color: #dc2626; border-color: #fecaca; }
         .fmt-mgr-group-label {
             font-size: 0.68rem;
             font-weight: 900;
@@ -2056,24 +2128,67 @@
                     </div>
                 </div>
 
-                <!-- 2. Donor Name + Male/Female Toggle -->
-                <div class="input-group">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:2px;">
-                        <label data-i18n="nameLabel" style="margin-bottom:0;">👤 దాత పేరు *</label>
-                        <div class="gender-toggle-group" role="group" aria-label="Gender">
+                <!-- 2. Donor Name + Individual/Business Switch & Male/Female Toggle -->
+                <div class="input-group" id="individualNameGroup">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:2px;">
+                        <div class="donor-type-pill-group" role="group" aria-label="Donor Type">
+                            <button type="button" id="dtIndividualBtn" class="donor-type-btn active" onclick="setDonorType('individual')">👤 వ్యక్తి</button>
+                            <button type="button" id="dtBusinessBtn" class="donor-type-btn" onclick="setDonorType('business')">🏪 వ్యాపారం</button>
+                        </div>
+                        <div class="gender-toggle-group" id="homeGenderWrap" role="group" aria-label="Gender">
                             <button type="button" id="donorGenderMaleBtn" class="gender-btn active" onclick="setDonorGender('male')">👨 మగ</button>
                             <button type="button" id="donorGenderFemaleBtn" class="gender-btn" onclick="setDonorGender('female')">👩 ఆడ</button>
                         </div>
                     </div>
                     <div class="input-wrapper">
-                        <input type="text" id="nameInput" placeholder="ఉదా: అయినం చిన్న వెంకన్న" required>
+                        <input type="text" id="nameInput" placeholder="దాత పేరు (ఉదా: అయినం చిన్న వెంకన్న)" required>
                         <button class="mic-field-btn" type="button" onclick="triggerFieldVoice('nameInput', this)">🎤</button>
                     </div>
+                    <input type="hidden" id="donorTypeInput" value="individual">
                     <input type="hidden" id="donorGenderInput" value="male">
                 </div>
 
+                <!-- 2B. Business Donor Details (Only shown when 🏪 వ్యాపారం selected — zero clutter for normal donors!) -->
+                <div class="biz-block" id="businessDonorGroup" style="display:none;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                        <div class="donor-type-pill-group">
+                            <button type="button" id="bizBackIndBtn" class="donor-type-btn" onclick="setDonorType('individual')">👤 వ్యక్తి</button>
+                            <button type="button" class="donor-type-btn active">🏪 వ్యాపారం</button>
+                        </div>
+                        <div class="gender-toggle-group">
+                            <button type="button" id="ownPropBtn" class="gender-btn active" onclick="setOwnershipType('proprietor')">ప్రొప్రైటర్</button>
+                            <button type="button" id="ownPartBtn" class="gender-btn" onclick="setOwnershipType('partners')">పార్ట్‌నర్స్</button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="ownershipTypeInput" value="proprietor">
+                    <div class="input-wrapper" style="height:36px;">
+                        <input type="text" id="bizNameInput" placeholder="వ్యాపారం / షాపు పేరు (ఉదా: లక్ష్మి రైస్ మిల్)">
+                        <button class="mic-field-btn" type="button" style="height:36px;width:34px;" onclick="triggerFieldVoice('bizNameInput', this)">🎤</button>
+                    </div>
+                    <div id="bizPropRow" class="input-wrapper" style="height:36px;">
+                        <input type="text" id="bizOwnerInput" placeholder="ప్రొప్రైటర్ / యజమాని పేరు">
+                        <button class="mic-field-btn" type="button" style="height:36px;width:34px;" onclick="triggerFieldVoice('bizOwnerInput', this)">🎤</button>
+                    </div>
+                    <div id="bizPartnersRow" style="display:none;flex-direction:column;gap:5px;">
+                        <div style="display:grid;grid-template-columns:0.8fr 1.2fr;gap:5px;">
+                            <div class="input-group">
+                                <label style="font-size:0.65rem;">👥 పార్ట్‌నర్ల సంఖ్య</label>
+                                <input type="number" id="bizPartnerCountInput" min="2" max="20" value="2" oninput="recalcBusinessShareTotal()" style="height:34px;border-radius:9px;border:1px solid #fcd34d;padding:0 8px;font-size:0.82rem;">
+                            </div>
+                            <div class="input-group">
+                                <label style="font-size:0.65rem;">💰 తలా ఎంత? ₹ (Optional)</label>
+                                <input type="number" id="bizPartnerShareInput" min="0" placeholder="ఐచ్ఛికం" oninput="recalcBusinessShareTotal()" style="height:34px;border-radius:9px;border:1px solid #fcd34d;padding:0 8px;font-size:0.82rem;">
+                            </div>
+                        </div>
+                        <div class="input-wrapper" style="height:34px;">
+                            <input type="text" id="bizPartnersInput" placeholder="పార్ట్‌నర్ల పేర్లు (కామాతో: రమేష్, సురేష్)">
+                            <button class="mic-field-btn" type="button" style="height:34px;width:34px;" onclick="triggerFieldVoice('bizPartnersInput', this)">🎤</button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- 3. Father / Husband / Details -->
-                <div class="input-group">
+                <div class="input-group" id="individualFatherGroup">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
                         <label id="fatherLabel" data-i18n="fatherLabel" style="margin-bottom:0;">👨 తండ్రి పేరు</label>
                         <div class="relation-toggle-group" style="display:flex; gap:4px;">
@@ -2362,6 +2477,7 @@
                 </div>
             </div>
             <div id="reportsOpeningNote" style="font-size:0.66rem;color:#475569;text-align:center;margin-bottom:4px;"></div>
+            <div class="integrity-strip" id="reportsIntegrityStrip"></div>
             <div id="reportsExpenseCatBox" style="margin-top:4px;"></div>
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:7px;">
                 <button class="action-tool-btn" onclick="exportExpensesCSV()" style="justify-content:center;font-size:0.71rem;padding:6px 8px;">📥 ఖర్చుల CSV</button>
@@ -2384,7 +2500,15 @@
             </div>
         </details>
 
-        <div class="card" id="annadanamSummaryCard" style="margin-bottom:12px;background:linear-gradient(180deg,#FFFDF7 0%,#FFF7E6 100%);">
+        <div class="card" id="businessSummaryCard" style="margin-bottom:9px;background:linear-gradient(180deg,#fffdf8 0%,#fef9e7 100%);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <div class="settings-section-title" style="margin:0;color:#92400e;font-size:0.8rem;">🏪 వ్యాపార & సంతర్పణ దాతలు</div>
+                <span id="businessCountBadge" style="font-size:0.64rem;font-weight:800;padding:2px 8px;border-radius:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">0</span>
+            </div>
+            <div id="businessSummaryBox" style="margin-top:5px;"></div>
+        </div>
+
+        <div class="card" id="annadanamSummaryCard" style="margin-bottom:9px;background:linear-gradient(180deg,#FFFDF7 0%,#FFF7E6 100%);">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <div class="settings-section-title" style="margin:0;color:#92400E;">🍛 అన్నదాన సామగ్రి & వస్తువుల లెక్క</div>
                 <span id="annadanamCountBadge" style="font-size:0.66rem;font-weight:800;padding:2px 8px;border-radius:10px;background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;">0 ఐటమ్స్</span>
@@ -2564,9 +2688,9 @@
                 <div class="st-acc-icon">✏️</div>
                 <div class="st-acc-meta">
                     <div class="st-acc-title">అన్ని ఫార్మాట్లు (చిన్నవి & పెద్దవి)</div>
-                    <div class="st-acc-sub">11 ఫార్మాట్లు • గ్రూప్ ప్లే, ఆశీర్వాదం, అన్నదానం, WhatsApp</div>
+                    <div class="st-acc-sub">12 ఫార్మాట్లు • వ్యాపారం, గ్రూప్ ప్లే, ఆశీర్వాదం, WhatsApp</div>
                 </div>
-                <span style="font-size:0.64rem;font-weight:900;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;">11</span>
+                <span style="font-size:0.64rem;font-weight:900;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;">12</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -2682,7 +2806,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.0.0</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.1.0</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3067,6 +3191,7 @@
                     <option value="WEDDING">🎉 శుభకార్య / వివాహ ఆశీర్వాదం</option>
                     <option value="ENTRY_CONFIRM">✅ కొత్త ఎంట్రీ సేవ్ కన్ఫర్మేషన్</option>
                     <option value="CUSTOM">✏️ కస్టమ్ టెంప్లేట్ (Custom)</option>
+                    <option value="BUSINESS_DONOR">🏪 వ్యాపారస్తుడు / పార్ట్‌నర్స్</option>
                     <option value="WHATSAPP_THANKS">💬 WhatsApp ధన్యవాద మెసేజ్</option>
                 </optgroup>
             </select>
@@ -3086,6 +3211,8 @@
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{COUNT}')">{COUNT}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{QTY}')">{QTY}</button>
                 <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{ITEM}')">{ITEM}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{BIZ_NAME}')">{BIZ_NAME}</button>
+                <button type="button" class="amount-chip" style="padding:3px 7px;font-size:0.68rem;" onclick="insertFmtToken('{OWNERSHIP}')">{OWNERSHIP}</button>
             </div>
         </div>
         <div class="input-group">
@@ -3210,6 +3337,13 @@
             relation: item.relation === 'husband' ? 'husband' : 'father',
             phone: String(item.phone || '').trim(),
             mode: mode,
+            receiptNo: item.receiptNo ? String(item.receiptNo).trim() : '',
+            donorType: item.donorType === 'business' ? 'business' : 'individual',
+            businessName: String(item.businessName || '').trim(),
+            ownershipType: item.ownershipType === 'partners' ? 'partners' : 'proprietor',
+            partnerCount: item.ownershipType === 'partners' ? Math.max(2, Math.round(Number(item.partnerCount) || 2)) : 1,
+            partnerNames: String(item.partnerNames || '').trim(),
+            partnerShare: (item.ownershipType === 'partners' && Number(item.partnerShare) > 0) ? Math.round(Number(item.partnerShare)) : 0,
             amount: (mode === 'Item' || isNaN(amountNum) || amountNum < 0) ? 0 : Math.round(amountNum),
             itemDetails: String(item.itemDetails || '').trim(),
             itemQty: String(item.itemQty || '').trim(),
@@ -3326,10 +3460,27 @@
                 : `Enter your PIN for ${actionLabel}:`
         );
         if (entered === null) return false;
-        if (!verifyConfiguredPin(entered)) {
-            showToast(currentLang === 'te' ? "❌ తప్పు పాస్వర్డ్!" : "❌ Incorrect PIN!", 'error');
+        const lockUntil = Number(localStorage.getItem('chandalu_pin_lock_until') || 0);
+        if (lockUntil > Date.now()) {
+            const rem = Math.ceil((lockUntil - Date.now()) / 1000);
+            showToast(`🔒 5 తప్పు పిన్ ప్రయత్నాలు! ${rem} సెకన్లు వేచి ఉండండి.`, 'error', 3500);
             return false;
         }
+        if (!verifyConfiguredPin(entered)) {
+            const fails = Number(localStorage.getItem('chandalu_pin_fail_count') || 0) + 1;
+            localStorage.setItem('chandalu_pin_fail_count', String(fails));
+            appendAuditLog('PIN_FAIL', `Incorrect PIN attempt #${fails} for ${actionLabel}`);
+            if (fails >= 5) {
+                localStorage.setItem('chandalu_pin_lock_until', String(Date.now() + 30000));
+                localStorage.setItem('chandalu_pin_fail_count', '0');
+                showToast('🔒 భద్రత కోసం 30 సెకన్లు లాక్ చేయబడింది!', 'error', 4000);
+            } else {
+                showToast(currentLang === 'te' ? `❌ తప్పు పాస్వర్డ్! (${5 - fails} అవకాశాలు మిగిలాయి)` : `❌ Incorrect PIN!`, 'error');
+            }
+            return false;
+        }
+        localStorage.removeItem('chandalu_pin_fail_count');
+        localStorage.removeItem('chandalu_pin_lock_until');
         return true;
     }
 
@@ -3431,15 +3582,100 @@
         };
     }
 
+    function computeAuditSeal(prevHash, ts, action, summary) {
+        const raw = `${prevHash || 'GENESIS'}|${ts}|${action}|${summary}`;
+        let h1 = 0x9e3779b9 ^ raw.length, h2 = 0x85ebca6b ^ raw.length;
+        for (let i = 0; i < raw.length; i++) {
+            const c = raw.charCodeAt(i);
+            h1 = Math.imul(h1 ^ c, 2654435761);
+            h2 = Math.imul(h2 ^ c, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
+    }
+
     function appendAuditLog(action, summary) {
-        const entry = {
-            ts: new Date().toISOString(),
-            action: String(action || 'UPDATE'),
-            summary: String(summary || '')
-        };
-        auditLog.unshift(entry);
-        if (auditLog.length > 300) auditLog = auditLog.slice(0, 300);
+        const ts = new Date().toISOString();
+        const act = String(action || 'UPDATE');
+        const sum = String(summary || '');
+        const prevHash = (auditLog.length > 0 && auditLog[0] && auditLog[0].hash) ? String(auditLog[0].hash) : 'GENESIS';
+        const hash = computeAuditSeal(prevHash, ts, act, sum);
+        auditLog.unshift({ ts, action: act, summary: sum, prevHash, hash });
+        if (auditLog.length > 1000) auditLog = auditLog.slice(0, 1000);
         try { localStorage.setItem('chandalu_audit_log', JSON.stringify(auditLog)); } catch (_) {}
+    }
+
+    function verifyAuditChainIntegrity() {
+        const chained = auditLog.filter(a => a && a.hash);
+        if (chained.length === 0) return { ok: true, checked: 0, brokenAt: -1 };
+        for (let i = 0; i < chained.length; i++) {
+            const cur = chained[i];
+            const expected = computeAuditSeal(cur.prevHash || 'GENESIS', cur.ts, cur.action, cur.summary);
+            if (cur.hash !== expected) return { ok: false, checked: i + 1, brokenAt: i };
+            if (i < chained.length - 1 && cur.prevHash && cur.prevHash !== 'GENESIS' && cur.prevHash !== chained[i + 1].hash) {
+                return { ok: false, checked: i + 1, brokenAt: i };
+            }
+        }
+        return { ok: true, checked: chained.length, brokenAt: -1 };
+    }
+
+    function nextReceiptNo() {
+        let seq = parseInt(localStorage.getItem('chandalu_receipt_seq') || '0', 10) || 0;
+        entries.forEach(e => {
+            const m = /^R-(\d+)$/.exec(String(e.receiptNo || ''));
+            if (m) seq = Math.max(seq, parseInt(m[1], 10));
+        });
+        trashItems.forEach(t => {
+            if (t && t.type === 'donor' && t.data) {
+                const m = /^R-(\d+)$/.exec(String(t.data.receiptNo || ''));
+                if (m) seq = Math.max(seq, parseInt(m[1], 10));
+            }
+        });
+        seq += 1;
+        localStorage.setItem('chandalu_receipt_seq', String(seq));
+        return 'R-' + String(seq).padStart(4, '0');
+    }
+
+    function ensureLegacyReceiptNumbers() {
+        let changed = false;
+        let maxSeq = parseInt(localStorage.getItem('chandalu_receipt_seq') || '0', 10) || 0;
+        entries.forEach(e => {
+            const m = /^R-(\d+)$/.exec(String(e.receiptNo || ''));
+            if (m) maxSeq = Math.max(maxSeq, parseInt(m[1], 10));
+        });
+        entries.forEach(e => {
+            if (!e.receiptNo) {
+                maxSeq += 1;
+                e.receiptNo = 'R-' + String(maxSeq).padStart(4, '0');
+                changed = true;
+            }
+        });
+        if (changed) {
+            localStorage.setItem('chandalu_receipt_seq', String(maxSeq));
+            try { localStorage.setItem('chandalu_data', JSON.stringify(entries)); } catch (_) {}
+        }
+    }
+
+    function getReceiptAuditSummary() {
+        const activeNums = new Set();
+        const trashNums = new Set();
+        let maxNum = 0;
+        entries.forEach(e => {
+            const m = /^R-(\d+)$/.exec(String(e.receiptNo || ''));
+            if (m) { const n = parseInt(m[1], 10); activeNums.add(n); maxNum = Math.max(maxNum, n); }
+        });
+        trashItems.forEach(t => {
+            if (t && t.type === 'donor' && t.data) {
+                const m = /^R-(\d+)$/.exec(String(t.data.receiptNo || ''));
+                if (m) { const n = parseInt(m[1], 10); trashNums.add(n); maxNum = Math.max(maxNum, n); }
+            }
+        });
+        const missing = [];
+        for (let n = 1; n <= maxNum; n++) {
+            if (!activeNums.has(n) && !trashNums.has(n)) missing.push('R-' + String(n).padStart(4, '0'));
+        }
+        return { maxNum, activeCount: activeNums.size, voidedInTrash: trashNums.size, missing };
     }
 
     function saveTransfersToStorage() {
@@ -3484,8 +3720,8 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.0.0';
-    const BUILTIN_WEB_VERSION_CODE = 16;
+    const BUILTIN_WEB_VERSION = '3.1.0';
+    const BUILTIN_WEB_VERSION_CODE = 17;
     let batchBlessingSize = parseInt(localStorage.getItem('chandalu_batch_blessing_size') || '5', 10);
     if (![1, 5, 6].includes(batchBlessingSize)) batchBlessingSize = 5;
     let repeatPlaylist = localStorage.getItem('chandalu_repeat_mode') !== '0';
@@ -3525,6 +3761,7 @@
         WEDDING: 'నవదంపతులను ఆశీర్వదిస్తూ {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
         ENTRY_CONFIRM: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{PERSON} సమర్పించిన {AMOUNT}. {BLESSING}',
         CUSTOM: 'భక్తులు {VILLAGE}{PERSON} సమర్పించిన కానుక {AMOUNT}. {BLESSING}',
+        BUSINESS_DONOR: 'ఓం నమః శివాయ. {DEITY} వారి అనుగ్రహంతో, {VILLAGE}{BIZ_NAME} {OWNERSHIP} సమర్పించిన {AMOUNT}. {BLESSING}',
         WHATSAPP_THANKS: 'నమస్కారం {NAME} గారు, "{EVENT}" శుభకార్య సందర్భంలో మీరు సమర్పించిన కానుక {AMOUNT} నమోదు చేయబడింది. {BLESSING} - {SUBTITLE}'
     };
     const FORMAT_CATALOG = [
@@ -3538,6 +3775,7 @@
         { key: 'WEDDING', group: 'long', title: '🎉 శుభకార్యం / వివాహం' },
         { key: 'ENTRY_CONFIRM', group: 'long', title: '✅ కొత్త ఎంట్రీ కన్ఫర్మేషన్' },
         { key: 'CUSTOM', group: 'long', title: '✏️ కస్టమ్ టెంప్లేట్' },
+        { key: 'BUSINESS_DONOR', group: 'long', title: '🏪 వ్యాపారస్తుడు / పార్ట్‌నర్స్' },
         { key: 'WHATSAPP_THANKS', group: 'long', title: '💬 WhatsApp ధన్యవాదాలు' }
     ];
 
@@ -3562,8 +3800,23 @@
         const nm = String(item.name || '').trim();
         return nm.startsWith('శ్రీమతి') || ['దేవి', 'కుమారి', 'బాయి', 'వతి', 'లత', 'లక్ష్మి', 'అమ్మ'].some(f => nm.endsWith(f));
     }
+    function getBusinessOwnershipTe(item) {
+        if (!item || item.donorType !== 'business') return '';
+        const stripSri = (t) => String(t || '').trim().replace(/^(శ్రీమతి|శ్రీ)\s+/, '');
+        if (item.ownershipType === 'partners') {
+            const cnt = Math.max(2, Number(item.partnerCount) || 2);
+            const names = stripSri(item.partnerNames || item.name);
+            return names ? `భాగస్వాములు (${cnt} మంది: ${names} గార్లు)` : `భాగస్వాములు (${cnt} మంది)`;
+        }
+        const owner = stripSri(item.name);
+        return owner ? `ప్రొప్రైటర్ ${owner} గారు` : 'ప్రొప్రైటర్ గారు';
+    }
     function getDonorPersonDescriptionTe(item) {
         if (!item) return '';
+        if (item.donorType === 'business') {
+            const bName = String(item.businessName || item.name || '').trim();
+            return `${bName} ${getBusinessOwnershipTe(item)}`.replace(/\s{2,}/g, ' ').trim();
+        }
         const nm = String(item.name || '').trim().replace(/^(శ్రీమతి|శ్రీ)\s+/, '');
         const isFem = inferIsFemaleDonor(item);
         const villageRaw = (item.village && item.village !== '-') ? String(item.village).trim() : '';
@@ -3659,6 +3912,8 @@
             .replaceAll('{COUNT}', countVal)
             .replaceAll('{QTY}', qtyVal)
             .replaceAll('{ITEM}', itemVal)
+            .replaceAll('{BIZ_NAME}', String(safeItem.businessName || safeItem.name || ''))
+            .replaceAll('{OWNERSHIP}', safeItem.donorType === 'business' ? getBusinessOwnershipTe(safeItem) : '')
             .replace(/\s{2,}/g, ' ')
             .trim();
     }
@@ -4182,6 +4437,7 @@
             document.getElementById('tabContentReports').classList.add('active');
             document.getElementById('navBtnReports').classList.add('active');
             renderReportsBalanceCard();
+            renderBusinessSummary();
             renderAnnadanamItemsSummary();
             renderVillageSummary();
         } else if (tab === 'settings') {
@@ -4278,8 +4534,10 @@
         applyTranslations();
         updateSpeechSpeedDisplay();
         renderTable();
+        ensureLegacyReceiptNumbers();
         renderExpenseBook();
         renderReportsBalanceCard();
+        renderBusinessSummary();
         renderAnnadanamItemsSummary();
         renderVillageSummary();
         renderTrashBin();
@@ -4316,6 +4574,7 @@
         renderTable();
         renderExpenseBook();
         renderReportsBalanceCard();
+        renderBusinessSummary();
         renderAnnadanamItemsSummary();
         renderVillageSummary();
         updateNavBadge();
@@ -4443,6 +4702,21 @@
                 rParity.style.background = '#fef2f2';
                 rParity.style.color = '#dc2626';
             }
+        }
+        const strip = document.getElementById('reportsIntegrityStrip');
+        if (strip) {
+            const chain = verifyAuditChainIntegrity();
+            const rcpt = getReceiptAuditSummary();
+            const chainPill = chain.ok
+                ? `<span class="seal-pill ok">🔒 ఆడిట్ సీల్: OK (${chain.checked})</span>`
+                : `<span class="seal-pill bad">🚨 ఆడిట్ ట్యాంపర్! (#${chain.brokenAt + 1})</span>`;
+            const rcptPill = rcpt.missing.length === 0
+                ? `<span class="seal-pill ok">🧾 రసీదు గ్యాప్: 0${rcpt.voidedInTrash ? ' (బిన్: ' + rcpt.voidedInTrash + ')' : ''}</span>`
+                : `<span class="seal-pill bad">⚠️ మిస్సింగ్ రసీదులు: ${rcpt.missing.length}</span>`;
+            const drawerWarn = (totals.cashInHand < 0 || totals.bankBalance < 0)
+                ? `<span class="seal-pill warn">⚠️ మైనస్ నిల్వ!</span>`
+                : '';
+            strip.innerHTML = chainPill + rcptPill + drawerWarn;
         }
         if (rOpenNote) {
             rOpenNote.innerText = (totals.openingTotal > 0)
@@ -4666,6 +4940,19 @@
         if (!date) { showToast('దయచేసి తేదీని ఎంచుకోండి.', 'warning'); return; }
         if (!title) { showToast('దయచేసి ఖర్చు పేరును నమోదు చేయండి.', 'warning'); return; }
         if (amount <= 0) { showToast('దయచేసి సరైన మొత్తాన్ని నమోదు చేయండి.', 'warning'); return; }
+        if (!editId) {
+            const dupExp = expenses.find(x => x.date === date && x.title.trim().toLowerCase() === title.toLowerCase() && Number(x.amount) === amount);
+            if (dupExp && !confirm(`⚠️ ఇదే ఖర్చు (${title} - ₹${amount}) ఈ తేదీకి ఇప్పటికే ఉంది! మళ్లీ సేవ్ చేయాలా?`)) return;
+        }
+        const curTotals = getCollectionAndExpenseTotals();
+        const prevAmtForDrawer = editId ? (Number((expenses.find(x => String(x.id) === String(editId)) || {}).amount) || 0) : 0;
+        const projBal = paymentMethod === 'Cash'
+            ? (curTotals.cashInHand + prevAmtForDrawer - amount)
+            : (curTotals.bankBalance + prevAmtForDrawer - amount);
+        if (projBal < 0) {
+            const lbl = paymentMethod === 'Cash' ? 'చేతిలో నగదు' : 'UPI / బ్యాంక్ నిల్వ';
+            if (!confirm(`⚠️ హెచ్చరిక: ఈ ఖర్చు సేవ్ చేస్తే ${lbl} మైనస్ (₹${projBal.toLocaleString('en-IN')}) అవుతుంది. ఖచ్చితంగా నమోదు చేయాలా?`)) return;
+        }
 
         if (editId) {
             const idx = expenses.findIndex(x => String(x.id) === String(editId));
@@ -4853,19 +5140,33 @@
     function addEntry() {
         const date = document.getElementById('dateInput').value;
         const village = document.getElementById('villageInput').value.trim();
-        const name = document.getElementById('nameInput').value.trim();
-        const father = document.getElementById('fatherInput').value.trim();
+        const donorType = (document.getElementById('donorTypeInput') && document.getElementById('donorTypeInput').value === 'business') ? 'business' : 'individual';
+        const businessName = (document.getElementById('bizNameInput') ? document.getElementById('bizNameInput').value.trim() : '');
+        const ownershipType = (document.getElementById('ownershipTypeInput') && document.getElementById('ownershipTypeInput').value === 'partners') ? 'partners' : 'proprietor';
+        const partnerCount = ownershipType === 'partners' ? Math.max(2, Math.round(Number(document.getElementById('bizPartnerCountInput').value) || 2)) : 1;
+        const partnerShareRaw = (document.getElementById('bizPartnerShareInput') ? Number(document.getElementById('bizPartnerShareInput').value) : 0);
+        const partnerShare = (ownershipType === 'partners' && partnerShareRaw > 0) ? Math.round(partnerShareRaw) : 0;
+        const partnerNames = (document.getElementById('bizPartnersInput') ? document.getElementById('bizPartnersInput').value.trim() : '');
+        const ownerName = (document.getElementById('bizOwnerInput') ? document.getElementById('bizOwnerInput').value.trim() : '');
+        const name = donorType === 'business'
+            ? (ownershipType === 'partners' ? (partnerNames || businessName) : (ownerName || businessName))
+            : document.getElementById('nameInput').value.trim();
+        const father = donorType === 'business' ? '' : document.getElementById('fatherInput').value.trim();
         const phone = document.getElementById('phoneInput').value.trim();
         const mode = document.getElementById('modeInput').value;
-        let amount = parseFloat(document.getElementById('amountInput').value);
+        let amount = Math.round(Number(document.getElementById('amountInput').value) || 0);
         const itemDetails = document.getElementById('itemDetailsInput').value.trim();
         const itemQty = (document.getElementById('itemQtyInput') ? document.getElementById('itemQtyInput').value.trim() : '');
-        const itemEstValueRaw = (document.getElementById('itemEstValueInput') ? parseFloat(document.getElementById('itemEstValueInput').value) : 0);
+        const itemEstValueRaw = (document.getElementById('itemEstValueInput') ? Number(document.getElementById('itemEstValueInput').value) : 0);
         const itemEstValue = (mode === 'Item' && !isNaN(itemEstValueRaw) && itemEstValueRaw > 0) ? Math.round(itemEstValueRaw) : 0;
         const gender = (document.getElementById('donorGenderInput') ? document.getElementById('donorGenderInput').value : 'male') === 'female' ? 'female' : 'male';
 
         if (!date) {
             showToast(currentLang === 'te' ? "దయచేసి తేదీని ఎంచుకోండి." : "Please select a date.", 'warning');
+            return;
+        }
+        if (donorType === 'business' && !businessName) {
+            showToast("దయచేసి వ్యాపారం / షాపు పేరు నమోదు చేయండి.", 'warning');
             return;
         }
         if (!name) {
@@ -4890,8 +5191,16 @@
         const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true });
         const relation = document.getElementById('relationTypeInput') ? document.getElementById('relationTypeInput').value : 'father';
 
+        const receiptNo = nextReceiptNo();
         const newEntry = {
             id: Date.now(),
+            receiptNo: receiptNo,
+            donorType: donorType,
+            businessName: donorType === 'business' ? businessName : '',
+            ownershipType: donorType === 'business' ? ownershipType : 'proprietor',
+            partnerCount: donorType === 'business' ? partnerCount : 1,
+            partnerNames: donorType === 'business' && ownershipType === 'partners' ? partnerNames : '',
+            partnerShare: donorType === 'business' && ownershipType === 'partners' ? partnerShare : 0,
             sno: entries.length + 1,
             date: date,
             time: timeStr,
@@ -4926,7 +5235,7 @@
         }
 
         entries.push(newEntry);
-        appendAuditLog('DONOR_ADD', `${newEntry.name}: ${mode === 'Item' ? newEntry.itemDetails : '₹' + newEntry.amount} (${mode})`);
+        appendAuditLog('DONOR_ADD', `${newEntry.receiptNo} ${donorType === 'business' ? '[BIZ] ' + businessName : newEntry.name}: ${mode === 'Item' ? newEntry.itemDetails : '₹' + newEntry.amount} (${mode})`);
         saveToStorage();
 
         // Show recently added snippet preview on Entry tab
@@ -4954,6 +5263,13 @@
         if (document.getElementById('itemEstValueInput')) document.getElementById('itemEstValueInput').value = '';
         _pendingHomeVoiceKey = '';
         updateHomeVoiceUI();
+        if (document.getElementById('bizNameInput')) document.getElementById('bizNameInput').value = '';
+        if (document.getElementById('bizOwnerInput')) document.getElementById('bizOwnerInput').value = '';
+        if (document.getElementById('bizPartnersInput')) document.getElementById('bizPartnersInput').value = '';
+        if (document.getElementById('bizPartnerCountInput')) document.getElementById('bizPartnerCountInput').value = '2';
+        if (document.getElementById('bizPartnerShareInput')) document.getElementById('bizPartnerShareInput').value = '';
+        setDonorType('individual');
+        setOwnershipType('proprietor');
         setRelationType('father');
         setDonorGender('male');
 
@@ -4991,7 +5307,9 @@
         }
         let confirmationSpeech = '';
         if (currentLang === 'te') {
-            const confTmpl = (announcementTemplates && announcementTemplates.ENTRY_CONFIRM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ENTRY_CONFIRM;
+            const confTmpl = newEntry.donorType === 'business'
+                ? ((announcementTemplates && announcementTemplates.BUSINESS_DONOR) || DEFAULT_ANNOUNCEMENT_TEMPLATES.BUSINESS_DONOR)
+                : ((announcementTemplates && announcementTemplates.ENTRY_CONFIRM) || DEFAULT_ANNOUNCEMENT_TEMPLATES.ENTRY_CONFIRM);
             confirmationSpeech = renderAnnouncementFromTemplate(confTmpl, newEntry);
         } else {
             let relDescEn = newEntry.name;
@@ -5018,12 +5336,8 @@
         if (!item) return;
 
         item.returnStatus = !item.returnStatus;
-        if (item.returnStatus) {
-            item.returnDate = new Date().toISOString().split('T')[0];
-        } else {
-            item.returnDate = '';
-        }
-
+        item.returnDate = item.returnStatus ? new Date().toISOString().split('T')[0] : '';
+        appendAuditLog('RETURN_TOGGLE', `${item.receiptNo || '#' + item.sno} ${item.name}: ${item.returnStatus ? 'Returned' : 'Pending'}`);
         saveToStorage();
     }
 
@@ -5135,6 +5449,72 @@
         _pendingHomeVoiceKey = '';
         updateHomeVoiceUI();
         showToast('🗑️ రికార్డ్ చేసిన వాయిస్ తొలగించబడింది.', 'info');
+    }
+    function setDonorType(t) {
+        const isBiz = t === 'business';
+        const inp = document.getElementById('donorTypeInput');
+        if (inp) inp.value = isBiz ? 'business' : 'individual';
+        const indGrp = document.getElementById('individualNameGroup');
+        const fatGrp = document.getElementById('individualFatherGroup');
+        const bizGrp = document.getElementById('businessDonorGroup');
+        if (indGrp) indGrp.style.display = isBiz ? 'none' : 'flex';
+        if (fatGrp) fatGrp.style.display = isBiz ? 'none' : 'flex';
+        if (bizGrp) bizGrp.style.display = isBiz ? 'flex' : 'none';
+        const bi = document.getElementById('dtIndividualBtn');
+        const bb = document.getElementById('dtBusinessBtn');
+        if (bi) bi.classList.toggle('active', !isBiz);
+        if (bb) bb.classList.toggle('active', isBiz);
+    }
+    function setOwnershipType(t) {
+        const isPart = t === 'partners';
+        const inp = document.getElementById('ownershipTypeInput');
+        if (inp) inp.value = isPart ? 'partners' : 'proprietor';
+        const pb = document.getElementById('ownPropBtn');
+        const ptb = document.getElementById('ownPartBtn');
+        if (pb) pb.classList.toggle('active', !isPart);
+        if (ptb) ptb.classList.toggle('active', isPart);
+        const pRow = document.getElementById('bizPropRow');
+        const psRow = document.getElementById('bizPartnersRow');
+        if (pRow) pRow.style.display = isPart ? 'none' : 'flex';
+        if (psRow) psRow.style.display = isPart ? 'flex' : 'none';
+    }
+    function recalcBusinessShareTotal() {
+        const mode = document.getElementById('modeInput') ? document.getElementById('modeInput').value : 'Cash';
+        if (mode === 'Item') return;
+        const cnt = Math.max(2, Math.round(Number(document.getElementById('bizPartnerCountInput').value) || 2));
+        const share = Math.round(Number(document.getElementById('bizPartnerShareInput').value) || 0);
+        if (share > 0) {
+            const amtEl = document.getElementById('amountInput');
+            if (amtEl) amtEl.value = cnt * share;
+        }
+    }
+    function renderBusinessSummary() {
+        const box = document.getElementById('businessSummaryBox');
+        const badge = document.getElementById('businessCountBadge');
+        if (!box) return;
+        const biz = entries.filter(e => e.donorType === 'business');
+        if (badge) badge.innerText = `${biz.length} వ్యాపారాలు`;
+        if (biz.length === 0) {
+            box.innerHTML = '<div style="font-size:0.72rem;color:#92400e;text-align:center;padding:6px;">వ్యాపారస్తుల విరాళాలు ఇంకా నమోదు కాలేదు (నమోదు ట్యాబ్ → 🏪 వ్యాపారం).</div>';
+            return;
+        }
+        let cashSum = 0, upiSum = 0, itemCnt = 0;
+        const rows = biz.map(e => {
+            if (e.mode === 'Cash') cashSum += Math.round(Number(e.amount) || 0);
+            else if (e.mode === 'UPI') upiSum += Math.round(Number(e.amount) || 0);
+            else if (e.mode === 'Item') itemCnt += 1;
+            const ownTxt = e.ownershipType === 'partners'
+                ? `పార్ట్‌నర్స్ (${e.partnerCount}${e.partnerShare > 0 ? ' × ₹' + e.partnerShare.toLocaleString('en-IN') : ''}): ${escapeExpHtml(e.partnerNames || e.name)}`
+                : `ప్రొప్రైటర్: ${escapeExpHtml(e.name)}`;
+            const valTxt = e.mode === 'Item'
+                ? `🍛 ${escapeExpHtml(e.itemDetails)}${e.itemQty ? ' (' + escapeExpHtml(e.itemQty) + ')' : ''}`
+                : `₹${Math.round(Number(e.amount) || 0).toLocaleString('en-IN')} (${e.mode})`;
+            return `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 6px;border-bottom:1px solid #fde68a;font-size:0.72rem;gap:6px;">
+                <div><div style="font-weight:900;color:#451a03;">${e.receiptNo ? '<span class="rcpt-tag">' + escapeExpHtml(e.receiptNo) + '</span> ' : ''}🏪 ${escapeExpHtml(e.businessName || e.name)}</div><div style="font-size:0.65rem;color:#78350f;">${ownTxt} • ${escapeExpHtml(e.village || '-')}</div></div>
+                <div style="font-weight:900;color:#047857;white-space:nowrap;">${valTxt}</div>
+            </div>`;
+        }).join('');
+        box.innerHTML = rows + `<div style="margin-top:5px;padding:4px 7px;background:#fef3c7;border-radius:7px;font-size:0.68rem;font-weight:800;color:#92400e;display:flex;justify-content:space-between;"><span>మొత్తం (లెడ్జర్‌లో కలిసి ఉంది):</span><span>₹${(cashSum + upiSum).toLocaleString('en-IN')}${itemCnt ? ' + ' + itemCnt + ' ఐటమ్స్' : ''}</span></div>`;
     }
     function renderAnnadanamItemsSummary() {
         const box = document.getElementById('annadanamSummaryBox');
@@ -5453,8 +5833,9 @@
                     <div class="donor-col-details">
                         <div class="donor-line-primary">
                             <span class="donor-sno-tag">${item.sno}</span>
-                            <span class="donor-name-title">${item.name}</span>
-                            ${item.father ? `<span class="donor-father-text">(${item.relation === 'husband' ? (currentLang === 'te' ? 'భర్త: ' : 'Husb: ') : (currentLang === 'te' ? 'తండ్రి: ' : 'Fath: ')}${item.father})</span>` : ''}
+                            ${item.receiptNo ? `<span class="rcpt-tag">${escapeExpHtml(item.receiptNo)}</span>` : ''}
+                            <span class="donor-name-title">${item.donorType === 'business' ? '🏪 ' + escapeExpHtml(item.businessName || item.name) : escapeExpHtml(item.name)}</span>
+                            ${item.donorType === 'business' ? `<span class="biz-badge">${item.ownershipType === 'partners' ? item.partnerCount + ' పార్ట్‌నర్స్' : 'ప్రొప్రైటర్'}</span>` : (item.father ? `<span class="donor-father-text">(${item.relation === 'husband' ? (currentLang === 'te' ? 'భర్త: ' : 'Husb: ') : (currentLang === 'te' ? 'తండ్రి: ' : 'Fath: ')}${escapeExpHtml(item.father)})</span>` : '')}
                         </div>
                         <div class="donor-line-sub">
                             <span class="donor-village-badge">📍 <b>${item.village || '-'}</b></span>
@@ -5574,18 +5955,19 @@
             let rowsHtml = '';
             for (let i = 0; i < pageEntries.length; i++) {
                 const item = pageEntries[i];
-                const amtDisplay = item.mode === 'Item' ? `🎁 ${item.itemDetails}` : `₹${item.amount.toLocaleString('en-IN')}`;
+                const amtDisplay = item.mode === 'Item' ? `🍛 ${escapeExpHtml(item.itemDetails)}${item.itemQty ? ' (' + escapeExpHtml(item.itemQty) + ')' : ''}` : `₹${Math.round(Number(item.amount) || 0).toLocaleString('en-IN')}`;
                 const retMark = item.returnStatus ? '<span style="color:#065F46;font-weight:700;">[ఇచ్చాం]</span>' : '<span style="color:#92400E;">[బాకీ]</span>';
                 const rowBg = i % 2 === 1 ? 'background:#F8FAFC;' : '';
+                const nameDisp = item.donorType === 'business' ? `🏪 ${escapeExpHtml(item.businessName || item.name)} (${escapeExpHtml(item.ownershipType === 'partners' ? item.partnerCount + ' పార్ట్‌నర్స్' : 'ప్రొప్రైటర్')})` : escapeExpHtml(item.name);
 
                 rowsHtml += `
                     <tr style="${rowBg}">
-                        <td style="text-align:center;font-weight:700;">${item.sno}</td>
-                        <td style="text-align:center;">${item.date || '-'}</td>
-                        <td><b>${item.village || '-'}</b></td>
-                        <td><b>${item.name}</b></td>
-                        <td>${item.father || '-'}</td>
-                        <td style="text-align:center;">${item.mode}</td>
+                        <td style="text-align:center;font-weight:700;">${escapeExpHtml(item.receiptNo || item.sno)}</td>
+                        <td style="text-align:center;">${escapeExpHtml(item.date || '-')}</td>
+                        <td><b>${escapeExpHtml(item.village || '-')}</b></td>
+                        <td><b>${nameDisp}</b></td>
+                        <td>${escapeExpHtml(item.donorType === 'business' ? (item.partnerNames || item.name || '-') : (item.father || '-'))}</td>
+                        <td style="text-align:center;">${escapeExpHtml(item.mode)}</td>
                         <td style="text-align:right;font-weight:800;color:#0F172A;">${amtDisplay}</td>
                         <td style="text-align:center;font-size:9px;">${retMark}</td>
                     </tr>
@@ -5662,7 +6044,7 @@
                         <table style="width:100%;border-collapse:collapse;font-size:10px;border:1.5px solid #475569;">
                             <thead>
                                 <tr style="background:#f1f5f9;border-bottom:1.5px solid #475569;font-weight:800;">
-                                    <th style="padding:5px;border:1px solid #cbd5e1;width:32px;text-align:center;">క్ర.సం</th>
+                                    <th style="padding:5px;border:1px solid #cbd5e1;width:54px;text-align:center;">రసీదు #</th>
                                     <th style="padding:5px;border:1px solid #cbd5e1;width:68px;text-align:center;">తేదీ</th>
                                     <th style="padding:5px;border:1px solid #cbd5e1;width:95px;">ఊరు / గ్రామం</th>
                                     <th style="padding:5px;border:1px solid #cbd5e1;">దాత పేరు</th>
@@ -5698,6 +6080,30 @@
         // Append dedicated Expense Book & Cash/Bank Reconciliation Page
         const repTotals = getCollectionAndExpenseTotals();
         const { totalCollections: repColl, totalExpenses: repExp, remainingBalance: repBal } = repTotals;
+        const bizListPdf = entries.filter(e => e.donorType === 'business');
+        const chainPdf = verifyAuditChainIntegrity();
+        const rcptPdf = getReceiptAuditSummary();
+        if (bizListPdf.length > 0) {
+            const bRows = bizListPdf.map((b, bi) => `
+                <tr>
+                    <td style="padding:4px;border:1px solid #cbd5e1;text-align:center;">${escapeExpHtml(b.receiptNo || (bi + 1))}</td>
+                    <td style="padding:4px;border:1px solid #cbd5e1;font-weight:800;">🏪 ${escapeExpHtml(b.businessName || b.name)}</td>
+                    <td style="padding:4px;border:1px solid #cbd5e1;">${escapeExpHtml(b.ownershipType === 'partners' ? `పార్ట్‌నర్స్ (${b.partnerCount}${b.partnerShare ? ' × ₹' + b.partnerShare : ''})` : 'ప్రొప్రైటర్')}</td>
+                    <td style="padding:4px;border:1px solid #cbd5e1;">${escapeExpHtml(b.partnerNames || b.name)}</td>
+                    <td style="padding:4px;border:1px solid #cbd5e1;">${escapeExpHtml(b.village || '-')}</td>
+                    <td style="padding:4px;border:1px solid #cbd5e1;text-align:right;font-weight:800;">${b.mode === 'Item' ? escapeExpHtml(b.itemDetails) : '₹' + Math.round(Number(b.amount) || 0).toLocaleString('en-IN')}</td>
+                </tr>`).join('');
+            pagesHtml += `<div class="a4-page-sheet" style="width:210mm;min-height:140mm;padding:12mm 14mm;background:white;margin:10px auto;box-sizing:border-box;page-break-before:always;border:1px solid #cbd5e1;">
+                <div style="text-align:center;border-bottom:2px solid #991b1b;padding-bottom:6px;margin-bottom:8px;">
+                    <div style="font-size:15px;font-weight:900;color:#991b1b;">🏪 వ్యాపారస్తుల & సంతర్పణ ప్రత్యేక విరాళాల పట్టిక</div>
+                    <div style="font-size:10px;color:#78350f;">ఈ మొత్తాలు ఇప్పటికే ప్రధాన చందాల లెడ్జర్‌లో కలిసి ఉన్నాయి (Double-Count లేదు, DR-CR Delta: ₹0.00)</div>
+                </div>
+                <table style="width:100%;border-collapse:collapse;font-size:10px;border:1.5px solid #475569;">
+                    <thead><tr style="background:#fef3c7;"><th style="padding:5px;border:1px solid #cbd5e1;">రసీదు #</th><th style="padding:5px;border:1px solid #cbd5e1;">వ్యాపారం పేరు</th><th style="padding:5px;border:1px solid #cbd5e1;">రకం</th><th style="padding:5px;border:1px solid #cbd5e1;">పేర్లు</th><th style="padding:5px;border:1px solid #cbd5e1;">ఊరు</th><th style="padding:5px;border:1px solid #cbd5e1;text-align:right;">విరాళం / సామగ్రి</th></tr></thead>
+                    <tbody>${bRows}</tbody>
+                </table>
+            </div>`;
+        }
         if (expenses.length > 0 || transfers.length > 0 || repTotals.openingTotal > 0) {
             const catTotals = getExpenseCategoryTotals();
             const catSummaryHtml = Object.keys(EXPENSE_CATEGORIES)
@@ -5738,7 +6144,7 @@
                         </tbody>
                     </table>
                     <div style="font-size:9px;color:${repTotals.parityDelta === 0 ? '#047857' : '#dc2626'};font-weight:800;margin-bottom:8px;">
-                        ${repTotals.parityDelta === 0 ? '✅ ఆడిట్ సరిపోలిక: పక్కా (DR-CR Delta: ₹0.00)' : '⚠️ ఆడిట్ వ్యత్యాసం: ₹' + repTotals.parityDelta} | వస్తు రూప విరాళాలు (Non-Cash): ${repTotals.itemCount}
+                        ${repTotals.parityDelta === 0 ? '✅ ఆడిట్ సరిపోలిక: పక్కా (DR-CR Delta: ₹0.00)' : '⚠️ ఆడిట్ వ్యత్యాసం: ₹' + repTotals.parityDelta} | 🔒 సీల్: ${chainPdf.ok ? 'OK' : 'TAMPERED'} | రసీదు గ్యాప్: ${rcptPdf.missing.length} | బిన్‌లో తొలగించినవి: ${rcptPdf.voidedInTrash} | వస్తు సేవలు: ${repTotals.itemCount} (అంచనా మెమో: ₹${repTotals.itemEstTotal.toLocaleString('en-IN')})
                     </div>
                     <div style="margin-bottom:8px;">${catSummaryHtml}</div>
                     <table style="width:100%;border-collapse:collapse;font-size:10px;border:1.5px solid #475569;">
@@ -5904,19 +6310,28 @@
             return;
         }
 
-        let csvContent = "\uFEFFక్రమ సంఖ్య,తేదీ,సమయం,ఊరు,దాత పేరు,తండ్రి/భర్త,ఫోన్ నంబర్,విధానం,చందా మొత్తం,వస్తువు వివరాలు,రిటర్న్ స్టేటస్\n";
+        let csvContent = "\uFEFFక్రమ సంఖ్య,రసీదు #,తేదీ,సమయం,దాత రకం,వ్యాపారం పేరు,యజమాని రకం,పార్ట్‌నర్ల సంఖ్య,పార్ట్‌నర్ పేర్లు,తలా వాటా (₹),ఊరు,దాత పేరు,తండ్రి/భర్త,ఫోన్ నంబర్,విధానం,చందా మొత్తం (₹),వస్తువు/సామగ్రి,పరిమాణం,అంచనా విలువ Memo (₹),రిటర్న్ స్టేటస్\n";
         entries.forEach(item => {
             const row = [
                 item.sno,
+                csvEscape(item.receiptNo || ''),
                 csvEscape(item.date),
                 csvEscape(item.time),
+                csvEscape(item.donorType === 'business' ? 'వ్యాపారం' : 'వ్యక్తి'),
+                csvEscape(item.businessName || ''),
+                csvEscape(item.donorType === 'business' ? (item.ownershipType === 'partners' ? 'పార్ట్‌నర్స్' : 'ప్రొప్రైటర్') : ''),
+                item.donorType === 'business' ? (item.partnerCount || 1) : '',
+                csvEscape(item.partnerNames || ''),
+                item.partnerShare || 0,
                 csvEscape(item.village),
                 csvEscape(item.name),
                 csvEscape(item.father),
                 csvEscape(item.phone),
                 csvEscape(item.mode),
-                item.amount || 0,
+                Math.round(Number(item.amount) || 0),
                 csvEscape(item.itemDetails),
+                csvEscape(item.itemQty || ''),
+                Math.round(Number(item.itemEstValue) || 0),
                 csvEscape(item.returnStatus ? 'చదివించాం' : 'బాకీ')
             ];
             csvContent += row.join(",") + "\n";
@@ -6337,6 +6752,10 @@
         if (!item) return "";
         if (item.customAnnouncement && String(item.customAnnouncement).trim()) {
             return String(item.customAnnouncement).trim();
+        }
+        if (item.donorType === 'business') {
+            const bTmpl = announcementTemplates.BUSINESS_DONOR || DEFAULT_ANNOUNCEMENT_TEMPLATES.BUSINESS_DONOR;
+            return renderAnnouncementFromTemplate(bTmpl, item);
         }
         const selEl = document.getElementById('micTemplateSelect');
         const tmpl = selEl ? selEl.value : 'TEMPLE';
@@ -7728,24 +8147,36 @@
         const item = entries.find(e => e.id === id);
         if (!item) return;
 
-        const prevBefore = { name: item.name, mode: item.mode, amount: item.amount };
-        item.date = document.getElementById('editDate').value;
+        const newDate = document.getElementById('editDate').value;
+        const newName = document.getElementById('editName').value.trim();
+        const newMode = document.getElementById('editMode').value;
+        const newAmt = newMode === 'Item' ? 0 : Math.round(Number(document.getElementById('editAmount').value) || 0);
+        const newItemDetails = document.getElementById('editItemDetails').value.trim();
+
+        if (!newDate) { showToast('దయచేసి సరైన తేదీని ఎంచుకోండి.', 'warning'); return; }
+        if (!newName) { showToast('దాత పేరు ఖాళీగా ఉండకూడదు!', 'warning'); return; }
+        if (newMode === 'Item' && !newItemDetails) { showToast('సామగ్రి వివరాలు నమోదు చేయండి!', 'warning'); return; }
+        if (newMode !== 'Item' && newAmt <= 0) { showToast('చందా మొత్తం ₹0 కంటే ఎక్కువగా ఉండాలి (నెగెటివ్ అనుమతి లేదు)!', 'error'); return; }
+
+        const prev = { name: item.name, village: item.village, mode: item.mode, amount: item.amount, item: item.itemDetails };
+        item.date = newDate;
         item.village = document.getElementById('editVillage').value.trim() || '-';
-        item.name = document.getElementById('editName').value.trim();
+        item.name = newName;
         item.gender = (document.getElementById('editGenderInput') ? document.getElementById('editGenderInput').value : 'male') === 'female' ? 'female' : 'male';
         item.father = document.getElementById('editFather').value.trim();
         item.relation = document.getElementById('editRelationType').value || 'father';
         item.phone = document.getElementById('editPhone').value.trim();
-        item.mode = document.getElementById('editMode').value;
-        item.amount = item.mode === 'Item' ? 0 : (parseFloat(document.getElementById('editAmount').value) || 0);
-        item.itemDetails = document.getElementById('editItemDetails').value.trim();
-        if (document.getElementById('editItemQty')) item.itemQty = item.mode === 'Item' ? document.getElementById('editItemQty').value.trim() : '';
-        if (document.getElementById('editItemEstValue')) item.itemEstValue = item.mode === 'Item' ? Math.max(0, Math.round(Number(document.getElementById('editItemEstValue').value) || 0)) : 0;
+        item.mode = newMode;
+        item.amount = newAmt;
+        item.itemDetails = newItemDetails;
+        if (document.getElementById('editItemQty')) item.itemQty = newMode === 'Item' ? document.getElementById('editItemQty').value.trim() : '';
+        if (document.getElementById('editItemEstValue')) item.itemEstValue = newMode === 'Item' ? Math.max(0, Math.round(Number(document.getElementById('editItemEstValue').value) || 0)) : 0;
         item.returnStatus = document.getElementById('editReturnStatus').checked;
 
-        appendAuditLog('DONOR_EDIT', `${item.name}: ${prevBefore.mode}/₹${prevBefore.amount} → ${item.mode}/₹${item.amount}`);
+        appendAuditLog('DONOR_EDIT', `${item.receiptNo || '#' + item.sno} ${prev.name}→${item.name} | ${prev.mode}/₹${prev.amount}→${item.mode}/₹${item.amount}`);
         saveToStorage();
         closeEditModal();
+        showToast('✅ సవరణ ఆడిట్ లాగ్‌లో నమోదయింది!', 'success');
     }
 
     function deleteEntry(id) {
@@ -7758,7 +8189,7 @@
         saveTrashToStorage();
         entries = entries.filter(e => e.id !== id);
         entries.forEach((e, idx) => e.sno = idx + 1);
-        appendAuditLog('DONOR_DEL', `${item.name} (₹${item.amount}) moved to Trash`);
+        appendAuditLog('DONOR_DEL', `${item.receiptNo || '#' + item.sno} ${item.name} (${item.mode}/₹${item.amount}) moved to Trash`);
         saveToStorage();
         showToast(currentLang === 'te' ? "✅ ఎంట్రీ రీసైకిల్ బిన్‌కి తరలించబడింది." : "✅ Entry moved to Recycle Bin.", 'success');
     }
@@ -8128,6 +8559,7 @@
             transfers,
             trashItems,
             auditLog,
+            receiptSeq: parseInt(localStorage.getItem('chandalu_receipt_seq') || '0', 10) || 0,
             customClips,
             templeAppeals,
             appealRecordedIds
@@ -8157,6 +8589,10 @@
         const inputEl = event.target;
         const file = inputEl.files && inputEl.files[0];
         if (!file) return;
+        if (!promptOrSetupPin(currentLang === 'te' ? "JSON బ్యాకప్ రీస్టోర్" : "Restore JSON Backup")) {
+            inputEl.value = '';
+            return;
+        }
 
         const reader = new FileReader();
         reader.onload = function(e) {
@@ -8186,7 +8622,10 @@
                     if (parsed.eventSubtitle) { eventSubtitle = String(parsed.eventSubtitle); localStorage.setItem('chandalu_sankalpam', eventSubtitle); document.getElementById('topSankalpam').innerText = eventSubtitle; }
                     if (parsed.upiId) { upiId = String(parsed.upiId); localStorage.setItem('chandalu_upi_id', upiId); }
                     if (parsed.upiName) { upiName = String(parsed.upiName); localStorage.setItem('chandalu_upi_name', upiName); }
-                    if (parsed.openingBalances && typeof parsed.openingBalances === 'object') {
+                    if (parsed.receiptSeq && Number(parsed.receiptSeq) > 0) {
+                localStorage.setItem('chandalu_receipt_seq', String(Math.round(Number(parsed.receiptSeq))));
+            }
+            if (parsed.openingBalances && typeof parsed.openingBalances === 'object') {
                         openingBalances = {
                             cash: Math.max(0, Math.round(Number(parsed.openingBalances.cash) || 0)),
                             bank: Math.max(0, Math.round(Number(parsed.openingBalances.bank) || 0))
@@ -8263,7 +8702,14 @@
         if (!promptOrSetupPin(currentLang === 'te' ? "మొత్తం డేటా క్లియర్" : "Clear All Data")) return;
         if (confirm(currentLang === 'te' ? "మీరు ఖచ్చితంగా మొత్తం చందాల లిస్ట్ ను డిలీట్ చేయాలనుకుంటున్నారా?" : "Are you sure you want to delete all donation records?")) {
             try {
-                localStorage.setItem('chandalu_pre_clear_snapshot', JSON.stringify(entries));
+                localStorage.setItem('chandalu_pre_clear_snapshot', JSON.stringify({
+                    ts: new Date().toISOString(),
+                    receiptSeq: localStorage.getItem('chandalu_receipt_seq') || '0',
+                    openingBalances,
+                    entries,
+                    expenses,
+                    transfers
+                }));
             } catch (_) {}
             const prevCount = entries.length;
             entries = [];

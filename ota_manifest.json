@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
-  "webVersion": "3.8.1",
-  "webVersionCode": 28,
+  "webVersion": "3.8.2",
+  "webVersionCode": 7,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/5fd9f185e7a622199962f139907e89d76383de75/index.html",
-  "webSha256": "879bea83a50d181be63aa2792a420cb38fbc84e78588d560781b06d1a3c1c8c1",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/8fa39bfc44f893517127ae244aba1448a3ff2041/index.html",
+  "webSha256": "94a74e2c2889c2969cd570bfb374b1adc08570917ae7b57d9277f5da2849967c",
   "apkUrl": "",
   "apkSha256": "",
-  "releaseNotes": "v3.8.1: చదివేటప్పుడు 2/3/4/5/6/7 మందికి బదులుగా సహజ తెలుగులో ఇద్దరు, ముగ్గురు, నలుగురు, ఐదుగురు, ఆరుగురు, ఏడుగురు దాతలు/భక్తులు అని స్పష్టంగా చదువుతుంది (గ్రూప్, వ్యాపార భాగస్వాములు & 5/6 సామూహిక ఆశీర్వాదం అన్నీ).",
-  "publishedAt": "2026-12-25T13:41:54.206044+00:00"
+  "releaseNotes": "v3.8.2: సాధారణ చందాలు మరియు అన్నసమారాధన దాతలకు వేరువేరు రీడింగ్ బటన్లు + మొత్తం అన్నీ చదువు (ముందు అన్నసమారాధన → తర్వాత సాధారణ చందాలు) ఆటో-సీక్వెన్స్ బటన్ & మైక్ ఫిల్టర్.",
+  "publishedAt": "2026-12-27T11:28:31.199506+00:00"
 }

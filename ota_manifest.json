@@ -1,14 +1,14 @@
 {
   "appId": "com.shubhakarya.chandalu",
   "webVersion": "3.8.2",
-  "webVersionCode": 7,
+  "webVersionCode": 29,
   "nativeVersionName": "3.2.0",
   "nativeVersionCode": 7,
   "minNativeVersionCode": 2,
-  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/8fa39bfc44f893517127ae244aba1448a3ff2041/index.html",
+  "webUrl": "https://raw.githubusercontent.com/Ainamganesh/shubhakarya-chandalu-ota/d0a681b85464ea5f2268f72256a87f40f95bd6fd/index.html",
   "webSha256": "94a74e2c2889c2969cd570bfb374b1adc08570917ae7b57d9277f5da2849967c",
   "apkUrl": "",
   "apkSha256": "",
   "releaseNotes": "v3.8.2: సాధారణ చందాలు మరియు అన్నసమారాధన దాతలకు వేరువేరు రీడింగ్ బటన్లు + మొత్తం అన్నీ చదువు (ముందు అన్నసమారాధన → తర్వాత సాధారణ చందాలు) ఆటో-సీక్వెన్స్ బటన్ & మైక్ ఫిల్టర్.",
-  "publishedAt": "2026-12-27T11:28:31.199506+00:00"
+  "publishedAt": "2026-12-27T11:29:31.878095+00:00"
 }

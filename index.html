@@ -2392,26 +2392,146 @@
             gap: 6px;
             margin-bottom: 8px;
         }
-        .anna-quick-mic-btn {
+        .dual-mic-read-row {
             grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+        .reg-quick-mic-btn {
+            border: 1px solid #3b82f6;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            color: #1e3a8a;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 7px 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            line-height: 1.2;
+            text-align: center;
+        }
+        .reg-quick-mic-btn.playing {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+        .anna-quick-mic-btn {
             border: 1px solid #f59e0b;
             border-radius: 12px;
             background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
             color: #78350f;
             font-family: inherit;
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 900;
-            padding: 7px 10px;
+            padding: 7px 6px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 4px;
+            line-height: 1.2;
+            text-align: center;
         }
         .anna-quick-mic-btn.playing {
             background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
             border-color: #ef4444;
             color: #991b1b;
+        }
+        .all-ordered-mic-btn {
+            grid-column: 1 / -1;
+            border: 1px solid #4f46e5;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #312e81 0%, #4338ca 52%, #b45309 100%);
+            color: #fef3c7;
+            font-family: inherit;
+            font-size: 0.73rem;
+            font-weight: 900;
+            padding: 8px 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            box-shadow: 0 3px 10px rgba(49, 46, 129, 0.28);
+            text-align: center;
+            line-height: 1.2;
+        }
+        .all-ordered-mic-btn.playing {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+            border-color: #b91c1c;
+            color: #ffffff;
+        }
+        .regular-list-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            margin-bottom: 8px;
+            background: linear-gradient(180deg, #eff6ff 0%, #e0e7ff 100%);
+            border: 1.5px solid #60a5fa;
+            border-radius: 14px;
+        }
+        .regular-list-title {
+            font-size: 0.82rem;
+            font-weight: 900;
+            color: #1e3a8a;
+            line-height: 1.25;
+        }
+        .regular-list-sub {
+            font-size: 0.62rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            margin-top: 1px;
+        }
+        .regular-mic-btn {
+            border: none;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 7px 11px;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 3px 10px rgba(30, 58, 138, 0.3);
+            flex-shrink: 0;
+        }
+        .regular-mic-btn.playing {
+            background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+            box-shadow: 0 3px 12px rgba(220, 38, 38, 0.42);
+        }
+        .lap-queue-pill {
+            display: inline-flex;
+            align-items: center;
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.56rem;
+            font-weight: 900;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.28);
+            background: rgba(37, 99, 235, 0.35);
+            color: #dbeafe;
+            flex-shrink: 0;
+        }
+        .lap-queue-pill.is-anna {
+            background: rgba(217, 119, 6, 0.48);
+            border-color: #fcd34d;
+            color: #fef3c7;
+        }
+        .lap-queue-pill.is-all {
+            background: rgba(124, 58, 237, 0.52);
+            border-color: #ddd6fe;
+            color: #f5f3ff;
         }
 
         /* Non-blocking Toast Notification */
@@ -2781,8 +2901,9 @@
                 <div class="lap-brand">
                     <div class="lap-disc">🛕</div>
                     <div style="min-width:0;flex:1;">
-                        <div style="display:flex;align-items:center;gap:5px;">
+                        <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                             <span style="font-size:0.76rem;font-weight:900;color:#fef3c7;white-space:nowrap;">మైక్ ప్లేయర్</span>
+                            <span class="lap-queue-pill" id="lapQueueModeBadge">💵 సాధారణ</span>
                             <div class="lap-eq"><span></span><span></span><span></span><span></span></div>
                             <span id="lapLiveStateText" style="font-size:0.62rem;color:#fcd34d;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">సిద్ధంగా ఉంది</span>
                         </div>
@@ -2862,7 +2983,7 @@
             </div>
         </div>
 
-        <!-- Temple Public Appeals & Live Mic Quick Strip (v3.0.0) + Annasamaradhana Quick Mic (v3.8.0) -->
+        <!-- Temple Public Appeals & Live Mic Quick Strip (v3.0.0) + Separated Regular / Annasamaradhana / All-Ordered Readers (v3.8.2) -->
         <div class="appeals-quick-strip anna-quick-strip">
             <button type="button" class="appeals-pill-btn gold" onclick="openAppealsHub('appeals')">
                 📣 ప్రకటనలు & పిలుపులు (<span id="appealsCountPill">4</span>)
@@ -2870,8 +2991,16 @@
             <button type="button" class="appeals-pill-btn mic" id="listLiveMicBtn" onclick="openAppealsHub('livemic')">
                 🎙️ లైవ్ మైక్
             </button>
-            <button type="button" class="anna-quick-mic-btn" id="quickAnnaMicBtn" onclick="playAllAnnadanamDonors()">
-                📢 అన్నసమారాధన దాతలందరినీ చదువు (<span id="quickAnnaMicCount">0</span>)
+            <div class="dual-mic-read-row">
+                <button type="button" class="reg-quick-mic-btn" id="quickRegularMicBtn" onclick="playAllRegularDonors()">
+                    📢 సాధారణ చందాలు (<span id="quickRegularMicCount">0</span>)
+                </button>
+                <button type="button" class="anna-quick-mic-btn" id="quickAnnaMicBtn" onclick="playAllAnnadanamDonors()">
+                    🍛 అన్నసమారాధన (<span id="quickAnnaMicCount">0</span>)
+                </button>
+            </div>
+            <button type="button" class="all-ordered-mic-btn" id="quickAllOrderedMicBtn" onclick="playAllDonorsOrdered()">
+                🔁 మొత్తం అన్నీ చదువు: అన్నసమారాధన → సాధారణ (<span id="quickAllOrderedCount">0</span>)
             </button>
         </div>
 
@@ -2897,6 +3026,15 @@
                 <button class="filter-tab" id="tabItem" onclick="setFilter('ITEM')">🍛 అన్నసమారాధన</button>
                 <button class="filter-tab" id="tabPendingReturn" onclick="setFilter('PENDING_RETURN')" data-i18n="filterPendingReturn">⏳ బాకీ ఉన్నవి</button>
                 <button class="filter-tab" id="tabReturned" onclick="setFilter('RETURNED')" data-i18n="filterReturned">✅ తిరిగి ఇచ్చినవి</button>
+            </div>
+
+            <!-- Dedicated Regular Donors Section Header (v3.8.2) -->
+            <div class="regular-list-hdr" id="regularListHeader" style="display:none;">
+                <div style="min-width:0;flex:1;">
+                    <div class="regular-list-title">💵 సాధారణ చందాలు (<span id="regularSectionTotalBadge">0</span>)</div>
+                    <div class="regular-list-sub" id="regularListSub">నగదు & UPI • అన్నసమారాధన వేరుగా కింద ఉన్నాయి</div>
+                </div>
+                <button type="button" class="regular-mic-btn" id="btnRegularSectionMic" onclick="playAllRegularDonors()">📢 అన్నీ చదువు</button>
             </div>
 
             <!-- Compact Regular Donors List Container -->
@@ -3113,7 +3251,7 @@
         <div class="st-profile-bar">
             <div class="st-profile-info">
                 <div class="st-profile-name" id="stProfileEventName">శుభకార్య చందాలు</div>
-                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.8.1</div>
+                <div class="st-profile-sub" id="stProfileSub">లింగారాయుడు గూడెం • v3.8.2</div>
             </div>
             <div class="st-lang-pills" role="group" aria-label="Language">
                 <button type="button" class="st-lang-pill active" id="optLangTe" onclick="setAppLanguage('te')">తెలుగు</button>
@@ -3370,7 +3508,7 @@
                     <div class="st-acc-title">యాప్ అప్‌డేట్ (OTA) & సిస్టమ్</div>
                     <div class="st-acc-sub" id="stOtaSummary">ఆటోమేటిక్ లైవ్ అప్‌డేట్ యాక్టివ్</div>
                 </div>
-                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.8.1</span>
+                <span id="otaStatusBadge" style="font-size:0.62rem;font-weight:900;padding:2px 7px;border-radius:999px;background:#e0f2fe;color:#0369a1;">v3.8.2</span>
                 <span class="st-acc-chev">›</span>
             </summary>
             <div class="st-acc-body">
@@ -3469,9 +3607,11 @@
             <div class="input-group">
                 <label data-i18n="micListFilterLabel">చదవాల్సిన లిస్ట్:</label>
                 <select id="micListFilter" onchange="initMicAnnouncer()">
-                    <option value="TODAY" id="optMicFilterToday" data-i18n="optFilterToday">📅 ఈరోజు వచ్చినవి</option>
-                    <option value="ALL" id="optMicFilterAll" data-i18n="optFilterAll">📋 మొత్తం చందాలు</option>
-                    <option value="ANNA" id="optMicFilterAnna">🍛 అన్నసమారాధన దాతలు మాత్రమే</option>
+                    <option value="REGULAR" id="optMicFilterRegular" data-i18n="optFilterRegular">💵 సాధారణ చందాలు మాత్రమే</option>
+                    <option value="TODAY" id="optMicFilterToday" data-i18n="optFilterToday">📅 ఈరోజు సాధారణ చందాలు</option>
+                    <option value="ANNA" id="optMicFilterAnna" data-i18n="optFilterAnna">🍛 అన్నసమారాధన దాతలు మాత్రమే</option>
+                    <option value="ANNA_TODAY" id="optMicFilterAnnaToday" data-i18n="optFilterAnnaToday">📅 ఈరోజు అన్నసమారాధన మాత్రమే</option>
+                    <option value="ALL_ORDERED" id="optMicFilterAllOrdered" data-i18n="optFilterAllOrdered">🔁 మొత్తం (అన్నసమారాధన → సాధారణ)</option>
                 </select>
             </div>
             <div class="input-group">
@@ -4352,7 +4492,7 @@
     let _pendingOtaInfo = null;
     let _activeRecordingClipId = '';
     let _isRecordingClipNow = false;
-    const BUILTIN_WEB_VERSION = '3.8.1';
+    const BUILTIN_WEB_VERSION = '3.8.2';
     const BUILTIN_WEB_VERSION_CODE = 28;
     let announcementFormatUpdatedAt = parseInt(localStorage.getItem('chandalu_fmt_updated_at') || '0', 10) || 0;
     function invalidateVoiceCacheAndRefreshPlayer(bumpFormatTs) {
@@ -5702,9 +5842,14 @@
         if (entries.length > 0 && typeof getGroupBlessingSentenceTe === 'function') {
             addText(getGroupBlessingSentenceTe(batchBlessingSize || 5));
         }
-        if (entries.some(isAnnadanamEntry)) {
+        const hasAnna = entries.some(isAnnadanamEntry);
+        const hasReg = entries.some(e => !isAnnadanamEntry(e));
+        if (hasAnna) {
             addText(getAnnaOpeningText());
             addText(getAnnaClosingBlessingText());
+        }
+        if (hasAnna && hasReg && typeof getRegularAfterAnnaTransitionText === 'function') {
+            addText(getRegularAfterAnnaTransitionText());
         }
         return list;
     }
@@ -5941,8 +6086,12 @@
             viewInList: "జాబితాలో చూడండి ›",
             micModalTitle: "📢 మైక్ అనౌన్స్‌మెంట్",
             micListFilterLabel: "చదవాల్సిన లిస్ట్:",
-            optFilterToday: "📅 ఈరోజు వచ్చినవి",
-            optFilterAll: "📋 మొత్తం చందాలు",
+            optFilterRegular: "💵 సాధారణ చందాలు మాత్రమే",
+            optFilterToday: "📅 ఈరోజు సాధారణ చందాలు",
+            optFilterAnna: "🍛 అన్నసమారాధన దాతలు మాత్రమే",
+            optFilterAnnaToday: "📅 ఈరోజు అన్నసమారాధన మాత్రమే",
+            optFilterAllOrdered: "🔁 మొత్తం (అన్నసమారాధన → సాధారణ)",
+            optFilterAll: "💵 సాధారణ చందాలు మాత్రమే",
             micStyleLabel: "స్వర శైలి:",
             optStyleTemple: "🛕 ఆలయ పఠనం",
             optStyleWedding: "🎉 వివాహ శుభకార్యం",
@@ -6067,8 +6216,12 @@
             viewInList: "View in Donors List ›",
             micModalTitle: "📢 Mic Announcement",
             micListFilterLabel: "List to Announce:",
-            optFilterToday: "📅 Today's Entries",
-            optFilterAll: "📋 All Donations",
+            optFilterRegular: "💵 Regular Donors Only",
+            optFilterToday: "📅 Today's Regular Donors",
+            optFilterAnna: "🍛 Annasamaradhana Only",
+            optFilterAnnaToday: "📅 Today's Annasamaradhana Only",
+            optFilterAllOrdered: "🔁 All (Annasamaradhana → Regular)",
+            optFilterAll: "💵 Regular Donors Only",
             micStyleLabel: "Speech Style:",
             optStyleTemple: "🛕 Temple Chant",
             optStyleWedding: "🎉 Wedding Style",
@@ -8181,14 +8334,34 @@
             }
         }
 
+        // Update Regular Section Header & quick strip counts (v3.8.2)
+        const regHdr = document.getElementById('regularListHeader');
+        const regBadge = document.getElementById('regularSectionTotalBadge');
+        const regSub = document.getElementById('regularListSub');
+        const allRegEntries = entries.filter(e => !isAnnadanamEntry(e));
+        const allAnnaEntries = entries.filter(isAnnadanamEntry);
+        const quickRegCount = document.getElementById('quickRegularMicCount');
+        const quickCount = document.getElementById('quickAnnaMicCount');
+        const quickAllCount = document.getElementById('quickAllOrderedCount');
+        if (quickRegCount) quickRegCount.innerText = allRegEntries.length;
+        if (quickCount) quickCount.innerText = allAnnaEntries.length;
+        if (quickAllCount) quickAllCount.innerText = allRegEntries.length + allAnnaEntries.length;
+        if (regHdr) {
+            const showRegHdr = Boolean(splitAnnaSection && activeFilter !== 'ITEM' && (regularFiltered.length > 0 || annaFiltered.length > 0));
+            regHdr.style.display = showRegHdr ? 'flex' : 'none';
+            if (regBadge) regBadge.innerText = regularFiltered.length;
+            if (regSub) {
+                regSub.innerText = allAnnaEntries.length > 0
+                    ? 'నగదు & UPI • అన్నసమారాధన వేరుగా కింద ఉన్నాయి'
+                    : 'నగదు & UPI చందా దాతలు';
+            }
+        }
+
         // Render Dedicated Separated Annasamaradhana Section at bottom
         const annaSec = document.getElementById('annadanamListSection');
         const annaBox = document.getElementById('annadanamCardsList');
         const annaBadge = document.getElementById('annaSectionTotalBadge');
         const annaSumEl = document.getElementById('annaListCountSummary');
-        const allAnnaEntries = entries.filter(isAnnadanamEntry);
-        const quickCount = document.getElementById('quickAnnaMicCount');
-        if (quickCount) quickCount.innerText = allAnnaEntries.length;
 
         if (annaSec && annaBox) {
             if (!splitAnnaSection || (annaFiltered.length === 0 && activeFilter !== 'ITEM')) {
@@ -9125,11 +9298,17 @@
     let micEntries = [];
     let currentMicIndex = 0;
     let isAutoPlaying = false;
-    let _annaMicMode = false;
+    // v3.8.2: Explicit 3-mode separated reader: 'REGULAR' | 'ANNA' | 'ALL_ORDERED'
+    let _micQueueMode = 'REGULAR';
+    let _allOrderedPhase = 'ANNA'; // When _micQueueMode === 'ALL_ORDERED': 'ANNA' -> 'REGULAR'
+    let _annaMicMode = false;      // Always true iff currently reading Annasamaradhana phase
 
     function isAnnadanamEntry(item) {
         if (!item) return false;
         return item.mode === 'Item' || Boolean(item.annadanamPurpose && String(item.annadanamPurpose).trim());
+    }
+    function getRegularEntries() {
+        return entries.filter(e => !isAnnadanamEntry(e));
     }
     function getAnnadanamItemKey(item) {
         if (!item) return 'ఇతర సామగ్రి';
@@ -9149,6 +9328,20 @@
     function getAnnadanamEntriesSorted() {
         return sortAnnadanamByItem(entries.filter(isAnnadanamEntry));
     }
+    function getQueuePoolForCurrentMode() {
+        if (_micQueueMode === 'ANNA') return getAnnadanamEntriesSorted();
+        if (_micQueueMode === 'ALL_ORDERED') {
+            return _allOrderedPhase === 'ANNA' ? getAnnadanamEntriesSorted() : getRegularEntries();
+        }
+        return getRegularEntries();
+    }
+    function getQueueModeLabelTe() {
+        if (_micQueueMode === 'ANNA') return '🍛 అన్నసమారాధన';
+        if (_micQueueMode === 'ALL_ORDERED') {
+            return _allOrderedPhase === 'ANNA' ? '🔁 మొత్తం (1/2 అన్నసమారాధన)' : '🔁 మొత్తం (2/2 సాధారణ)';
+        }
+        return '💵 సాధారణ';
+    }
     function getAnnaOpeningText() {
         return 'ఓం నమః శివాయ. అన్నసమారాధన కార్యక్రమంలో ఐటమ్స్ మరియు విరాళాలు అందిస్తున్న దాతల వివరాలు.';
     }
@@ -9156,24 +9349,91 @@
         const d = (blessingDeity || 'శ్రీ ఆంజనేయస్వామి').trim();
         return `అన్నసమారాధనలో తమ వంతు సేవను అందించిన ఈ దాతలందరినీ మరియు వీరి కుటుంబాలను ఈ ${d} ఎల్లప్పుడూ చల్లగా చూడాలని కోరుకుంటున్నాము.`;
     }
+    function getRegularAfterAnnaTransitionText() {
+        return 'ఇప్పుడు సాధారణ చందా దాతల వివరాలు.';
+    }
     function syncAnnaMicButtonsUI() {
-        const active = Boolean(_annaMicMode && _playbackState === 'PLAYING');
-        const cnt = entries.filter(isAnnadanamEntry).length;
-        const secBtn = document.getElementById('btnAnnaSectionMic');
-        const qBtn = document.getElementById('quickAnnaMicBtn');
-        if (secBtn) {
-            secBtn.classList.toggle('playing', active);
-            secBtn.innerText = active ? '⏹️ ఆపు' : '📢 అన్నీ చదువు';
+        const annaActive = Boolean(_micQueueMode === 'ANNA' && _playbackState === 'PLAYING');
+        const regActive = Boolean(_micQueueMode === 'REGULAR' && isAutoPlaying && _playbackState === 'PLAYING');
+        const allActive = Boolean(_micQueueMode === 'ALL_ORDERED' && _playbackState === 'PLAYING');
+        const regCnt = getRegularEntries().length;
+        const annaCnt = entries.filter(isAnnadanamEntry).length;
+        const totalCnt = regCnt + annaCnt;
+
+        const secAnnaBtn = document.getElementById('btnAnnaSectionMic');
+        const qAnnaBtn = document.getElementById('quickAnnaMicBtn');
+        const secRegBtn = document.getElementById('btnRegularSectionMic');
+        const qRegBtn = document.getElementById('quickRegularMicBtn');
+        const qAllBtn = document.getElementById('quickAllOrderedMicBtn');
+        const modePill = document.getElementById('lapQueueModeBadge');
+
+        if (secAnnaBtn) {
+            secAnnaBtn.classList.toggle('playing', annaActive);
+            secAnnaBtn.innerText = annaActive ? '⏹️ ఆపు' : '📢 అన్నీ చదువు';
         }
-        if (qBtn) {
-            qBtn.classList.toggle('playing', active);
-            qBtn.innerHTML = active
-                ? `⏹️ అన్నసమారాధన పఠనం ఆపు (<span id="quickAnnaMicCount">${cnt}</span>)`
-                : `📢 అన్నసమారాధన దాతలందరినీ చదువు (<span id="quickAnnaMicCount">${cnt}</span>)`;
+        if (qAnnaBtn) {
+            qAnnaBtn.classList.toggle('playing', annaActive);
+            qAnnaBtn.innerHTML = annaActive
+                ? `⏹️ అన్నసమారాధన ఆపు (<span id="quickAnnaMicCount">${annaCnt}</span>)`
+                : `🍛 అన్నసమారాధన (<span id="quickAnnaMicCount">${annaCnt}</span>)`;
+        }
+        if (secRegBtn) {
+            secRegBtn.classList.toggle('playing', regActive);
+            secRegBtn.innerText = regActive ? '⏹️ ఆపు' : '📢 అన్నీ చదువు';
+        }
+        if (qRegBtn) {
+            qRegBtn.classList.toggle('playing', regActive);
+            qRegBtn.innerHTML = regActive
+                ? `⏹️ సాధారణ ఆపు (<span id="quickRegularMicCount">${regCnt}</span>)`
+                : `📢 సాధారణ చందాలు (<span id="quickRegularMicCount">${regCnt}</span>)`;
+        }
+        if (qAllBtn) {
+            qAllBtn.classList.toggle('playing', allActive);
+            if (allActive) {
+                const phTxt = _allOrderedPhase === 'ANNA' ? '1/2 అన్నసమారాధన' : '2/2 సాధారణ';
+                qAllBtn.innerHTML = `⏹️ మొత్తం పఠనం ఆపు — ${phTxt} (<span id="quickAllOrderedCount">${totalCnt}</span>)`;
+            } else {
+                qAllBtn.innerHTML = `🔁 మొత్తం అన్నీ చదువు: అన్నసమారాధన → సాధారణ (<span id="quickAllOrderedCount">${totalCnt}</span>)`;
+            }
+        }
+        if (modePill) {
+            modePill.classList.toggle('is-anna', _micQueueMode === 'ANNA' || (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'ANNA'));
+            modePill.classList.toggle('is-all', _micQueueMode === 'ALL_ORDERED');
+            modePill.innerText = getQueueModeLabelTe();
         }
     }
+    function playAllRegularDonors() {
+        if (_micQueueMode === 'REGULAR' && isAutoPlaying && _playbackState === 'PLAYING') {
+            stopSpeech();
+            return;
+        }
+        const list = getRegularEntries();
+        if (list.length === 0) {
+            showToast('సాధారణ చందా దాతలు ఇంకా నమోదు కాలేదు.', 'warning', 2400);
+            return;
+        }
+        clearAutoNextTimer();
+        _micQueueMode = 'REGULAR';
+        _allOrderedPhase = 'REGULAR';
+        _annaMicMode = false;
+        micEntries = list;
+        currentMicIndex = 0;
+        _groupSpokenCount = 0;
+        _pendingGroupBlessing = false;
+        _wasAutoPlayingBeforePause = false;
+        isAutoPlaying = true;
+        _playbackState = 'PLAYING';
+        const player = document.getElementById('listAudioPlayer');
+        if (player) player.classList.remove('is-paused');
+        syncBatchAndRepeatUI();
+        syncAnnaMicButtonsUI();
+        updateAnnouncementPreview();
+        pushMediaNotification(true, `💵 సాధారణ చందాలు మాత్రమే (${list.length})`);
+        showToast(`📢 సాధారణ చందా దాతలందరి (${list.length}) పేర్లు చదువుతోంది...`, 'info', 2500);
+        speakCurrentDonor(true);
+    }
     function playAllAnnadanamDonors() {
-        if (_annaMicMode && _playbackState === 'PLAYING') {
+        if (_micQueueMode === 'ANNA' && _playbackState === 'PLAYING') {
             stopSpeech();
             return;
         }
@@ -9183,6 +9443,8 @@
             return;
         }
         clearAutoNextTimer();
+        _micQueueMode = 'ANNA';
+        _allOrderedPhase = 'ANNA';
         _annaMicMode = true;
         micEntries = list;
         currentMicIndex = 0;
@@ -9200,10 +9462,88 @@
         showToast(`📢 అన్నసమారాధన దాతలందరి (${list.length}) పేర్లు చదువుతోంది...`, 'info', 2500);
         const opening = getAnnaOpeningText();
         speakText(opening, () => {
-            if (!_annaMicMode || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+            if (_micQueueMode !== 'ANNA' || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
             _autoNextTimer = setTimeout(() => {
                 _autoNextTimer = null;
-                if (!_annaMicMode || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                if (_micQueueMode !== 'ANNA' || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                speakCurrentDonor(true);
+            }, 380);
+        });
+    }
+    function playAllDonorsOrdered(isRepeatRestart) {
+        if (!isRepeatRestart && _micQueueMode === 'ALL_ORDERED' && _playbackState === 'PLAYING') {
+            stopSpeech();
+            return;
+        }
+        const annaList = getAnnadanamEntriesSorted();
+        const regList = getRegularEntries();
+        if (annaList.length === 0 && regList.length === 0) {
+            showToast('చదవడానికి దాతలు ఇంకా నమోదు కాలేదు.', 'warning', 2400);
+            return;
+        }
+        if (annaList.length === 0) {
+            showToast('అన్నసమారాధన దాతలు లేరు — సాధారణ చందాలు చదువుతోంది.', 'info', 2200);
+            playAllRegularDonors();
+            return;
+        }
+        clearAutoNextTimer();
+        _micQueueMode = 'ALL_ORDERED';
+        _allOrderedPhase = 'ANNA';
+        _annaMicMode = true;
+        micEntries = annaList;
+        currentMicIndex = 0;
+        _groupSpokenCount = 0;
+        _pendingGroupBlessing = false;
+        _wasAutoPlayingBeforePause = false;
+        isAutoPlaying = true;
+        _playbackState = 'PLAYING';
+        const player = document.getElementById('listAudioPlayer');
+        if (player) player.classList.remove('is-paused');
+        syncBatchAndRepeatUI();
+        syncAnnaMicButtonsUI();
+        updateAnnouncementPreview();
+        pushMediaNotification(true, `🔁 మొత్తం 1/2: అన్నసమారాధన (${annaList.length})`);
+        showToast(`🔁 ముందు అన్నసమారాధన (${annaList.length}) → తర్వాత సాధారణ చందాలు (${regList.length})!`, 'info', 2900);
+        const opening = getAnnaOpeningText();
+        speakText(opening, () => {
+            if (_micQueueMode !== 'ALL_ORDERED' || _allOrderedPhase !== 'ANNA' || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+            _autoNextTimer = setTimeout(() => {
+                _autoNextTimer = null;
+                if (_micQueueMode !== 'ALL_ORDERED' || _allOrderedPhase !== 'ANNA' || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                speakCurrentDonor(true);
+            }, 380);
+        });
+    }
+    function startRegularPhaseAfterAnna() {
+        const regList = getRegularEntries();
+        if (regList.length === 0) {
+            if (repeatPlaylist && getAnnadanamEntriesSorted().length > 0) {
+                showToast('🔂 సాధారణ చందాలు లేవు — మళ్లీ అన్నసమారాధన నుండి!', 'info', 2200);
+                playAllDonorsOrdered(true);
+                return;
+            }
+            stopSpeech();
+            showToast('✅ అన్నసమారాధన పఠనం పూర్తయింది! (సాధారణ చందాలు లేవు)', 'success', 3000);
+            return;
+        }
+        _micQueueMode = 'ALL_ORDERED';
+        _allOrderedPhase = 'REGULAR';
+        _annaMicMode = false;
+        micEntries = regList;
+        currentMicIndex = 0;
+        _groupSpokenCount = 0;
+        _pendingGroupBlessing = false;
+        syncBatchAndRepeatUI();
+        syncAnnaMicButtonsUI();
+        updateAnnouncementPreview();
+        pushMediaNotification(true, `🔁 మొత్తం 2/2: సాధారణ చందాలు (${regList.length})`);
+        showToast(`▶️ ఇప్పుడు సాధారణ చందాలు (${regList.length}) చదువుతోంది...`, 'info', 2500);
+        const transition = getRegularAfterAnnaTransitionText();
+        speakText(transition, () => {
+            if (_micQueueMode !== 'ALL_ORDERED' || _allOrderedPhase !== 'REGULAR' || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
+            _autoNextTimer = setTimeout(() => {
+                _autoNextTimer = null;
+                if (_micQueueMode !== 'ALL_ORDERED' || _allOrderedPhase !== 'REGULAR' || _playbackState !== 'PLAYING' || !isAutoPlaying) return;
                 speakCurrentDonor(true);
             }, 380);
         });
@@ -9221,18 +9561,42 @@
     }
 
     function initMicAnnouncer() {
-        const filter = document.getElementById('micListFilter').value;
+        const filterEl = document.getElementById('micListFilter');
+        const filter = filterEl ? filterEl.value : 'REGULAR';
         const todayStr = new Date().toISOString().split('T')[0];
 
         if (filter === 'ANNA') {
+            _micQueueMode = 'ANNA';
+            _allOrderedPhase = 'ANNA';
             _annaMicMode = true;
             micEntries = getAnnadanamEntriesSorted();
+        } else if (filter === 'ANNA_TODAY') {
+            _micQueueMode = 'ANNA';
+            _allOrderedPhase = 'ANNA';
+            _annaMicMode = true;
+            micEntries = getAnnadanamEntriesSorted().filter(e => e.date === todayStr);
+        } else if (filter === 'ALL_ORDERED') {
+            _micQueueMode = 'ALL_ORDERED';
+            const annaList = getAnnadanamEntriesSorted();
+            if (annaList.length > 0) {
+                _allOrderedPhase = 'ANNA';
+                _annaMicMode = true;
+                micEntries = annaList;
+            } else {
+                _allOrderedPhase = 'REGULAR';
+                _annaMicMode = false;
+                micEntries = getRegularEntries();
+            }
         } else if (filter === 'TODAY') {
+            _micQueueMode = 'REGULAR';
+            _allOrderedPhase = 'REGULAR';
             _annaMicMode = false;
-            micEntries = entries.filter(e => e.date === todayStr);
+            micEntries = getRegularEntries().filter(e => e.date === todayStr);
         } else {
+            _micQueueMode = 'REGULAR';
+            _allOrderedPhase = 'REGULAR';
             _annaMicMode = false;
-            micEntries = entries.slice();
+            micEntries = getRegularEntries();
         }
         syncAnnaMicButtonsUI();
 
@@ -9325,19 +9689,21 @@
 
     function syncListAudioPlayer() {
         const liveById = new Map(entries.map(e => [String(e.id), e]));
+        const pool = getQueuePoolForCurrentMode();
         if (_annaMicMode) {
-            micEntries = getAnnadanamEntriesSorted();
+            micEntries = pool;
             if (currentMicIndex >= micEntries.length) currentMicIndex = 0;
         } else if (!micEntries || micEntries.length === 0) {
-            micEntries = [...entries];
+            micEntries = pool;
             currentMicIndex = 0;
         } else {
-            // Always refresh every queued entry with the latest live donor object (prevents stale text/audio!)
+            // Always refresh every queued entry strictly within the active separated pool (NEVER mix Regular & Annasamaradhana!)
+            const poolIds = new Set(pool.map(e => String(e.id)));
             micEntries = micEntries
                 .map(m => liveById.get(String(m.id)))
-                .filter(Boolean);
+                .filter(m => m && poolIds.has(String(m.id)));
             const existingIds = new Set(micEntries.map(e => String(e.id)));
-            entries.forEach(e => { if (!existingIds.has(String(e.id))) micEntries.push(e); });
+            pool.forEach(e => { if (!existingIds.has(String(e.id))) micEntries.push(e); });
             if (_playbackState === 'PAUSED' && _pausedDonorId !== null) {
                 const matched = micEntries.findIndex(e => String(e.id) === String(_pausedDonorId));
                 if (matched !== -1) currentMicIndex = matched;
@@ -9387,11 +9753,16 @@
         const elC = document.getElementById('teleDonorCounter');
         const elT = document.getElementById('teleAnnounceText');
         const elD = document.getElementById('teleDetails');
-        if (elC) elC.innerText = `దాత: ${currentMicIndex + 1} / ${micEntries.length}`;
+        const qLbl = _micQueueMode === 'ANNA'
+            ? 'అన్నసమారాధన'
+            : (_micQueueMode === 'ALL_ORDERED'
+                ? (_allOrderedPhase === 'ANNA' ? 'మొత్తం 1/2 అన్నసమారాధన' : 'మొత్తం 2/2 సాధారణ')
+                : 'సాధారణ దాత');
+        if (elC) elC.innerText = `${qLbl}: ${currentMicIndex + 1} / ${micEntries.length}`;
         if (elT) elT.innerText = script;
         if (elD) elD.innerText = `ఊరు: ${item.village || '-'} | మొత్తం: ${amtStr}`;
 
-        if (lapCounter) lapCounter.innerText = `దాత: ${currentMicIndex + 1} / ${micEntries.length}`;
+        if (lapCounter) lapCounter.innerText = `${qLbl}: ${currentMicIndex + 1} / ${micEntries.length}`;
         if (lapTitle) lapTitle.innerText = `${item.name} • ${item.village || '-'} • ${amtStr}`;
         if (lapPreview) lapPreview.innerText = script;
         const totEl = document.getElementById('lapTimeTotal');
@@ -9990,6 +10361,8 @@
                     wasAuto: _wasAutoPlayingBeforePause,
                     pendingBlessing: _pendingGroupBlessing,
                     batchSize: batchBlessingSize,
+                    queueMode: _micQueueMode,
+                    allOrderedPhase: _allOrderedPhase,
                     savedAt: Date.now()
                 }));
             } else if (_playbackState === 'IDLE') {
@@ -10004,7 +10377,17 @@
             if (!raw) return;
             const obj = JSON.parse(raw);
             if (!obj || obj.donorId === undefined || obj.donorId === null) return;
-            if (!micEntries || micEntries.length === 0) micEntries = [...entries];
+            if (obj.queueMode === 'ANNA' || obj.queueMode === 'ALL_ORDERED' || obj.queueMode === 'REGULAR') {
+                _micQueueMode = obj.queueMode;
+                _allOrderedPhase = obj.allOrderedPhase === 'ANNA' ? 'ANNA' : 'REGULAR';
+                _annaMicMode = (_micQueueMode === 'ANNA') || (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'ANNA');
+            } else {
+                _micQueueMode = 'REGULAR';
+                _allOrderedPhase = 'REGULAR';
+                _annaMicMode = false;
+            }
+            const pool = getQueuePoolForCurrentMode();
+            micEntries = pool;
             const idx = micEntries.findIndex(e => String(e.id) === String(obj.donorId));
             if (idx === -1) return;
             _playbackState = 'PAUSED';
@@ -10053,6 +10436,14 @@
         if (progEl) {
             if (_pendingGroupBlessing) {
                 progEl.innerText = '🙏 సామూహిక ఆశీర్వాదం చదువుతోంది...';
+            } else if (_micQueueMode === 'ANNA') {
+                progEl.innerText = '🍛 అన్నసమారాధన మాత్రమే • చివర్లో అందరికీ కలిపి ఆశీర్వాదం';
+            } else if (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'ANNA') {
+                progEl.innerText = '🔁 1/2 అన్నసమారాధన → పూర్తయ్యాక 2/2 సాధారణ చందాలు';
+            } else if (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'REGULAR') {
+                progEl.innerText = batchBlessingSize === 1
+                    ? '🔁 2/2 సాధారణ చందాలు • ప్రతి దాతకు ప్రత్యేక ఆశీర్వాదం'
+                    : `🔁 2/2 సాధారణ చందాలు • గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize}`;
             } else if (batchBlessingSize === 1) {
                 progEl.innerText = '🙏 ప్రతి దాతకు ప్రత్యేక ఆశీర్వాదం';
             } else if (_playbackState === 'PAUSED') {
@@ -10069,7 +10460,7 @@
                 const rem = Math.max(0, batchBlessingSize - _groupSpokenCount);
                 progEl.innerText = `🙏 గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize} • మరో ${rem} తర్వాత ఆశీర్వాదం`;
             } else {
-                progEl.innerText = `🙏 గ్రూప్ ఆశీర్వాదం: ప్రతి ${batchBlessingSize} పేర్ల తర్వాత`;
+                progEl.innerText = `🙏 సాధారణ గ్రూప్ ఆశీర్వాదం: ప్రతి ${batchBlessingSize} పేర్ల తర్వాత`;
             }
         }
         syncContinuousPlayButtons(isAutoPlaying);
@@ -10081,8 +10472,8 @@
         if (!banner || !txt) return;
         if (_playbackState === 'PAUSED' && micEntries && micEntries.length > 0) {
             const curNum = Math.min(currentMicIndex + 1, micEntries.length);
-            const grpTxt = batchBlessingSize > 1 ? ` • గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize}` : '';
-            txt.innerText = `⏸️ మైక్ పాజ్‌లో ఉంది (${curNum}/${micEntries.length}${grpTxt})`;
+            const grpTxt = (!_annaMicMode && batchBlessingSize > 1) ? ` • గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize}` : '';
+            txt.innerText = `⏸️ ${getQueueModeLabelTe()} పాజ్‌లో ఉంది (${curNum}/${micEntries.length}${grpTxt})`;
             banner.classList.add('show');
         } else {
             banner.classList.remove('show');
@@ -10098,9 +10489,9 @@
         const amtPart = item
             ? (item.mode === 'Item' ? `🍛 ${item.itemDetails}` : `₹${Number(item.amount || 0).toLocaleString('en-IN')}`)
             : '';
-        const grpPart = batchBlessingSize > 1 ? ` • గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize}` : '';
+        const grpPart = (!_annaMicMode && batchBlessingSize > 1) ? ` • గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize}` : '';
         const stateTag = isPlayingNow ? 'ప్లే అవుతోంది' : (_playbackState === 'PAUSED' ? 'పాజ్' : 'సిద్ధం');
-        const subtitle = overrideSubtitle || `${stateTag}${amtPart ? ' • ' + amtPart : ''}${grpPart}`;
+        const subtitle = overrideSubtitle || `${getQueueModeLabelTe()} • ${stateTag}${amtPart ? ' • ' + amtPart : ''}${grpPart}`;
 
         try {
             if (window.AndroidBridge && typeof window.AndroidBridge.updateMediaNotification === 'function') {
@@ -10178,6 +10569,7 @@
         if (_annaMicMode) {
             if (isLastInList) {
                 const closingBless = getAnnaClosingBlessingText();
+                const continueToRegular = (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'ANNA');
                 pushMediaNotification(true, `🙏 అన్నసమారాధన దాతలందరికీ ఆశీర్వాదం`);
                 const elHint = document.getElementById('lapProgressHint');
                 if (elHint) elHint.innerText = '🙏 అన్నసమారాధన సామూహిక ఆశీర్వాదం';
@@ -10185,8 +10577,17 @@
                     _autoNextTimer = null;
                     if (_playbackState !== 'PLAYING' || !isAutoPlaying) return;
                     speakText(closingBless, () => {
-                        stopSpeech();
-                        showToast('✅ అన్నసమారాధన దాతలందరి పఠనం పూర్తయింది!', 'success', 3000);
+                        if (_playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                        if (continueToRegular) {
+                            _autoNextTimer = setTimeout(() => {
+                                _autoNextTimer = null;
+                                if (_playbackState !== 'PLAYING' || !isAutoPlaying) return;
+                                startRegularPhaseAfterAnna();
+                            }, 550);
+                        } else {
+                            stopSpeech();
+                            showToast('✅ అన్నసమారాధన దాతలందరి పఠనం పూర్తయింది!', 'success', 3000);
+                        }
                     });
                 }, 420);
                 return;
@@ -10240,14 +10641,22 @@
             updateAnnouncementPreview();
             if (isAutoPlaying) speakCurrentDonor(true);
         } else if (repeatPlaylist && micEntries.length > 0) {
+            if (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'REGULAR' && getAnnadanamEntriesSorted().length > 0) {
+                showToast('🔂 మొత్తం పూర్తయింది — మళ్లీ అన్నసమారాధన నుండి ప్రారంభం!', 'info', 2200);
+                playAllDonorsOrdered(true);
+                return;
+            }
             currentMicIndex = 0;
             _groupSpokenCount = 0;
             updateAnnouncementPreview();
             showToast('🔂 అందరూ పూర్తయ్యారు — మళ్లీ 1 నుండి ప్రారంభం!', 'info', 2000);
             if (isAutoPlaying) speakCurrentDonor(true);
         } else {
+            const doneMsg = _micQueueMode === 'ALL_ORDERED'
+                ? '✅ మొత్తం పఠనం (అన్నసమారాధన → సాధారణ) పూర్తయింది!'
+                : '✅ సాధారణ చందాల పఠనం పూర్తయింది!';
             stopSpeech();
-            showToast("అన్ని చందాల పఠనం పూర్తయింది!", 'success');
+            showToast(doneMsg, 'success', 3000);
         }
     }
 
@@ -10261,13 +10670,39 @@
             updateAnnouncementPreview();
             if (_playbackState === 'PLAYING') speakCurrentDonor(isAutoPlaying);
             else { savePlayerResumeState(); pushMediaNotification(false); }
+        } else if (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'ANNA' && getRegularEntries().length > 0) {
+            if (_playbackState === 'PLAYING') {
+                startRegularPhaseAfterAnna();
+            } else {
+                _allOrderedPhase = 'REGULAR';
+                _annaMicMode = false;
+                micEntries = getRegularEntries();
+                currentMicIndex = 0;
+                _pausedDonorId = micEntries[0].id;
+                syncAnnaMicButtonsUI();
+                updateAnnouncementPreview();
+                savePlayerResumeState();
+                pushMediaNotification(false);
+            }
         } else if (repeatPlaylist) {
-            currentMicIndex = 0;
-            _groupSpokenCount = 0;
-            _pausedDonorId = micEntries[0].id;
-            updateAnnouncementPreview();
-            if (_playbackState === 'PLAYING') speakCurrentDonor(isAutoPlaying);
-            else { savePlayerResumeState(); pushMediaNotification(false); }
+            if (_micQueueMode === 'ALL_ORDERED' && _allOrderedPhase === 'REGULAR' && getAnnadanamEntriesSorted().length > 0) {
+                _allOrderedPhase = 'ANNA';
+                _annaMicMode = true;
+                micEntries = getAnnadanamEntriesSorted();
+                currentMicIndex = 0;
+                _pausedDonorId = micEntries[0].id;
+                syncAnnaMicButtonsUI();
+                updateAnnouncementPreview();
+                if (_playbackState === 'PLAYING') speakCurrentDonor(isAutoPlaying);
+                else { savePlayerResumeState(); pushMediaNotification(false); }
+            } else {
+                currentMicIndex = 0;
+                _groupSpokenCount = 0;
+                _pausedDonorId = micEntries[0].id;
+                updateAnnouncementPreview();
+                if (_playbackState === 'PLAYING') speakCurrentDonor(isAutoPlaying);
+                else { savePlayerResumeState(); pushMediaNotification(false); }
+            }
         } else {
             stopSpeech();
             showToast("అన్ని చందాల పఠనం పూర్తయింది!", 'success');
@@ -10304,7 +10739,22 @@
             spokenText = `Generous offering by ${relDescEn}${vEn}: ${item.mode === 'Item' ? (item.itemQty ? item.itemQty + ' ' : '') + item.itemDetails : item.amount + ' rupees'}. ${getBlessingSentenceEn()}`;
         }
 
-        const mIdx = micEntries.findIndex(e => e.id === id);
+        let mIdx = micEntries.findIndex(e => e.id === id);
+        if (mIdx === -1 && _playbackState === 'IDLE') {
+            if (isAnnadanamEntry(item)) {
+                _micQueueMode = 'ANNA';
+                _allOrderedPhase = 'ANNA';
+                _annaMicMode = true;
+                micEntries = getAnnadanamEntriesSorted();
+            } else {
+                _micQueueMode = 'REGULAR';
+                _allOrderedPhase = 'REGULAR';
+                _annaMicMode = false;
+                micEntries = getRegularEntries();
+            }
+            mIdx = micEntries.findIndex(e => e.id === id);
+            syncAnnaMicButtonsUI();
+        }
         if (mIdx !== -1) {
             currentMicIndex = mIdx;
             updateAnnouncementPreview();
@@ -10530,11 +10980,14 @@
     }
 
     function resumePlayback() {
+        const pool = getQueuePoolForCurrentMode();
         if (!micEntries || micEntries.length === 0) {
-            micEntries = [...entries];
+            micEntries = pool;
         } else if (_pausedDonorId !== null) {
-            const existingIds = new Set(micEntries.map(e => e.id));
-            entries.forEach(e => { if (!existingIds.has(e.id)) micEntries.push(e); });
+            const poolIds = new Set(pool.map(e => String(e.id)));
+            micEntries = micEntries.filter(e => poolIds.has(String(e.id)));
+            const existingIds = new Set(micEntries.map(e => String(e.id)));
+            pool.forEach(e => { if (!existingIds.has(String(e.id))) micEntries.push(e); });
             const matched = micEntries.findIndex(e => e.id === _pausedDonorId);
             if (matched !== -1) currentMicIndex = matched;
         }
@@ -10574,7 +11027,7 @@
 
     function speakCurrentDonor(isAuto) {
         if (!micEntries || micEntries.length === 0) {
-            micEntries = [...entries];
+            micEntries = getQueuePoolForCurrentMode();
             currentMicIndex = 0;
         }
         if (micEntries.length === 0) return;
@@ -10629,11 +11082,13 @@
             contBtn.classList.toggle('is-paused', !active && _playbackState === 'PAUSED' && _wasAutoPlayingBeforePause);
             const grpLabel = batchBlessingSize === 1 ? 'ప్రతి దాత' : `${batchBlessingSize}కి ఆశీర్వాదం`;
             if (active) {
-                contBtn.innerText = `⏸️ పాజ్ చేయి (గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize})`;
+                contBtn.innerText = _annaMicMode
+                    ? `⏸️ పాజ్ (అన్నసమారాధన ${currentMicIndex + 1}/${micEntries.length})`
+                    : `⏸️ పాజ్ చేయి (గ్రూప్ ${_groupSpokenCount}/${batchBlessingSize})`;
             } else if (_playbackState === 'PAUSED' && _wasAutoPlayingBeforePause) {
-                contBtn.innerText = `▶️ కొనసాగించు (${currentMicIndex + 1}/${micEntries.length} • ${_groupSpokenCount}/${batchBlessingSize})`;
+                contBtn.innerText = `▶️ కొనసాగించు (${currentMicIndex + 1}/${micEntries.length}${_annaMicMode ? '' : ` • ${_groupSpokenCount}/${batchBlessingSize}`})`;
             } else {
-                contBtn.innerText = `🔁 కంటిన్యూయస్ (${grpLabel})`;
+                contBtn.innerText = `🔁 సాధారణ (${grpLabel})`;
             }
         }
         const autoBtn = document.getElementById('autoPlayBtn');
@@ -10647,18 +11102,23 @@
             window.AndroidBridge.stopCustomVoiceRecording();
         }
         isAutoPlaying = false;
+        _micQueueMode = 'REGULAR';
+        _allOrderedPhase = 'REGULAR';
         _annaMicMode = false;
         _playbackState = 'IDLE';
         _groupSpokenCount = 0;
         _pendingGroupBlessing = false;
         _wasAutoPlayingBeforePause = false;
         _pausedDonorId = null;
+        micEntries = getRegularEntries();
+        currentMicIndex = 0;
         savePlayerResumeState();
         const player = document.getElementById('listAudioPlayer');
         if (player) player.classList.remove('is-paused');
         syncBatchAndRepeatUI();
         syncAnnaMicButtonsUI();
         renderHomePausedBanner();
+        updateAnnouncementPreview();
         stopPlayerVisuals(false);
         clearMediaNotificationSafe();
         if (window.AndroidBridge && typeof window.AndroidBridge.stopSpeaking === 'function') {
@@ -10667,14 +11127,6 @@
     }
 
     function toggleAutoPlay() {
-        if (!micEntries || micEntries.length === 0) {
-            micEntries = entries.slice();
-            currentMicIndex = 0;
-        }
-        if (micEntries.length === 0) {
-            showToast('ముందు దాతలను నమోదు చేయండి.', 'warning');
-            return;
-        }
         if (_playbackState === 'PLAYING' && isAutoPlaying) {
             pausePlayback();
             return;
@@ -10683,14 +11135,38 @@
             resumePlayback();
             return;
         }
+        const micModalEl = document.getElementById('micModal');
+        const micModalOpen = Boolean(micModalEl && micModalEl.classList.contains('active'));
+        if (micModalOpen && _micQueueMode === 'ALL_ORDERED') {
+            playAllDonorsOrdered();
+            return;
+        }
+        if (micModalOpen && _micQueueMode === 'ANNA') {
+            playAllAnnadanamDonors();
+            return;
+        }
+        // Strictly load ONLY Regular donors when starting Continuous Play from main player (never mix Annasamaradhana!)
+        _micQueueMode = 'REGULAR';
+        _allOrderedPhase = 'REGULAR';
+        _annaMicMode = false;
+        micEntries = getRegularEntries();
+        currentMicIndex = 0;
+        if (micEntries.length === 0) {
+            showToast('సాధారణ చందా దాతలు లేరు — అన్నసమారాధన బటన్ ఉపయోగించండి.', 'warning', 2500);
+            syncAnnaMicButtonsUI();
+            updateAnnouncementPreview();
+            return;
+        }
         _groupSpokenCount = 0;
         _pendingGroupBlessing = false;
         isAutoPlaying = true;
+        _playbackState = 'PLAYING';
         syncBatchAndRepeatUI();
+        syncAnnaMicButtonsUI();
         showToast(
             batchBlessingSize === 1
-                ? `🔁 కంటిన్యూయస్ ప్లే ప్రారంభమైంది (${currentMicIndex + 1}/${micEntries.length})`
-                : `🔁 కంటిన్యూయస్ ప్లే: ప్రతి ${batchBlessingSize} పేర్ల తర్వాత ఆశీర్వాదం!`,
+                ? `🔁 సాధారణ చందాల పఠనం ప్రారంభం (${micEntries.length})`
+                : `🔁 సాధారణ చందాలు మాత్రమే: ప్రతి ${batchBlessingSize} పేర్ల తర్వాత ఆశీర్వాదం!`,
             'info',
             2200
         );
